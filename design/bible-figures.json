@@ -685,5 +685,39 @@
    "cap_pct": 0.06
   },
   "final_price": 1440.0
+ },
+ "ep01": {
+  "crowd": {
+   "drivers": 1000,
+   "claims": 80,
+   "average_claim": 2500,
+   "total_cost": 200000,
+   "per_driver": 200.0,
+   "frequency": 0.08
+  },
+  "cars": {
+   "months": [
+    12,
+    6,
+    3,
+    9
+   ],
+   "exposures": [
+    1.0,
+    0.5,
+    0.25,
+    0.75
+   ],
+   "total": 2.5
+  },
+  "april_car": {
+   "months": 9,
+   "exposure": 0.75
+  },
+  "loss_ratio": {
+   "premium": 1500000,
+   "claims": 1038000,
+   "ratio": 0.692
+  }
  }
 }

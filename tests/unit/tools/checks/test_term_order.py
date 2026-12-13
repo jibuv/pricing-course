@@ -17,17 +17,16 @@ def run(name, text):
 
 
 class TermOrderTest(unittest.TestCase):
-    """Uses the template spine in tools/checks/spine.py: "example term" in episode 1,
-    "later term" in episode 2. Update these when you replace the spine."""
+    """Uses the course spine: "pure premium" is introduced in episode 1, "deviance" in 9."""
 
     def test_flags_a_later_term(self):
-        self.assertEqual(len(run("01-first.md", "Here is a later term.\n")), 1)
+        self.assertEqual(len(run("01-first.md", "Here the deviance drops.\n")), 1)
 
     def test_allows_terms_from_the_same_or_earlier_episodes(self):
-        self.assertEqual(run("02-x.md", "An example term and a later term.\n"), [])
+        self.assertEqual(run("09-x.md", "A pure premium and a deviance.\n"), [])
 
     def test_skips_the_hands_on_section(self):
-        text = "# Scenes\nfine\n## Hands on to later episodes\nThe later term comes later.\n"
+        text = "# Scenes\nfine\n## Hands on to later episodes\nThe deviance comes later.\n"
         self.assertEqual(run("01-x.md", text), [])
 
 
