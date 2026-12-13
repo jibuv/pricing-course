@@ -7,8 +7,10 @@
  * Guide: `{ id, title, blurb, asOf, blocks: [{ kind: "h"|"p"|"steps"|"code"|"expect"|"note", text?, items? }] }`.
  */
 
+import { guideList } from "./guides.js";
+
 /** The build-from-scratch exercises, in order. */
 export const practiceEpisodes = [];
 
-/** The hands-on guides, in order. */
-export const practiceGuides = [];
+/** The hands-on guides, in order (guides.js). */
+export const practiceGuides = guideList;

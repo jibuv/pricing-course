@@ -93,3 +93,5 @@
 
 /* Cards are links, but read as cards: beat `.page-body a`. */
 .page-body a.page-card { color: inherit; }
+.page-copy { margin: 4px 0 18px; padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(251,241,220,0.5); background: transparent; color: var(--colour-paper); font: inherit; cursor: pointer; }
+.page-copy:focus-visible { outline: 3px solid var(--colour-signal-white); }

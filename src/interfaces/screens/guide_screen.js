@@ -9,6 +9,29 @@ const guideBlockTags = { h: "h2", p: "p", code: "pre", expect: "div", note: "div
 const guideBlockClasses = { code: "page-code", expect: "page-expect", note: "page-note" };
 
 /**
+ * A Copy button after a code block; copies the code to the clipboard.
+ *
+ * @param {HTMLElement} pre The code block.
+ * @param {string} text The code.
+ * @returns {void}
+ */
+function guideCopyButton(pre, text) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "page-copy";
+  button.textContent = "Copy code";
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch (error) {
+      button.textContent = "Select the code and copy it";
+    }
+  });
+  pre.after(button);
+}
+
+/**
  * Draw a guide.
  *
  * @param {Object} options
@@ -31,6 +54,7 @@ export function guideScreenRender(options) {
     const node = pageEl(guideBlockTags[block.kind] || "p", { text: block.text }, body);
     if (guideBlockClasses[block.kind]) node.className = guideBlockClasses[block.kind];
     if (block.kind === "expect") node.prepend(pageEl("strong", { text: "What you should see: " }));
+    if (block.kind === "code") guideCopyButton(node, block.text);
   }
   pageEl("a", { className: "page-back", href: "#lab", text: "← Back to The Lab" }, body);
   return body;
