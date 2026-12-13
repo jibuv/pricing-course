@@ -17,7 +17,7 @@ SALVAGE = 0.20
 LARGE_CAP = 100000
 EXPENSES = {"fixed": 60, "variable": 0.20, "profit": 0.05}
 NCB_SCALE = [0.0, 0.20, 0.25, 0.35, 0.45, 0.50]  # discount by claim-free years (illustration)
-BAND = {"floor_pct": 0.02, "cap_pct": 0.06}  # illustrative regulator band, as % of vehicle value
+BAND = {"floor": 300, "cap_pct": 0.05}  # illustration shaped like the UAE saloon band: a fixed minimum, a maximum of 5% of value
 
 
 def _factor(names, beta, name):
@@ -92,13 +92,13 @@ def quote():
     gross = round((pure + EXPENSES["fixed"]) / (1 - EXPENSES["variable"] - EXPENSES["profit"]), 2)
     ncb = NCB_SCALE[PROFILE["ncb_years"]]
     after_ncb = round(gross * (1 - ncb), 2)
-    floor, cap = round(BAND["floor_pct"] * PROFILE["value"], 2), round(BAND["cap_pct"] * PROFILE["value"], 2)
+    floor, cap = float(BAND["floor"]), round(BAND["cap_pct"] * PROFILE["value"], 2)
     final = round(min(max(after_ncb, floor), cap), 0)
     return {"profile": PROFILE, "od_frequency": od_f, "od_frequency_without_interaction": od_f_main,
             "od_severity": sev, "tp_property_frequency": pd_f, "tp_injury_frequency": bi_freq,
             "portfolio": bits, "lines": lines, "pure_premium": pure, "expenses": EXPENSES, "gross": gross,
             "ncb_scale": NCB_SCALE, "ncb_discount": ncb, "after_ncb": after_ncb,
-            "band": {"floor": floor, "cap": cap, **BAND}, "final_price": final}
+            "band": {"floor": floor, "cap": cap, "cap_pct": BAND["cap_pct"]}, "final_price": final}
 
 
 def figures():

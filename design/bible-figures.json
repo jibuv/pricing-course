@@ -679,12 +679,11 @@
   "ncb_discount": 0.0,
   "after_ncb": 1902.28,
   "band": {
-   "floor": 480.0,
-   "cap": 1440.0,
-   "floor_pct": 0.02,
-   "cap_pct": 0.06
+   "floor": 300.0,
+   "cap": 1200.0,
+   "cap_pct": 0.05
   },
-  "final_price": 1440.0
+  "final_price": 1200.0
  },
  "ep01": {
   "crowd": {
@@ -718,6 +717,640 @@
    "premium": 1500000,
    "claims": 1038000,
    "ratio": 0.692
+  }
+ },
+ "ep04": {
+  "line": {
+   "points": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "xbar": 2.5,
+   "ybar": 4.0,
+   "sxy": 7.0,
+   "sxx": 5.0,
+   "syy": 10.0,
+   "m": 1.4,
+   "c": 0.5,
+   "fitted": [
+    1.9,
+    3.3,
+    4.7,
+    6.1
+   ],
+   "errors": [
+    0.1,
+    -0.3,
+    0.3,
+    -0.1
+   ],
+   "squares": [
+    0.01,
+    0.09,
+    0.09,
+    0.01
+   ],
+   "sse": 0.2,
+   "slopes": [
+    {
+     "m": 0.6,
+     "c": 2.5,
+     "sse": 3.4
+    },
+    {
+     "m": 0.8,
+     "c": 2.0,
+     "sse": 2.0
+    },
+    {
+     "m": 1.0,
+     "c": 1.5,
+     "sse": 1.0
+    },
+    {
+     "m": 1.2,
+     "c": 1.0,
+     "sse": 0.4
+    },
+    {
+     "m": 1.4,
+     "c": 0.5,
+     "sse": 0.2
+    },
+    {
+     "m": 1.6,
+     "c": 0.0,
+     "sse": 0.4
+    },
+    {
+     "m": 1.8,
+     "c": -0.5,
+     "sse": 1.0
+    },
+    {
+     "m": 2.0,
+     "c": -1.0,
+     "sse": 2.0
+    },
+    {
+     "m": 2.2,
+     "c": -1.5,
+     "sse": 3.4
+    }
+   ],
+   "start": 0.6
+  },
+  "negative": {
+   "points": [
+    [
+     0,
+     20
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "m": -1.77,
+   "c": 18.7,
+   "at": 12,
+   "prediction": -2.54,
+   "per_year_ratio": [
+    0.6,
+    0.58,
+    0.57
+   ]
+  },
+  "counts": {
+   "lambda": 0.078,
+   "drivers": 1000,
+   "zero": 925,
+   "one": 72,
+   "two": 3
+  },
+  "spread": {
+   "cv": 0.7,
+   "phi": 0.49,
+   "small_mean": 2000,
+   "big_mean": 4000,
+   "small_sd": 1400,
+   "big_sd": 2800,
+   "small_var": 1960000,
+   "big_var": 7840000,
+   "poisson": [
+    {
+     "mu": 0.08,
+     "var": 0.08
+    },
+    {
+     "mu": 0.12,
+     "var": 0.12
+    }
+   ]
+  },
+  "dummies": {
+   "factors": [
+    {
+     "factor": "driver_age",
+     "levels": [
+      "18-24",
+      "25-39",
+      "40-59",
+      "60+"
+     ],
+     "k": 4,
+     "dummies": 3,
+     "base": "25-39",
+     "exposure": {
+      "18-24": 5136.8,
+      "25-39": 17371.9,
+      "40-59": 14308.1,
+      "60+": 6480.5
+     }
+    },
+    {
+     "factor": "body",
+     "levels": [
+      "hatchback",
+      "sedan",
+      "suv",
+      "sports"
+     ],
+     "k": 4,
+     "dummies": 3,
+     "base": "sedan",
+     "exposure": {
+      "hatchback": 12940.2,
+      "sedan": 15118.6,
+      "suv": 10820.7,
+      "sports": 4417.7
+     }
+    },
+    {
+     "factor": "location",
+     "levels": [
+      "metro",
+      "other_urban",
+      "rural"
+     ],
+     "k": 3,
+     "dummies": 2,
+     "base": "other_urban",
+     "exposure": {
+      "metro": 15166.2,
+      "other_urban": 17199.3,
+      "rural": 10931.8
+     }
+    },
+    {
+     "factor": "vehicle_age",
+     "levels": [
+      "0-2",
+      "3-7",
+      "8+"
+     ],
+     "k": 3,
+     "dummies": 2,
+     "base": "3-7",
+     "exposure": {
+      "0-2": 10777.0,
+      "3-7": 19502.9,
+      "8+": 13017.3
+     }
+    },
+    {
+     "factor": "value_band",
+     "levels": [
+      "under_15k",
+      "15k-40k",
+      "over_40k"
+     ],
+     "k": 3,
+     "dummies": 2,
+     "base": "15k-40k",
+     "exposure": {
+      "under_15k": 14035.5,
+      "15k-40k": 20306.5,
+      "over_40k": 8955.3
+     }
+    }
+   ],
+   "parameters": 13,
+   "all_levels": 18
+  },
+  "design": {
+   "columns": [
+    "intercept",
+    "driver_age=18-24",
+    "driver_age=40-59",
+    "driver_age=60+",
+    "body=hatchback",
+    "body=suv",
+    "body=sports",
+    "location=metro",
+    "location=rural",
+    "vehicle_age=0-2",
+    "vehicle_age=8+",
+    "value_band=under_15k",
+    "value_band=over_40k"
+   ],
+   "rows": [
+    {
+     "name": "Rohan",
+     "profile": {
+      "driver_age": "18-24",
+      "body": "sports",
+      "location": "metro",
+      "vehicle_age": "3-7",
+      "value_band": "15k-40k"
+     },
+     "x": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Policy 6",
+     "profile": {
+      "driver_age": "40-59",
+      "body": "hatchback",
+      "location": "other_urban",
+      "vehicle_age": "3-7",
+      "value_band": "under_15k"
+     },
+     "x": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "Policy 49",
+     "profile": {
+      "driver_age": "60+",
+      "body": "suv",
+      "location": "other_urban",
+      "vehicle_age": "3-7",
+      "value_band": "over_40k"
+     },
+     "x": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "log_link": {
+   "beta": 0.405,
+   "exact": 1.4993,
+   "rel": 1.5,
+   "base_freq": 0.08,
+   "new_freq": 0.12,
+   "base_price": 400,
+   "sports_rel": 1.3,
+   "sports_beta": 0.262,
+   "price": 780.0,
+   "added_pct": 720.0,
+   "added_beta": 666.8,
+   "small": [
+    {
+     "beta": 0.01,
+     "rel": 1.0101,
+     "pct": 1.0
+    },
+    {
+     "beta": 0.05,
+     "rel": 1.0513,
+     "pct": 5.1
+    },
+    {
+     "beta": 0.1,
+     "rel": 1.1052,
+     "pct": 10.5
+    },
+    {
+     "beta": 0.2,
+     "rel": 1.2214,
+     "pct": 22.1
+    },
+    {
+     "beta": 0.405,
+     "rel": 1.4993,
+     "pct": 49.9
+    }
+   ]
+  },
+  "tiny_tariff": {
+   "eta_young_sports": -1.702,
+   "e_eta": 0.182,
+   "cells": {
+    "older_standard": 0.078,
+    "older_sports": 0.1122,
+    "young_standard": 0.1268,
+    "young_sports": 0.1824
+   }
+  },
+  "continuous": {
+   "beta": -0.05,
+   "per_year": 0.951,
+   "years": 4,
+   "after": 0.818,
+   "value_beta": 0.6,
+   "low": 20000,
+   "high": 40000,
+   "ratio": 2,
+   "power": 1.516
+  }
+ },
+ "ep06": {
+  "offset": {
+   "rate": 0.195,
+   "exposure": 0.5,
+   "expected": 0.0975,
+   "two_halves": 0.195,
+   "ln_half": -0.693,
+   "ln_one": 0.0,
+   "nine_months": 0.1462
+  },
+  "rohan": {
+   "base": 0.0613,
+   "age": 1.902,
+   "body": 1.364,
+   "location": 1.226,
+   "steps": [
+    0.0613,
+    0.11659,
+    0.15903,
+    0.19497
+   ],
+   "frequency": 0.195,
+   "exposure": 1.0
+  },
+  "second_car": {
+   "keys": [
+    "driver_age=40-59",
+    "body=suv",
+    "location=rural",
+    "vehicle_age=8+"
+   ],
+   "factors": [
+    0.85,
+    1.075,
+    0.784,
+    1.057
+   ],
+   "base": 0.0613,
+   "rate": 0.0464,
+   "exposure": 0.5,
+   "expected": 0.0232,
+   "forgot_exposure": 0.0464,
+   "added_factors": 0.1154
+  },
+  "rebasing": {
+   "divide_by": 0.9,
+   "old": {
+    "hatchback": 0.9,
+    "sedan": 1.0,
+    "suv": 1.075,
+    "sports": 1.364
+   },
+   "new": {
+    "hatchback": 1.0,
+    "sedan": 1.111,
+    "suv": 1.194,
+    "sports": 1.516
+   },
+   "base_old": 0.0613,
+   "base_new": 0.05517,
+   "pred_old": {
+    "hatchback": 0.0552,
+    "sedan": 0.0613,
+    "suv": 0.0659,
+    "sports": 0.0836
+   },
+   "pred_new": {
+    "hatchback": 0.0552,
+    "sedan": 0.0613,
+    "suv": 0.0659,
+    "sports": 0.0836
+   },
+   "agree": true
+  },
+  "tiny": {
+   "exposure": {
+    "older": 2500,
+    "young": 1000,
+    "standard": 2600,
+    "sports": 900
+   },
+   "claims": {
+    "older": 212,
+    "young": 149,
+    "standard": 232,
+    "sports": 129
+   },
+   "frequency": {
+    "older": 0.0848,
+    "young": 0.149,
+    "standard": 0.0892,
+    "sports": 0.1433
+   },
+   "one_way": {
+    "young": 1.757,
+    "sports": 1.607
+   },
+   "model": {
+    "young": 1.626,
+    "sports": 1.438
+   },
+   "one_way_product": 2.823,
+   "model_product": 2.338,
+   "actual_young_sports": 2.406,
+   "sports_share": {
+    "older": 0.2,
+    "young": 0.4
+   }
+  },
+  "simpson": {
+   "A": {
+    "young": {
+     "exposure": 800,
+     "claims": 120,
+     "frequency": 0.15
+    },
+    "older": {
+     "exposure": 200,
+     "claims": 14,
+     "frequency": 0.07
+    },
+    "all": {
+     "exposure": 1000,
+     "claims": 134,
+     "frequency": 0.134
+    },
+    "young_share": 0.8
+   },
+   "B": {
+    "young": {
+     "exposure": 200,
+     "claims": 32,
+     "frequency": 0.16
+    },
+    "older": {
+     "exposure": 800,
+     "claims": 60,
+     "frequency": 0.075
+    },
+    "all": {
+     "exposure": 1000,
+     "claims": 92,
+     "frequency": 0.092
+    },
+    "young_share": 0.2
+   },
+   "ratio_all": 1.457,
+   "ratio_young": 0.938,
+   "ratio_older": 0.933
+  },
+  "mix": {
+   "sports_share_by_age": {
+    "18-24": 0.103,
+    "25-39": 0.101,
+    "40-59": 0.104,
+    "60+": 0.101
+   },
+   "over_40k_share_by_body": {
+    "hatchback": 0.02,
+    "sedan": 0.151,
+    "suv": 0.35,
+    "sports": 0.596
+   }
+  },
+  "five": {
+   "one_way_value_band": [
+    {
+     "level": "under_15k",
+     "exposure": 14035.5,
+     "claims": 893,
+     "frequency": 0.0636,
+     "relativity": 0.934
+    },
+    {
+     "level": "15k-40k",
+     "exposure": 20306.5,
+     "claims": 1383,
+     "frequency": 0.0681,
+     "relativity": 1.0
+    },
+    {
+     "level": "over_40k",
+     "exposure": 8955.3,
+     "claims": 682,
+     "frequency": 0.0762,
+     "relativity": 1.119
+    }
+   ],
+   "value_band": {
+    "under_15k": {
+     "fitted": 1.023,
+     "low": 0.929,
+     "high": 1.126
+    },
+    "over_40k": {
+     "fitted": 1.013,
+     "low": 0.918,
+     "high": 1.117
+    }
+   },
+   "base_frequency": 0.0609,
+   "sports_five": 1.364,
+   "sports_four": 1.364,
+   "young_five": 1.902
+  },
+  "grouped": {
+   "policy_rows": 50000,
+   "cell_rows": 426,
+   "policy": {
+    "intercept": 0.0613,
+    "driver_age=18-24": 1.902,
+    "body=sports": 1.364,
+    "location=metro": 1.226
+   },
+   "grouped": {
+    "intercept": 0.0613,
+    "driver_age=18-24": 1.902,
+    "body=sports": 1.364,
+    "location=metro": 1.226
+   },
+   "max_beta_gap": 5.523359547510154e-13
+  },
+  "plant": {
+   "body=sports": {
+    "fitted": 1.364,
+    "low": 1.215,
+    "high": 1.532,
+    "true": 1.3
+   },
+   "driver_age=18-24": {
+    "fitted": 1.902,
+    "low": 1.725,
+    "high": 2.098,
+    "true": 1.8
+   }
   }
  }
 }
