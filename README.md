@@ -1,65 +1,61 @@
-# Handover: a film-style course kit
+# The price of a quote: actuarial motor pricing
 
-Start here. This folder is a complete, tested kit for building a visual, film-style,
-self-study course on **any subject**. It was used to build a full 14-episode course; that
-course's content has been removed and only the engine, the method and the lessons remain.
+A film-style, self-study course in actuarial motor insurance pricing for beginners and junior
+analysts, mostly in the UAE and Indian markets. The whole course is one offline file:
+**open `dist/index.html` in a browser.** Nothing is downloaded; progress is saved in the browser.
 
-**Status:** the engine works (one demo episode, placeholder map, empty glossary, Lab and Forum).
-The new course's subject, syllabus and content are still to be decided and built.
+Rohan, 22, has just bought a four-year-old sports car worth €24,000. His insurer quotes **€1,200**.
+Why that number? The course follows his quote along a road of 17 stations, from claims data to the
+price tag, and rebuilds it line by line: a technical price of €1,902.61, capped at €1,200 by an
+illustrative premium band shaped like the UAE's.
 
-## What is in this folder
+## What is inside
 
-| File | What it is |
+| | |
 |---|---|
-| `README.md` | This handover. |
-| `AGENTS.md` | The owner's working rules: plan first, `TODO.md` approved before code, ~200 lines per file, `LEARNINGS.md` each session, `CHANGELOG.md` on completion. **Follow it.** |
-| `COURSE-DESIGN.md` | The owner's standing decisions about how a course looks and teaches (apply to every course), plus a section to fill in for this subject. |
-| `SYLLABUS.md` | A template: to be agreed with the owner before designing. |
-| `PLAYBOOK.md` | The method, step by step, as it worked on the previous course, including running several agents side by side. |
-| `LEARNINGS.md` | Lessons carried over from the previous course (append new entries; never overwrite). |
-| `ENGINE.md` | How to build, test and view the engine, and how to write scenes, widgets, questions, sheets and More info. |
-| `design/` | Templates for the course bible and module designs. Your designs go here. |
-| `reference/worked-examples/` | Six examples of the method's documents from an earlier course (on reading an insurer's results). Read them for their form. |
-| `src/`, `build/`, `tests/`, `tools/`, `package.json` | The engine, its tests and tools. |
+| **17 episodes** | Animated scenes with captions, step mode (→ next page, ← back), More info notes (I) with the maths worked step by step, three or more decisions per episode, a cheat sheet, and a 16–19 question finale (fresh figures every sitting; five questions review earlier episodes) |
+| **The Lab** | Build-from-scratch exercises on the running examples, and 10 hands-on Python guides on freMTPL2 (about 680,000 real French motor policies) and the Small Motor Book, with the real output of every code block |
+| **The Forum** | Six modelling exercises (by calculator, in Python on the Small Motor Book, in Python on freMTPL2) with answers checked within a tolerance, and an end-to-end capstone |
+| **The Index** | 171 terms, each linked to the episode that introduces it |
+| **Results** | Weak topics and spaced review (missed questions return after a week and a month) |
 
-## Your first steps
+Episodes: 1 What insurance pricing is · 2 Data and exposure · 3 The probability you need ·
+4 From regression to GLM · 5 Fitting by maximum likelihood · 6 The frequency model ·
+7 Severity and large losses · 8 Splitting the claim · 9 Goodness of fit · 10 Diagnostics ·
+11 Better rating factors · 12 Thin data: bodily injury · 13 Pure premium and Tweedie ·
+14 From model to tariff · 15 Impact and regulation · 16 Beyond GLMs · 17 Traps and failures.
 
-1. Read `AGENTS.md`, then `COURSE-DESIGN.md`, `PLAYBOOK.md`, `LEARNINGS.md` and `ENGINE.md`.
-2. Check the engine runs: `python3 build/build.py`, `npm test`, `sh tools/run_python_tests.sh`.
-   Open `dist/index.html` and play the demo (→ steps pages, I opens More info).
-3. Ask the owner the open questions below (at most five, in one round).
-4. Write `TODO.md` (see `PLAYBOOK.md` for a proven task order) and get it approved.
+## Running examples
+- **Tiny Motor Book** (`tools/bible/tiny_book.py`): 4 cells, older/young drivers × standard/sports
+  cars, worked by pencil (Bailey fitting, deviance, Gini, off-balance).
+- **Small Motor Book** (`tools/bible/small_book_sim.py`): 50,000 simulated policies, five rating
+  factors, four perils, known true relativities and a planted young × sports interaction. Built only
+  from `random.random()`, so it is identical on every Python version; learners can regenerate it.
+- **Every figure on screen comes from a script** (`tools/bible/make_figures.py` writes
+  `src/content/bible/figures.js`); shown results are computed from the rounded figures shown.
 
-## Open questions for the owner
+## Build and check
+Python 3 (standard library) and Node 20 or 22; Chromium with Playwright for screenshots.
 
-1. **Subject, audience and level.** Who is the learner, what do they already know, and what
-   should they be able to do at the end?
-2. **The syllabus.** Is there a syllabus already, or should one be proposed (`SYLLABUS.md`)?
-3. **The running example.** Every course needs one small worked case that can be calculated by
-   hand and is reused in every episode (the previous course used a toy model with 10 words).
-   What should it be for this subject?
-4. **Practice and real-world material.** What do the hands-on guides use (software, data), and
-   who supplies real documents for the case bank (quotes must be real, short and linked)?
-5. **The story.** What journey does the home-screen map show (the previous course followed one
-   prompt through a model)?
+```
+python3 tools/bible/make_figures.py      # regenerate every figure
+python3 build/build.py                   # write dist/index.html
+npm test                                 # JavaScript tests
+sh tools/run_python_tests.sh             # Python tests (figures, spine, glossary)
+python3 tools/checks/term_order.py       # no term used before the episode that teaches it
+node tools/probes/page_shots.cjs dist/index.html shots ep05-s1   # screenshot every page of scenes
+```
 
-## Non-negotiables carried over from the owner
+Dev-only reference answers for the freMTPL2 guides and exercises: `tools/reference/` (needs pandas,
+numpy, statsmodels, scikit-learn and network access to OpenML; not shipped in the course).
 
-- Film-style, highly visual, colourful; the animation *is* the explanation.
-- **Step mode by default:** the course waits on every page until the learner presses →, can go
-  back with ←, and shows a page number (scene.beat) so the learner knows where they are.
-- **More info notes:** wherever a page's caption cannot cover a concept in depth, the page gets
-  a More info note (the ⓘ button) that explains it fully, step by step, in plain words.
-- Nothing may sit over the top of the picture; text never overlaps text.
-- Every figure comes from a script (`tools/bible/`); none is typed by hand.
-- No episode uses a term before the episode that introduces it (`tools/checks/term_order.py`).
+## Market facts
+India and UAE rules used in the course were verified on 2026-12-13 and are listed with their sources
+in `design/market-facts.md`. Partly verified items are worded as reported. Rohan, his car, his insurer
+and all prices are invented; the band is an illustration in euros, not a real price.
 
-## Privacy
-
-Do not send the owner's name, email or other personal details to any outside service.
-
-## Machine facts
-
-Python 3 (standard library only), Node 20 or 22 (built-in test runner), Chromium with
-Playwright for the browser checks. No packages to install; any new dependency needs the
-owner's approval.
+## Where things are
+- `src/content/epNN/`: each episode's scenes, questions and cheat sheet; `src/content/shared/`: drawing kit.
+- `design/`: the course bible, module designs, visual and market notes, review notes.
+- `COURSE-DESIGN.md`, `SYLLABUS.md`, `TODO.md`, `LEARNINGS.md`, `CHANGELOG.md`: decisions, plan and history.
+- `ENGINE.md`, `PLAYBOOK.md`, `KIT-README.md`, `AGENTS.md`: the film engine and the method it was built with.

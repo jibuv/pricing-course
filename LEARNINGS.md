@@ -77,3 +77,38 @@ this engine and method; add a dated entry at the end of every session.
 
 ### Tags
 #running-example #figures #reproducibility #user-preference
+
+## 2026-12-13 — Building episodes 2–16 with helper agents
+
+### What Worked
+- A written brief (`design/AGENT-BRIEF.md`), a finished reference episode and a private check script
+  (`tools/agent_check.sh`) let ten agents build episodes side by side without touching shared files.
+- A registration script (`tools/register_episode.sh`) and a course-wide episode test made integration
+  a two-minute step; review questions are added centrally (`src/content/course/review_mix.js`).
+- Generating the Lab guides' outputs by running them (`tools/reference/make_guides.py`) guarantees
+  every "what you should see" is real.
+- Verifying market facts with a research agent before writing; it corrected two assumptions
+  (UAE limits come from Decision No. 30 of 2016; the minimum is a fixed amount, the maximum 5% of value).
+
+### What Didn't
+- Agents briefed with literal figures kept stale numbers when a figure changed; brief with keys
+  (`bibleFigures.rohan.after_ncb`), never values.
+- Two agents' files defined the same top-level name in different files of one episode: the build
+  rejects it; check the build before trusting an agent's report.
+- "slide" (as in slider) is a banned caption word; captions say "move" or "drag the handle".
+- The account's 5-hour usage limit stopped six agents at once; their saved work could be checked and
+  finished by the lead, and paused agents resumed after the reset.
+- A review picker stepping by 5 through 15 questions cycled through only 3 of them; step by 1.
+- `ctx.animate` keeps its end state, so setting `style.opacity` after an animation has no effect.
+
+### User Preferences Surfaced
+- "pls continue working till this course is done. you have full authority to make decisions."
+- Push the finished project to github.com/jibuv/pricing-course.
+
+### Decisions & Rationale
+- Rohan's band follows the real UAE saloon structure (fixed minimum, maximum 5% of value): quote €1,200.
+- Rohan's repair severity is computed from the rounded base and relativity shown on screen (€3,796).
+- The dial widget's readout moved below the dial so it never meets the needle.
+
+### Tags
+#agents #integration #figures #user-preference #engine
