@@ -34,7 +34,7 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 
 ### 2. Course bible
 - [x] `tools/bible/glm_fit.py`: stdlib Poisson, Gamma and logistic fits (IRLS) + Bailey; unit tests.
-- [ ] `tools/bible/tiny_book.py`: Tiny Motor Book and every figure from it; reconcile tests.
+- [x] `tools/bible/tiny_book.py`: Tiny Motor Book and every figure from it; reconcile tests.
 - [ ] `tools/bible/small_book.py`: seeded claim-level simulation (5 factors, 4 perils); tests that fits recover the truth.
 - [ ] Wire both into `make_figures.py`; regenerate `figures.js`.
 - [ ] `design/00-course-bible.md`: story, 17-station map, running examples, plants and payoffs.

@@ -22,20 +22,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 JSON_OUT = os.path.join(ROOT, "design", "bible-figures.json")
 JS_OUT = os.path.join(ROOT, "src", "content", "bible", "figures.js")
-AS_OF = "YYYY-MM"  # the date real-world figures are true as of; shown on screen as "Illustration, as of ..."
+AS_OF = "2026-12"  # the date real-world figures are true as of; shown on screen as "Illustration, as of ..."
 sys.path.insert(0, HERE)
 
 
 def example_figures():
-    """A worked example: replace with your running example's real calculations."""
+    """The kit's demo episode still reads these; removed when the demo is retired."""
     sides = [2, 3, 4]
     return {"squares": [{"side": s, "area": s * s} for s in sides], "total_area": sum(s * s for s in sides)}
 
 
 def gather():
+    import tiny_book
     return {
         "as_of": AS_OF,
         "example": example_figures(),
+        "tiny": tiny_book.figures(),
     }
 
 
