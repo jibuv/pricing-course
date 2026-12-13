@@ -42,7 +42,7 @@ export function ep11Q03(rng) {
   const answer = ep11R((n1 + n2) / (e1 + e2), 4);
   return ep11Q(3, "Merging two bands", "numeric", {
     prompt: `A thin band has ${e1} car-years and ${n1} claims. Its neighbour has ${motorNum(e2)} car-years and ${n2} claims. What is the frequency of the merged band? (4 decimals)`,
-    answer, tolerance: 0.00005, unit: " claims per car-year",
+    answer, tolerance: 0.00005, unit: "",
     picture: { kind: "table", title: "The two bands", header: ["Band", "Car-years", "Claims"], rows: [["Thin", String(e1), String(n1)], ["Neighbour", motorNum(e2), String(n2)]] },
     explain: `Add the tops and the bottoms first: (${n1} + ${n2}) ÷ (${e1} + ${motorNum(e2)}) = ${n1 + n2} ÷ ${motorNum(e1 + e2)} = ${motorDec(answer, 4)}. Averaging the two frequencies would give the thin band as much weight as one ${Math.round(e2 / e1)} times its size.`,
   });
