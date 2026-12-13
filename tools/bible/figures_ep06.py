@@ -32,9 +32,9 @@ def rohan_prediction():
     f = rohan.figures()["od_frequency_without_interaction"]
     base = f["base"]
     age, body, loc = (f["factors"][k] for k in ("driver_age=18-24", "body=sports", "location=metro"))
-    steps = [base]
+    steps = [base]  # running products, shown to 5 decimals so the last rounds as the bible does
     for v in (age, body, loc):
-        steps.append(_r(steps[-1] * v, 4))
+        steps.append(_r(steps[-1] * v, 5))
     return {"base": base, "age": age, "body": body, "location": loc, "steps": steps,
             "frequency": f["frequency"], "exposure": 1.0}
 
@@ -68,11 +68,12 @@ def rebasing():
     k = old["hatchback"]
     new = {b: _r(v / k, 3) for b, v in old.items()}
     base_old = m["base_frequency"]
-    base_new = _r(base_old * k, 4)
+    base_new = _r(base_old * k, 5)
     pred_old = {b: _r(base_old * v, 4) for b, v in old.items()}
     pred_new = {b: _r(base_new * v, 4) for b, v in new.items()}
     return {"divide_by": k, "old": old, "new": new, "base_old": base_old, "base_new": base_new,
             "pred_old": pred_old, "pred_new": pred_new,
+            "forgot_base": _r(base_old * new["sports"], 4), "forgot_relativity": _r(base_new * old["sports"], 4),
             "agree": all(abs(pred_old[b] - pred_new[b]) < 5e-5 for b in old)}
 
 
@@ -171,8 +172,11 @@ def grouped_vs_policy():
 def plant():
     od = small_book.figures()["od_frequency"]
     rel, true = od["model"]["relativities"], od["true"]
-    return {k: {"fitted": rel[k]["fitted"], "low": rel[k]["low"], "high": rel[k]["high"], "true": true[k]}
-            for k in ("body=sports", "driver_age=18-24")}
+    inside = sum(1 for k in true if rel[k]["low"] <= true[k] <= rel[k]["high"])
+    out = {k: {"fitted": rel[k]["fitted"], "low": rel[k]["low"], "high": rel[k]["high"], "true": true[k],
+               "gap_pct": _r((rel[k]["fitted"] / true[k] - 1) * 100, 1)}
+           for k in ("body=sports", "driver_age=18-24")}
+    return dict(out, inside=inside, total=len(true))
 
 
 def extra():

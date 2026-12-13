@@ -41,7 +41,7 @@ const courseEpisodeRows = [
 ];
 
 /** Episodes that have been built and can be played. */
-export const courseBuiltIds = ["ep01"];
+export const courseBuiltIds = ["ep01", "ep06"];
 
 /** @type {Episode[]} */
 export const courseEpisodes = courseEpisodeRows.map(([number, id, title, colour, accent]) => (
