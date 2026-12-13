@@ -32,6 +32,16 @@ def example_figures():
     return {"squares": [{"side": s, "area": s * s} for s in sides], "total_area": sum(s * s for s in sides)}
 
 
+def fremtpl2_answers():
+    """Reference answers for the freMTPL2 guides and exercises, computed dev-time by
+    tools/reference/fremtpl2_recipe.py (needs pandas and statsmodels) and stored as JSON."""
+    path = os.path.join(ROOT, "tools", "reference", "fremtpl2_answers.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as handle:
+        return json.load(handle)
+
+
 def gather():
     import rohan
     import small_book
@@ -42,6 +52,7 @@ def gather():
         "tiny": tiny_book.figures(),
         "small": small_book.figures(),
         "rohan": rohan.figures(),
+        "fremtpl2": fremtpl2_answers(),
     }
 
 

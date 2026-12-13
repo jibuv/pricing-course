@@ -1,0 +1,47 @@
+{
+ "rows": 678013,
+ "train_rows": 542411,
+ "test_rows": 135602,
+ "train_frequency": 0.0738,
+ "freq_intercept": 0.2397,
+ "freq_rel_age_18_21": 0.963,
+ "freq_rel_area_F": 1.219,
+ "freq_rel_diesel": 1.22,
+ "freq_coef_log_bm": 2.062,
+ "pearson_chi2_over_df": 1.681,
+ "sev_intercept": 1663.0,
+ "sev_rel_age_18_21": 1.711,
+ "large_loss_loading": 1.2148,
+ "lr_test_log_bm": {
+  "deviance_drop": 3669.5,
+  "df": 1
+ },
+ "test_gini": 0.271,
+ "rebalance_factor": 1.0217,
+ "profiles": {
+  "young_city": {
+   "frequency": 0.2713,
+   "severity": 2497.0,
+   "pure_premium": 840.71,
+   "gross_premium": 1160.95
+  },
+  "middle_town": {
+   "frequency": 0.07,
+   "severity": 1677.0,
+   "pure_premium": 145.75,
+   "gross_premium": 234.33
+  },
+  "senior_rural": {
+   "frequency": 0.0355,
+   "severity": 1730.0,
+   "pure_premium": 76.2,
+   "gross_premium": 141.6
+  }
+ },
+ "expenses": {
+  "fixed": 30,
+  "variable": 0.2,
+  "profit": 0.05
+ },
+ "cap": 100000
+}
