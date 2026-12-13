@@ -1,16 +1,16 @@
 /**
- * forum.js — The Forum: the case bank, in case files of rising difficulty, and
- * the capstone. A case file is an episode with no scenes, only a quiz whose
- * questions quote a real source (`question.source = { label, url }`); the
- * explanation is the model answer. The capstone is a playable episode.
- * Each carries `kicker`, `blurb` and `quizHeading`; case files may set
- * `quizLine` (the opening card's line, e.g. "Real pages, quoted. Pass mark: 80%.").
- *
- * Cases must be real: quote only text read on the page, short, with a link.
+ * forum.js — The Forum: modelling exercises in rising difficulty, then the capstone.
+ * This course's owner chose exercises instead of quoted real cases: the learner does a
+ * set piece of modelling and enters numbers, checked within a tolerance; the explanation
+ * is the worked solution. A case file is an episode with no scenes, only a quiz.
  */
 
-/** The case files, easiest first. */
-export const forumCaseFiles = [];
+import { forumLevel1 } from "./forum_level1.js";
+import { forumLevel23 } from "./forum_level23.js";
+import { forumCapstoneEpisode } from "./capstone.js";
 
-/** The capstone episode, or null until it is built. */
-export const forumCapstone = null;
+/** The exercises, easiest first. */
+export const forumCaseFiles = [...forumLevel1, ...forumLevel23];
+
+/** The capstone episode. */
+export const forumCapstone = forumCapstoneEpisode;

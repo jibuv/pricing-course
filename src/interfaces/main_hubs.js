@@ -56,10 +56,10 @@ export function mainShowForum() {
   mainAppEl.dataset.screen = "page";
   hubScreenRender({
     appEl: mainAppEl, world: "forum", title: "The Forum",
-    intro: "Real documents from the field, read the way this course taught you.",
+    intro: "Do the modelling yourself: by calculator, then in Python on the Small Motor Book and on real data. Your numbers are checked.",
     sections: [
       {
-        heading: "Case files", note: "Easiest first. Each answer explains the reasoning, like a model answer.",
+        heading: "Modelling exercises", note: "Easiest first. Each answer is checked within a tolerance and comes with a worked solution.",
         cards: forumCaseFiles.map((file) => ({ href: routeQuiz(file.id), kicker: file.kicker, title: file.title, blurb: file.blurb, mark: mainHubMark(file.id) })),
       },
       {
