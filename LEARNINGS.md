@@ -54,3 +54,26 @@ this engine and method; add a dated entry at the end of every session.
 
 ### Tags
 #carried-over #method #engine #review
+
+## 2026-12-13 — Plan approved; running examples built
+
+### What Worked
+- Planning in chat first (episode list → maths per episode → owner decisions) before touching the kit.
+- A plain-Python IRLS (`tools/bible/glm_fit.py`) matches statsmodels to 5 decimals on the Tiny Motor Book, so the figure scripts stay standard-library only.
+- Building every sampler from `random.random()` makes the Small Motor Book identical on any Python version; learners can regenerate it for Forum exercises.
+
+### What Didn't
+- A 75%-of-value cap on partial repairs was blamed for a severity miss; it was chance noise instead. Test the sampler and raw group means before changing a model.
+- The first seed showed two 95% intervals missing the truth, which would confuse beginners in episodes 6–7.
+
+### User Preferences Surfaced
+- "dont start building lets first plan it": plan first, build only after approval.
+- Audience UAE and India; nothing US-specific; currency does not matter (euros chosen to match freMTPL2).
+- Forum = modelling exercises with checked numeric answers, not quoted real cases.
+
+### Decisions & Rationale
+- Small Motor Book seed chosen openly by written criteria (`seed_check.py`, tested); "1 in 20 intervals miss" is taught in episode 9 by re-simulating, not by a lucky seed.
+- The Tiny Motor Book's interaction is not significant as is but is at 10× the data; kept as a lesson.
+
+### Tags
+#running-example #figures #reproducibility #user-preference
