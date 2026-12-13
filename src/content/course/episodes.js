@@ -19,15 +19,29 @@
  * @property {number} height Kept for the old shelf (unused by the map).
  */
 
-/** [number, id, title, background, accent]. Placeholders: replace with your own. */
+/** [number, id, title, background, accent]; the backgrounds match styles/worlds.css. */
 const courseEpisodeRows = [
-  [1, "demo", "The engine demo", "#1B2F6B", "#7FC8FF"],
-  [2, "ep02", "Your second episode", "#0F4A3C", "#FF7A59"],
-  [3, "ep03", "Your third episode", "#5A1748", "#FFC23D"],
+  [1, "ep01", "What insurance pricing is", "#16365C", "#FFC23D"],
+  [2, "ep02", "Data and exposure", "#2B2F4A", "#7FC8FF"],
+  [3, "ep03", "The probability you need", "#3B1F4A", "#FF8FB1"],
+  [4, "ep04", "From regression to GLM", "#0F4A3C", "#3DDBB5"],
+  [5, "ep05", "Fitting by maximum likelihood", "#4A2A12", "#FFC23D"],
+  [6, "ep06", "The frequency model", "#12424F", "#FF7A59"],
+  [7, "ep07", "Severity and large losses", "#3A2340", "#FFB03B"],
+  [8, "ep08", "Splitting the claim", "#2F3A1E", "#C8F25A"],
+  [9, "ep09", "Goodness of fit", "#1E2B44", "#7FE7FF"],
+  [10, "ep10", "Diagnostics", "#422020", "#FFC23D"],
+  [11, "ep11", "Better rating factors", "#1C3D35", "#B79CFF"],
+  [12, "ep12", "Thin data: bodily injury", "#4A3A1A", "#FFD27F"],
+  [13, "ep13", "Pure premium and Tweedie", "#2A1E4A", "#3DDBB5"],
+  [14, "ep14", "From model to tariff", "#13404A", "#FFC23D"],
+  [15, "ep15", "Impact and regulation", "#33283F", "#7FC8FF"],
+  [16, "ep16", "Beyond GLMs", "#102A3A", "#7FE7FF"],
+  [17, "ep17", "Traps and failures", "#3A1414", "#FF4F6D"],
 ];
 
 /** Episodes that have been built and can be played. */
-export const courseBuiltIds = ["demo"];
+export const courseBuiltIds = [];
 
 /** @type {Episode[]} */
 export const courseEpisodes = courseEpisodeRows.map(([number, id, title, colour, accent]) => (

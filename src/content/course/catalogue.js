@@ -4,12 +4,11 @@
  * here too, so `#play=` and `#quiz=` reach them.
  */
 
-import { demoEpisode } from "../demo/episode.js";
 import { practiceEpisodes } from "../practice/practice.js";
 import { forumCaseFiles, forumCapstone } from "../forum/forum.js";
 
 /** The episodes in course order: register each new one here. */
-export const coursePlayableEpisodes = [demoEpisode];
+export const coursePlayableEpisodes = [];
 
 /**
  * Look a playable episode up by its id.

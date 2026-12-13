@@ -602,5 +602,88 @@
     "over_40k": 0.593
    }
   }
+ },
+ "rohan": {
+  "profile": {
+   "driver_age": "18-24",
+   "body": "sports",
+   "location": "metro",
+   "vehicle_age": "3-7",
+   "value_band": "15k-40k",
+   "value": 24000,
+   "ncb_years": 0
+  },
+  "od_frequency": {
+   "base": 0.062,
+   "factors": {
+    "driver_age=18-24": 1.807,
+    "body=sports": 1.257,
+    "location=metro": 1.225,
+    "young_x_sports": 1.416
+   },
+   "frequency": 0.2443
+  },
+  "od_frequency_without_interaction": {
+   "base": 0.0613,
+   "factors": {
+    "driver_age=18-24": 1.902,
+    "body=sports": 1.364,
+    "location=metro": 1.226
+   },
+   "frequency": 0.195
+  },
+  "od_severity": {
+   "p_total_loss": 0.0514,
+   "eta": -2.915,
+   "total_loss_cost": 19200.0,
+   "partial_severity": 3795.0,
+   "severity": 4587.0
+  },
+  "tp_property_frequency": {
+   "base": 0.0376,
+   "factors": {
+    "driver_age=18-24": 1.564,
+    "location=metro": 1.198
+   },
+   "frequency": 0.0705
+  },
+  "tp_injury_frequency": 0.00581,
+  "portfolio": {
+   "pd_severity": 2158.0,
+   "bi_to_pd_ratio": 0.0824,
+   "bi_capped_severity": 15980.0,
+   "large_loss_load": 1.13,
+   "bi_claims_over_cap": 3
+  },
+  "lines": {
+   "own_damage": 1120.6,
+   "tp_property": 152.14,
+   "tp_injury": 92.84,
+   "large_loss_load": 1.13
+  },
+  "pure_premium": 1366.71,
+  "expenses": {
+   "fixed": 60,
+   "variable": 0.2,
+   "profit": 0.05
+  },
+  "gross": 1902.28,
+  "ncb_scale": [
+   0.0,
+   0.2,
+   0.25,
+   0.35,
+   0.45,
+   0.5
+  ],
+  "ncb_discount": 0.0,
+  "after_ncb": 1902.28,
+  "band": {
+   "floor": 480.0,
+   "cap": 1440.0,
+   "floor_pct": 0.02,
+   "cap_pct": 0.06
+  },
+  "final_price": 1440.0
  }
 }

@@ -33,6 +33,7 @@ def example_figures():
 
 
 def gather():
+    import rohan
     import small_book
     import tiny_book
     return {
@@ -40,6 +41,7 @@ def gather():
         "example": example_figures(),
         "tiny": tiny_book.figures(),
         "small": small_book.figures(),
+        "rohan": rohan.figures(),
     }
 
 

@@ -53,8 +53,8 @@ test("the demo cheat sheet has lines and glossary terms", () => {
   for (const entry of demoEpisode.sheet.terms) assert.equal(typeof entry.definition, "string");
 });
 
-test("every open spine has an episode behind it", () => {
-  assert.equal(courseEpisodeById("demo"), demoEpisode);
+test("every open station has an episode behind it", () => {
+  assert.equal(courseEpisodeById("demo"), null, "the demo is no longer on the map");
   const open = courseEpisodes.filter((episode) => episode.available).map((episode) => episode.id);
   for (const id of open) assert.ok(courseEpisodeById(id), `${id} can be played`);
   assert.equal(new Set(courseEpisodes.map((episode) => episode.id)).size, courseEpisodes.length);

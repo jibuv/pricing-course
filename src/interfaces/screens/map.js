@@ -59,9 +59,9 @@ export function mapRender(options) {
 
   const legend = svgEl("g", { class: "map-legend" }, room);
   mapLegend.forEach(([tone, text], i) => {
-    const y = 650 + i * 30;
-    svgEl("line", { class: `map-track map-track-${tone}`, x1: 80, y1: y, x2: 120, y2: y }, legend);
-    svgText(text, { class: "map-legend-text", x: 134, y: y + 7 }, legend);
+    const x = 80 + i * 250;  // one row along the bottom, above the signs
+    svgEl("line", { class: `map-track map-track-${tone}`, x1: x, y1: 740, x2: x + 36, y2: 740 }, legend);
+    svgText(text, { class: "map-legend-text", x: x + 48, y: 747 }, legend);
   });
   mapSignsDraw(room, options.onPlace || (() => {}), (line) => { hoverLine.textContent = line; });
   const actions = shelfActionsDraw({ room, onExport: options.onExport || (() => {}), onImport: options.onImport || (() => {}) });

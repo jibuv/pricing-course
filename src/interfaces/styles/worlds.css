@@ -1,0 +1,32 @@
+/* worlds.css — the motor course's colours.
+   :root adds the course-wide data tones (one meaning for the whole course):
+     exposure = time at risk, claims = claim counts, cost = money paid out,
+     premium = money charged, model = a fitted or predicted value.
+   Each episode then gets its colour world, [data-world="epNN"], with the token
+   names the engine needs (deep-water background, teal, amber, ember, plum, lime gold). */
+
+:root {
+  --tone-exposure: #7FC8FF;
+  --tone-claims: #FF7A59;
+  --tone-cost: #FFC23D;
+  --tone-premium: #3DDBB5;
+  --tone-model: #B79CFF;
+}
+
+[data-world="ep01"] { --colour-deep-water: #16365C; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep02"] { --colour-deep-water: #2B2F4A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep03"] { --colour-deep-water: #3B1F4A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep04"] { --colour-deep-water: #0F4A3C; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep05"] { --colour-deep-water: #4A2A12; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep06"] { --colour-deep-water: #12424F; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep07"] { --colour-deep-water: #3A2340; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep08"] { --colour-deep-water: #2F3A1E; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep09"] { --colour-deep-water: #1E2B44; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep10"] { --colour-deep-water: #422020; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep11"] { --colour-deep-water: #1C3D35; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep12"] { --colour-deep-water: #4A3A1A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep13"] { --colour-deep-water: #2A1E4A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep14"] { --colour-deep-water: #13404A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep15"] { --colour-deep-water: #33283F; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep16"] { --colour-deep-water: #102A3A; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
+[data-world="ep17"] { --colour-deep-water: #3A1414; --colour-teal: #2FB3A6; --colour-amber: #F4A63A; --colour-ember: #E0492C; --colour-plum: #9B6BC0; --colour-lime-gold: #C8D85A; }
