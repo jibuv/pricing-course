@@ -126,22 +126,22 @@ function ep01s4Setup(ctx) {
   ep01s4State.freq = formulaDraw(ctx, fRow([
     fText("Frequency", { id: "f-name", tone: "claims" }), fOp("=", { id: "f-eq" }),
     fFrac(fText("claims", { tone: "claims" }), fText("exposure", { tone: "exposure" }), { id: "f-frac" }),
-  ]), { x: 420, y: 170, size: 46 });
+  ]), { x: 420, y: 170, size: 46, align: "centre" });
   ep01s4State.sev = formulaDraw(ctx, fRow([
     fText("Severity", { id: "s-name", tone: "cost" }), fOp("=", { id: "s-eq" }),
     fFrac(fText("cost", { tone: "cost" }), fText("claims", { tone: "claims" }), { id: "s-frac" }),
-  ]), { x: 1180, y: 170, size: 46 });
+  ]), { x: 1180, y: 170, size: 46, align: "centre" });
   ep01s4State.pure = formulaDraw(ctx, fRow([
     fText("Pure premium", { id: "p-name", tone: "premium" }), fOp("=", { id: "p-eq" }),
     fFrac(fText("claims", { tone: "claims" }), fText("exposure", { tone: "exposure" }), { id: "p-f" }), fOp("×", { id: "p-x" }),
     fFrac(fText("cost", { tone: "cost" }), fText("claims", { tone: "claims" }), { id: "p-s" }), fOp("=", { id: "p-eq2" }),
     fFrac(fText("cost", { tone: "cost" }), fText("exposure", { tone: "exposure" }), { id: "p-r" }),
-  ]), { x: 800, y: 400, size: 46 });
+  ]), { x: 800, y: 400, size: 46, align: "centre" });
   ep01s4State.numbers = formulaDraw(ctx, fRow([
     fNum(motorDec(ep01Crowd2.frequency, 2), { id: "n-f", tone: "claims" }), fOp("×", { id: "n-x" }),
     fNum(motorEur(ep01Crowd2.average_claim), { id: "n-s", tone: "cost" }), fOp("=", { id: "n-eq" }),
     fNum(motorEur(ep01Crowd2.per_driver), { id: "n-p", tone: "premium" }),
-  ]), { x: 800, y: 590, size: 50 });
+  ]), { x: 800, y: 590, size: 50, align: "centre" });
   formulaHide(ep01s4State.freq, ["f-name", "f-eq", "f-frac"]);
   formulaHide(ep01s4State.sev, ["s-name", "s-eq", "s-frac"]);
   formulaHide(ep01s4State.pure, ["p-name", "p-eq", "p-f", "p-x", "p-s", "p-eq2", "p-r"]);

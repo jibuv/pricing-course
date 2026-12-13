@@ -19,7 +19,7 @@ function ep01s1Setup(ctx) {
   ctx.el("rect", { x: 0, y: 560, width: 1600, height: 6, style: "fill: rgba(251,241,220,0.25)" });
   ep01s1State.car = motorCar(ctx, ctx.root, 560, 560, { body: "sports", tone: "claims", scale: 1.5 });
   ep01s1State.person = motorPerson(ctx, ctx.root, 260, 560, { tone: "paper", scale: 1.1, label: "Rohan, 22" });
-  ep01s1State.phone = motorPhone(ctx, ctx.root, 1180, 330, { title: "Car insurance, 1 year", figure: "", sub: "Comprehensive cover" });
+  ep01s1State.phone = motorPhone(ctx, ctx.root, 1180, 330, { title: "Car insurance", figure: "", sub: "One year, full cover" });
   ep01s1State.road = ctx.el("g", {});
   for (const node of [ep01s1State.car, ep01s1State.person, ep01s1State.phone.group]) node.style.opacity = "0";
 }

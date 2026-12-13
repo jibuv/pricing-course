@@ -64,8 +64,8 @@ export function motorPerson(ctx, parent, x, y, opts = {}) {
  */
 export function motorPhone(ctx, parent, x, y, opts = {}) {
   const g = ctx.el("g", { class: "motor-phone", transform: `translate(${x} ${y})` }, parent);
-  ctx.el("rect", { x: -120, y: -230, width: 240, height: 460, rx: 34, style: "fill: #10131c; stroke: rgba(255,255,255,0.35); stroke-width: 3" }, g);
-  ctx.el("rect", { x: -104, y: -200, width: 208, height: 400, rx: 18, style: "fill: var(--colour-paper)" }, g);
+  ctx.el("rect", { x: -170, y: -230, width: 340, height: 460, rx: 34, style: "fill: #10131c; stroke: rgba(255,255,255,0.35); stroke-width: 3" }, g);
+  ctx.el("rect", { x: -152, y: -200, width: 304, height: 400, rx: 18, style: "fill: var(--colour-paper)" }, g);
   sceneText(ctx, g, opts.title || "Your quote", 0, -130, { anchor: "middle", cls: "scene-small", tone: "ink" }).style.fill = "#14232B";
   const figure = sceneText(ctx, g, opts.figure || "", 0, -40, { anchor: "middle", cls: "scene-big" });
   figure.style.fill = "#14232B";

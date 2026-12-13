@@ -114,7 +114,7 @@ export const ep01Decision3 = {
         return `Young drivers in sports cars: ${motorDec(c.frequency, 4)} × ${motorEur(c.severity)} = ${motorEur(c.pure_premium)} per car-year, more than three times older drivers in standard cars.`;
       })(),
       run: async (ctx) => {
-        ep01d3State.grid.group.style.opacity = "0.15";
+        ep01d3State.grid.group.style.opacity = "0";
         ep01d3State.group.replaceChildren();
         ep01d3State.bars = motorBars(ctx, ctx.root, {
           x: 560, y: 190, width: 640, step: 100,
