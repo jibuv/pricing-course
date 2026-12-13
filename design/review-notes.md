@@ -5,3 +5,4 @@
   so keyboard users get a hint after each arrow press.
 - LEARNINGS: ctx.animate keeps its end state, so setting style.opacity after an animation has no effect (ep10 agent).
 - ep08 uses "ten equal groups" because "decile" is introduced in episode 10 (fine as is).
+- Quiz layout: a long numeric 'unit' collides with a question picture; keep units short (≤ 10 characters) when a picture is present. Check every episode in the release pass.

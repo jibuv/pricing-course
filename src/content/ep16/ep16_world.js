@@ -5,9 +5,9 @@
  */
 
 import { bibleFigures } from "../bible/figures.js";
-import { sceneText } from "../shared/scene_draw.js";
+import { sceneText, scenePill } from "../shared/scene_draw.js";
 import { motorAxes, motorPolyline } from "../shared/motor_chart.js";
-import { motorDec } from "../shared/motor_format.js";
+import { motorNum, motorDec } from "../shared/motor_format.js";
 
 /** The episode's own figures. */
 export const ep16F = bibleFigures.ep16;
@@ -52,7 +52,7 @@ export async function ep16Choose(ctx, group, spec) {
  *
  * @param {Object} ctx Scene context.
  * @param {Element} parent Where to draw.
- * @param {{x: number, y: number, width: number, height: number}} at Bottom-left corner and size.
+ * @param {{x: number, y: number, width: number, height: number, xlabel?: string}} at Bottom-left corner and size.
  * @returns {{group: Element, dots: Element, sx: function(number): number, sy: function(number): number, line: function(number[], string, number=): Element}} The chart.
  */
 export function ep16AgeChart(ctx, parent, at) {
@@ -61,7 +61,7 @@ export function ep16AgeChart(ctx, parent, at) {
     x: at.x, y: at.y, width: at.width, height: at.height, xmin: 18, xmax: 80, ymin: 0.03, ymax: 0.17,
     xticks: [20, 30, 40, 50, 60, 70, 80].map((v) => ({ v, t: String(v) })),
     yticks: [0.05, 0.1, 0.15].map((v) => ({ v, t: motorDec(v, 2) })),
-    xlabel: "driver age, whole years", ylabel: "claims per car-year",
+    xlabel: at.xlabel === undefined ? "driver age, whole years" : at.xlabel, ylabel: "claims per car-year",
   });
   const { sx, sy } = axes;
   const g = ep16F.gam;
@@ -106,5 +106,30 @@ export function ep16Flask(ctx, parent, x, y, word, tone) {
   ctx.el("path", { d: "M-46 -6 L46 -6 L70 30 Q76 46 60 46 L-60 46 Q-76 46 -70 30 Z", style: `fill: var(--tone-${tone}); opacity: 0.85` }, g);
   for (const [cx, cy, r] of [[-12, -30, 7], [10, -48, 5], [0, -72, 4]]) ctx.el("circle", { cx, cy, r, style: `fill: var(--tone-${tone}); opacity: 0.7` }, g);
   sceneText(ctx, g, word, 0, 96, { anchor: "middle", size: 28, tone });
+  return g;
+}
+
+/** A node's two lines: claims ÷ car-years, and the frequency. */
+export const ep16NodeLines = (n) => [`${motorNum(n.claims)} claims ÷ ${motorNum(n.exposure, 1)}`, `frequency ${motorDec(n.frequency, 4)}`];
+
+/** The yes side of a split is its shorter list of levels; returns [yesTitle, noTitle, yesIsLeft]. */
+export function ep16Sides(split) {
+  const yesLeft = split.left.length <= split.right.length;
+  const q = ep16Question(split).replace("?", "");
+  const no = split.factor === "driver_age" && split.left[0] === "18-24" ? "Driver 25+" : `Not ${q.replace(/^Driver /, "").toLowerCase()}`;
+  return [q, no, yesLeft];
+}
+
+/** Draw one split: a question pill under the parent, two branches and two child nodes. */
+export function ep16Grow(ctx, parent, px, py, split, nodes, xs, cy, width) {
+  const g = ctx.el("g", {}, parent);
+  const [yes, no, yesLeft] = ep16Sides(split);
+  const [ny, nn] = yesLeft ? nodes : [nodes[1], nodes[0]];
+  scenePill(ctx, g, ep16Question(split), px, py, { size: 24, tone: "prompt" });
+  ep16Branch(ctx, g, px - 40, py + 20, xs[0], cy - 54, "yes");
+  ep16Branch(ctx, g, px + 40, py + 20, xs[1], cy - 54, "no");
+  ep16Node(ctx, g, xs[0], cy, { title: yes, lines: ep16NodeLines(ny), tone: "right", width });
+  ep16Node(ctx, g, xs[1], cy, { title: no, lines: ep16NodeLines(nn), tone: "muted", width });
+  g.style.opacity = "0";
   return g;
 }

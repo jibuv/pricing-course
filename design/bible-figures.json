@@ -7441,7 +7441,8 @@
     "z": 0.09,
     "z_exact": 0.0912,
     "adjustment": 1.07,
-    "inside_sqrt": 0.0083
+    "inside_sqrt": 0.0083,
+    "chance_or_more": 0.068
    },
    "rural": {
     "n": 41,
@@ -7524,6 +7525,17 @@
     17489.0,
     2049.0
    ],
+   "over_cents": [
+    129252.43,
+    117489.3,
+    102049.49
+   ],
+   "over_excess_cents": [
+    29252.43,
+    17489.3,
+    2049.49
+   ],
+   "excess_cents": 48791.22,
    "capped_severity": 15980.0,
    "load": 1.13,
    "load_exact": 1.1269,
@@ -8541,6 +8553,7 @@
    "bi_severity": 15980.0,
    "bi": 92.84,
    "large": 1.13,
+   "cap": 100000,
    "pure": 1366.96,
    "fixed": 60,
    "variable": 0.2,
@@ -10997,6 +11010,269 @@
      "claims": 0.15
     }
    ]
+  }
+ },
+ "ep17": {
+  "exposure": {
+   "free_ln": 0.99,
+   "free_ln_se": 0.068,
+   "free_ln_low": 0.854,
+   "free_ln_high": 1.126,
+   "gamma": 1.673,
+   "gamma_se": 0.11,
+   "cars": [
+    {
+     "months": 1,
+     "share": 0.083,
+     "power": -1.534,
+     "model": 0.216,
+     "times": 2.6,
+     "free_ln": 0.085
+    },
+    {
+     "months": 3,
+     "share": 0.25,
+     "power": -1.255,
+     "model": 0.285,
+     "times": 1.14,
+     "free_ln": 0.253
+    },
+    {
+     "months": 6,
+     "share": 0.5,
+     "power": -0.837,
+     "model": 0.433,
+     "times": 0.87,
+     "free_ln": 0.503
+    },
+    {
+     "months": 9,
+     "share": 0.75,
+     "power": -0.418,
+     "model": 0.658,
+     "times": 0.88,
+     "free_ln": 0.752
+    },
+    {
+     "months": 12,
+     "share": 1.0,
+     "power": 0.0,
+     "model": 1.0,
+     "times": 1.0,
+     "free_ln": 1.0
+    }
+   ],
+   "groups": [
+    {
+     "label": "up to 3 months",
+     "policies": 2424,
+     "actual": 27,
+     "crashed": 42.2,
+     "offset": 29.2,
+     "crashed_ae": 0.64,
+     "offset_ae": 0.92
+    },
+    {
+     "label": "3 to 6 months",
+     "policies": 4200,
+     "actual": 128,
+     "crashed": 103.3,
+     "offset": 108.1,
+     "crashed_ae": 1.24,
+     "offset_ae": 1.18
+    },
+    {
+     "label": "6 to 9 months",
+     "policies": 4140,
+     "actual": 143,
+     "crashed": 152.4,
+     "offset": 175.0,
+     "crashed_ae": 0.94,
+     "offset_ae": 0.82
+    },
+    {
+     "label": "9 to 12 months",
+     "policies": 4240,
+     "actual": 225,
+     "crashed": 239.0,
+     "offset": 253.0,
+     "crashed_ae": 0.94,
+     "offset_ae": 0.89
+    },
+    {
+     "label": "a full year",
+     "policies": 34996,
+     "actual": 2435,
+     "crashed": 2421.1,
+     "offset": 2392.7,
+     "crashed_ae": 1.01,
+     "offset_ae": 1.02
+    }
+   ],
+   "policies": 50000
+  },
+  "leakage": {
+   "train_policies": 40000,
+   "test_policies": 10000,
+   "shop_yes_train": 2143,
+   "shop_relativity": 244.3,
+   "young_leaky": 1.086,
+   "young_honest": 2.009,
+   "sports_leaky": 0.994,
+   "sports_honest": 1.344,
+   "train_gini": 0.898,
+   "test_gini": 0.887,
+   "quote_gini": 0.042,
+   "honest_test_gini": 0.146,
+   "honest_train_gini": 0.194,
+   "test_actual": 576,
+   "test_with_flag": 559.6,
+   "test_at_quote": 39.0,
+   "test_honest": 593.3,
+   "quote_ae": 14.8,
+   "quote_share": 0.068
+  },
+  "averaging": {
+   "freqs": [
+    0.08,
+    0.104,
+    0.12,
+    0.1925
+   ],
+   "exposures": [
+    2000,
+    500,
+    600,
+    400
+   ],
+   "claims": [
+    160,
+    52,
+    72,
+    77
+   ],
+   "freq_sum": 0.4965,
+   "simple": 0.1241,
+   "right": 0.1031,
+   "exposure": 3500,
+   "total_claims": 361,
+   "simple_claims": 434.4,
+   "over": 0.204
+  },
+  "trend": {
+   "data": "2024",
+   "data_mid": "1 July 2024",
+   "writing": "2026",
+   "accident_mid": "1 January 2027",
+   "years": 2.5,
+   "rate": 0.06,
+   "factor": 1.1568,
+   "pure": 296.57,
+   "needed": 343.07,
+   "short": 46.5,
+   "short_share": 0.1355,
+   "exposure": 3500,
+   "short_total": 162750.0,
+   "two_years": 1.1236,
+   "loss_ratio": 1.157
+  },
+  "odds": {
+   "p0": 0.083,
+   "odds0": 0.0905,
+   "odds_ratio": 2.46,
+   "odds1": 0.2225,
+   "p1": 0.182,
+   "prob_ratio": 2.19,
+   "wrong": 0.204,
+   "over": 0.121,
+   "half_wrong": 1.23,
+   "half_right": 0.711
+  },
+  "ncb": {
+   "factor": 1.3,
+   "discount": 0.2,
+   "claimer": 1.3,
+   "claim_free": 0.8,
+   "ratio": 1.625,
+   "added": 1.5,
+   "only_ncb": 1.25,
+   "overcharge": 0.25,
+   "price": 1000.0,
+   "claimer_price": 1300.0,
+   "claim_free_price": 800.0,
+   "fixed_claim_free": 1000.0,
+   "fixed_claimer": 1300.0
+  },
+  "selection": {
+   "quotes": 1000,
+   "careful": 600,
+   "risky": 400,
+   "f_careful": 0.1,
+   "f_risky": 0.25,
+   "accept_careful": 0.25,
+   "accept_risky": 0.75,
+   "booked_careful": 150,
+   "booked_risky": 300,
+   "booked": 450,
+   "claims_booked": 90.0,
+   "claims_all": 160.0,
+   "seen": 0.2,
+   "quoted": 0.16,
+   "over": 0.25,
+   "risky_share_quoted": 0.4,
+   "risky_share_booked": 0.667,
+   "up": {
+    "accept_careful": 0.15,
+    "accept_risky": 0.7,
+    "booked_careful": 90,
+    "booked_risky": 280,
+    "booked": 370,
+    "claims": 79.0,
+    "seen": 0.2135
+   }
+  },
+  "off_balance": {
+   "old_total": 1233600.0,
+   "new_total": 1388962.56,
+   "hidden_rise": 0.1259,
+   "new_base": 266.44,
+   "old_base": 300,
+   "factor": 0.8881,
+   "rise_amount": 155362.56,
+   "exposure": 3500,
+   "cells": [
+    {
+     "cell": "older_standard",
+     "old_price": 300.0,
+     "new_at_old_base": 300.0,
+     "new_price": 266.44
+    },
+    {
+     "cell": "older_sports",
+     "old_price": 360.0,
+     "new_at_old_base": 431.4,
+     "new_price": 383.14
+    },
+    {
+     "cell": "young_standard",
+     "old_price": 420.0,
+     "new_at_old_base": 487.8,
+     "new_price": 433.23
+    },
+    {
+     "cell": "young_sports",
+     "old_price": 504.0,
+     "new_at_old_base": 701.46,
+     "new_price": 622.99
+    }
+   ]
+  },
+  "recap": {
+   "quote": 1200.0,
+   "technical": 1902.61,
+   "gap": 702.61,
+   "pure": 1366.96,
+   "gap_share": 0.369
   }
  }
 }

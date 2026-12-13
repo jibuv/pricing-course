@@ -204,6 +204,8 @@ def large():
                      "attritional": attr, "load": load, "sum": _r(attr + load, 2)})
     return {"claims": len(bi), "cap": CAP, "exposure": e, "total": total, "capped_total": capped,
             "excess": excess, "over": [_r(c, 0) for c in over], "over_excess": [_r(c - CAP, 0) for c in over],
+            "over_cents": [_r(c, 2) for c in over], "over_excess_cents": [_r(c - CAP, 2) for c in over],
+            "excess_cents": _r(sum(_r(c - CAP, 2) for c in over), 2),
             "capped_severity": _r(capped / len(bi), 0), "load": _r(excess / e, 2),
             "load_exact": _r(excess / e, 4), "pure_premium": _r(total / e, 2), "caps": caps,
             "steady_claims": 10,

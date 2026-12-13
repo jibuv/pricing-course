@@ -24,7 +24,7 @@ export function ep01Q02(rng) {
   const n = rng.int(40, 260);
   return ep01Q(2, "Frequency", "numeric", {
     prompt: `A group of drivers has ${motorNum(e)} car-years of exposure and ${n} claims. What is its frequency? (4 decimals)`,
-    answer: r4(n / e), tolerance: 0.00005, unit: " claims per car-year",
+    answer: r4(n / e), tolerance: 0.00005, unit: "",
     picture: { kind: "table", title: "The group", header: ["Measure", "Value"], rows: [["Exposure", motorNum(e)], ["Claims", String(n)]] },
     explain: `Frequency = claims ÷ exposure = ${n} ÷ ${motorNum(e)} = ${motorDec(n / e, 4)} claims per car-year.`,
   });

@@ -136,7 +136,7 @@ def rohan_tag():
         "pd_frequency": pd["frequency"], "pd_severity": bits["pd_severity"], "pd": q["lines"]["tp_property"],
         "bi_ratio": bits["bi_to_pd_ratio"], "bi_frequency": q["tp_injury_frequency"],
         "bi_severity": bits["bi_capped_severity"], "bi": q["lines"]["tp_injury"],
-        "large": q["lines"]["large_loss_load"], "pure": q["pure_premium"],
+        "large": q["lines"]["large_loss_load"], "cap": rohan.LARGE_CAP, "pure": q["pure_premium"],
         "fixed": e["fixed"], "variable": e["variable"], "profit": e["profit"], "plr": plr, "top": top,
         "gross": gross, "variable_amount": _r(e["variable"] * gross, 2), "profit_amount": _r(e["profit"] * gross, 2),
         "wrong_on_top": _r(top * (1 + e["variable"] + e["profit"]), 2),

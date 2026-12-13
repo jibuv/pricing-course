@@ -97,15 +97,15 @@ function ep13s2Setup(ctx) {
   sceneText(ctx, ctx.root, "Both models use a log link: a base times relativities", 800, 80, { anchor: "middle", cls: "scene-small" });
   ep13s2State.f1 = formulaDraw(ctx, fRow([
     fText("pure premium", { id: "a-pp", tone: "premium" }), fOp("=", { id: "a-eq" }),
-    fParen(fRow([fText("base"), fSub(fText(" "), fText("f")), fOp("×"), fText("rel"), fSub(fText(" "), fText("f"))]), "(", { id: "a-f", tone: "claims" }),
+    fParen(fRow([fSub(fText("base"), fText("f")), fOp("×"), fSub(fText("rel"), fText("f"))]), "(", { id: "a-f", tone: "claims" }),
     fOp("×", { id: "a-x" }),
-    fParen(fRow([fText("base"), fSub(fText(" "), fText("s")), fOp("×"), fText("rel"), fSub(fText(" "), fText("s"))]), "(", { id: "a-s", tone: "cost" }),
+    fParen(fRow([fSub(fText("base"), fText("s")), fOp("×"), fSub(fText("rel"), fText("s"))]), "(", { id: "a-s", tone: "cost" }),
   ]), { x: 800, y: 210, size: 44, align: "centre" });
   ep13s2State.f2 = formulaDraw(ctx, fRow([
     fOp("=", { id: "b-eq" }),
-    fParen(fRow([fText("base"), fSub(fText(" "), fText("f")), fOp("×"), fText("base"), fSub(fText(" "), fText("s"))]), "(", { id: "b-base", tone: "premium" }),
+    fParen(fRow([fSub(fText("base"), fText("f")), fOp("×"), fSub(fText("base"), fText("s"))]), "(", { id: "b-base", tone: "premium" }),
     fOp("×", { id: "b-x" }),
-    fParen(fRow([fText("rel"), fSub(fText(" "), fText("f")), fOp("×"), fText("rel"), fSub(fText(" "), fText("s"))]), "(", { id: "b-rel", tone: "model" }),
+    fParen(fRow([fSub(fText("rel"), fText("f")), fOp("×"), fSub(fText("rel"), fText("s"))]), "(", { id: "b-rel", tone: "model" }),
   ]), { x: 800, y: 340, size: 44, align: "centre" });
   ep13s2State.f3 = formulaDraw(ctx, fRow([
     fText("ln(pure premium)", { id: "c-lhs", tone: "premium" }), fOp("=", { id: "c-eq" }),
