@@ -54,7 +54,7 @@ function ep13s4Setup(ctx) {
     fText(motorEur(ep13Ro.mean, 2), { id: "r-pp", tone: "premium" }), fOp("=", { id: "r-eq" }),
     fText(`${motorDec(ep13Ro.lambda, 4)} claims`, { id: "r-f", tone: "claims" }), fOp("×", { id: "r-x" }),
     fText(`${motorEur(ep13Ro.mu)} per claim`, { id: "r-s", tone: "cost" }),
-  ]), { x: 800, y: 560, size: 50, align: "centre" });
+  ]), { x: 640, y: 560, size: 44, align: "centre" });
   formulaHide(ep13s4State.formula, ep13s4Ids);
 }
 

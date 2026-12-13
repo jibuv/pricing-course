@@ -20,7 +20,7 @@ export const reviewCount = 5;
 export function reviewPick(episodes, index) {
   const picked = [];
   const taken = new Array(index).fill(0);
-  for (let j = 0; picked.length < reviewCount && j < reviewCount * 4 && index > 0; j += 1) {
+  for (let j = 0; picked.length < reviewCount && j < reviewCount * 40 && index > 0; j += 1) {
     const back = j % index;
     const source = episodes[index - 1 - back];
     const k = (episodes[index].number * 7 + taken[back]) % source.quiz.length;
@@ -36,7 +36,8 @@ export function reviewPick(episodes, index) {
  * @param {Object[]} episodes The episodes in course order.
  * @returns {Object[]} New episode objects; the originals are left untouched.
  */
-export function reviewMix(episodes) {
+export function reviewMix(unsorted) {
+  const episodes = [...unsorted].sort((a, b) => a.number - b.number);
   return episodes.map((episode, index) => {
     const review = reviewPick(episodes, index);
     if (!review.length) return episode;

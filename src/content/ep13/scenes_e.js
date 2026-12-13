@@ -117,7 +117,7 @@ export const ep13Scene7 = {
       run: (ctx) => sceneFadeIn(ctx, ep13s7State.tiles, 600),
     },
     {
-      caption: "Slide p. The curve is the variance function μ^p: double the mean and the variance is multiplied by 2^p. Compare the dashed Poisson and Gamma lines.",
+      caption: "Move p. The curve is the variance function μ^p: double the mean and the variance is multiplied by 2^p. Compare the dashed Poisson and Gamma lines.",
       more: `At p = 1 (Poisson), double the mean and the variance doubles. At p = 2 (Gamma), the variance goes up 2² = 4 times, because the standard deviation grows in step with the mean. At p = ${motorDec(1.5, 1)}: 2^1.5 = 2 × √2 ≈ ${motorDec(ep13PowerOf(1.5).double, 2)}. Policies with bigger expected costs are noisier, more than a Poisson count would say and less than a Gamma would.`,
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep13s7State.tiles, 300);
@@ -204,7 +204,7 @@ export const ep13Decision3 = {
       run: (ctx) => ctx.wait(400),
     },
     {
-      caption: "Your call. Slide p: each fit's log-likelihood appears as a dot. Higher is better. Find the best p, and check its neighbours on both sides.",
+      caption: "Your call. Move p: each fit's log-likelihood appears as a dot. Higher is better. Find the best p, and check its neighbours on both sides.",
       run: async (ctx) => {
         ep13d3State.group.replaceChildren();
         let warned = false;

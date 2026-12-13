@@ -64,7 +64,7 @@ export const ep16Decision2 = {
       run: (ctx) => ep16Choose(ctx, ep16d2State.group, { prompt: "Why the gap?", options: ep16d2Options, answer: "together", hints: ep16d2Hints, ms: 7000 }),
     },
     {
-      caption: `The tree found the young × sports interaction on its own: the effect planted at × ${motorDec(ep16Int.true_interaction, 2)} and found by hand at the Tuning Shop. A GLM has it only if someone adds it.`,
+      caption: `The tree found the young × sports interaction on its own: planted at × ${motorDec(ep16Int.true_interaction, 2)}, found by hand at the Tuning Shop. A GLM has it only if someone adds it.`,
       more: {
         title: "Why a tree finds interactions",
         text: [

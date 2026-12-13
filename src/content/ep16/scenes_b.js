@@ -12,8 +12,8 @@ import { fRow, fText, fOp, fNum, fVar, fSub, fParen } from "../../domain/formula
 import { formulaDraw, formulaBuild, formulaHide } from "../../interfaces/formula/formula_draw.js";
 import { ep16F, ep16AgeChart, ep16Node, ep16Question, ep16Grow, ep16NodeLines } from "./ep16_world.js";
 
-const ep16Gam = ep16F.gam;
-const ep16Best = ep16Gam.fits[ep16Gam.best];
+const ep16GamD1 = ep16F.gam;
+const ep16BestD1 = ep16GamD1.fits[ep16GamD1.best];
 const ep16Lam = (v) => motorNum(v);
 const ep16Tr = ep16F.tree;
 const ep16Bh = ep16Tr.by_hand;
@@ -23,9 +23,9 @@ const ep16Bh = ep16Tr.by_hand;
 const ep16d1State = { chart: null, curve: null, truth: null, slider: null, read: [], note: null };
 
 function ep16d1Draw(i) {
-  const f = ep16Gam.fits[i];
+  const f = ep16GamD1.fits[i];
   const { sx, sy } = ep16d1State.chart;
-  ep16d1State.curve.setAttribute("points", ep16Gam.ages.map((a, k) => `${sx(a)},${sy(f.curve[k])}`).join(" "));
+  ep16d1State.curve.setAttribute("points", ep16GamD1.ages.map((a, k) => `${sx(a)},${sy(f.curve[k])}`).join(" "));
   ep16d1State.read[0].textContent = `λ = ${ep16Lam(f.lam)}`;
   ep16d1State.read[1].textContent = `This year: ${motorDec(f.deviance, 1)}`;
   ep16d1State.read[2].textContent = `Next year: ${motorDec(f.next_year, 1)}`;
@@ -35,8 +35,8 @@ function ep16d1Draw(i) {
 
 function ep16d1Setup(ctx) {
   ep16d1State.chart = ep16AgeChart(ctx, ctx.root, { x: 200, y: 470, width: 960, height: 350, xlabel: "" });
-  ep16d1State.curve = ep16d1State.chart.line(ep16Gam.fits[0].curve, "model", 6);
-  ep16d1State.truth = ep16d1State.chart.line(ep16Gam.truth, "sun", 4);
+  ep16d1State.curve = ep16d1State.chart.line(ep16GamD1.fits[0].curve, "model", 6);
+  ep16d1State.truth = ep16d1State.chart.line(ep16GamD1.truth, "sun", 4);
   ep16d1State.truth.style.strokeDasharray = "12 10";
   ep16d1State.truth.style.opacity = "0";
   sceneText(ctx, ctx.root, "Deviance", 1240, 160, { cls: "scene-small" });
@@ -68,29 +68,29 @@ export const ep16Decision1 = {
       run: (ctx) => ctx.wait(400),
     },
     {
-      caption: "Slide λ from 1 to 100 million. Stop where the deviance on next year's claims is lowest.",
+      caption: "Move λ from 1 to 100 million. Stop where the deviance on next year's claims is lowest.",
       run: async (ctx) => {
         ep16d1State.slider.replaceChildren();
         await ctx.ask({
-          type: "slider", root: ep16d1State.slider, prompt: "Stiffness λ", x1: 300, x2: 1300, y: 600, min: 0, max: ep16Gam.lambdas.length - 1, step: 1, value: 0,
-          stops: ep16Gam.lambdas.map((lam, i) => ({ value: i, label: ["1", "100", "10 thousand", "1 million", "100 million"][i] })),
-          format: (i) => `λ = ${ep16Lam(ep16Gam.lambdas[i])}`, onChange: (i) => ep16d1Draw(i), until: (v) => v === ep16Gam.best,
+          type: "slider", root: ep16d1State.slider, prompt: "Stiffness λ", x1: 300, x2: 1300, y: 600, min: 0, max: ep16GamD1.lambdas.length - 1, step: 1, value: 0,
+          stops: ep16GamD1.lambdas.map((lam, i) => ({ value: i, label: ["1", "100", "10 thousand", "1 million", "100 million"][i] })),
+          format: (i) => `λ = ${ep16Lam(ep16GamD1.lambdas[i])}`, onChange: (i) => ep16d1Draw(i), until: (v) => v === ep16GamD1.best,
         });
       },
     },
     {
-      caption: `λ = ${ep16Lam(ep16Best.lam)} wins: next year's deviance ${motorDec(ep16Best.next_year, 1)}, against ${motorDec(ep16Gam.fits[0].next_year, 1)} for the wiggliest curve and ${motorDec(ep16Gam.fits[4].next_year, 1)} for the stiffest. Dashed: the true curve.`,
+      caption: `λ = ${ep16Lam(ep16BestD1.lam)} wins: next year's deviance ${motorDec(ep16BestD1.next_year, 1)}, against ${motorDec(ep16GamD1.fits[0].next_year, 1)} for the wiggliest curve and ${motorDec(ep16GamD1.fits[4].next_year, 1)} for the stiffest. Dashed: the true curve.`,
       more: {
         title: "Why the middle wins",
         text: [
-          `This year's deviance only falls as λ shrinks: ${ep16Gam.fits.map((f) => motorDec(f.deviance, 1)).reverse().join(", ")} from stiffest to wiggliest. At λ = 1 the curve nearly passes through every dot.`,
-          `Next year's deviance falls and then rises: ${ep16Gam.fits.map((f) => motorDec(f.next_year, 1)).join(", ")} from λ = 1 up to 100 million. Too wiggly learns this year's luck; too stiff cannot bend at the young ages.`,
+          `This year's deviance only falls as λ shrinks: ${ep16GamD1.fits.map((f) => motorDec(f.deviance, 1)).reverse().join(", ")} from stiffest to wiggliest. At λ = 1 the curve nearly passes through every dot.`,
+          `Next year's deviance falls and then rises: ${ep16GamD1.fits.map((f) => motorDec(f.next_year, 1)).join(", ")} from λ = 1 up to 100 million. Too wiggly learns this year's luck; too stiff cannot bend at the young ages.`,
           "In practice nobody waits a year: GAM software picks λ by cross-validation or a similar score, the Tuning Shop's idea. The dashed true curve, which we know only because we invented it, sits close to the winner.",
         ],
       },
       run: async (ctx) => {
         ep16d1State.slider.replaceChildren();
-        ep16d1Draw(ep16Gam.best);
+        ep16d1Draw(ep16GamD1.best);
         await sceneFadeIn(ctx, ep16d1State.truth, 700);
       },
     },
