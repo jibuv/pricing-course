@@ -30,13 +30,13 @@ function ep08s1Setup(ctx) {
   ep08Wreck(ctx, yard, 1260, 600, { scale: 1.2, tone: "blade", body: "suv", tilt: 2 });
   sceneText(ctx, yard, "The Salvage Yard", 800, 150, { anchor: "middle", cls: "scene-title" });
   ep08s1State.forms = ep08Perils.map((p, i) => {
-    const g = ctx.el("g", {});
+    const g = ctx.el("g", { transform: "translate(0 60)" });
     for (let k = 0; k < 3; k += 1) ep08Form(ctx, g, 260 + i * 360 + k * 10, 300 - k * 10, p.tone);
     sceneText(ctx, g, p.name, 280 + i * 360, 410, { anchor: "middle", tone: p.tone });
     g.style.opacity = "0";
     return g;
   });
-  const br = ctx.el("g", {});
+  const br = ctx.el("g", { transform: "translate(0 60)" });
   const bracket = (x1, x2, label, tone) => {
     ctx.el("path", { d: `M${x1} 470 L${x1} 490 L${x2} 490 L${x2} 470`, style: `fill: none; stroke: var(--tone-${tone}); stroke-width: 4` }, br);
     sceneText(ctx, br, label, (x1 + x2) / 2, 540, { anchor: "middle", tone, size: 30 });

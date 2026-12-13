@@ -26,7 +26,7 @@ export function ep07Q08(rng) {
   const capped = claims.reduce((a, b) => a + Math.min(b, cap), 0);
   const loading = Math.round((total / capped) * 1000) / 1000;
   return ep07Q(8, "Capping five claims", "table", {
-    prompt: `Five claims: ${claims.map((c) => motorEur(c)).join(", ")}. The cap is ${motorEur(cap)}. Fill in the capped total (€), the excess loading (3 decimals) and the limited expected value at the cap (€).`,
+    prompt: `Claims: ${claims.map((c) => motorEur(c)).join(", ")}. Cap: ${motorEur(cap)}. Fill in the three figures (loading to 3 decimals).`,
     rows: [{ id: "capped", label: "Capped total (€)" }, { id: "loading", label: "Excess loading" }, { id: "lev", label: "Limited expected value (€)" }],
     answer: { capped, loading, lev: capped / 5 }, tolerance: 0.001,
     explain: `Cap each claim with min(x, ${motorNum(cap)}): only the claim above the cap changes, so the capped total is ${motorEur(capped)}. Total ${motorEur(total)} ÷ capped ${motorEur(capped)} = ${motorDec(loading, 3)}. Limited expected value = ${motorEur(capped)} ÷ 5 = ${motorEur(capped / 5)}.`,

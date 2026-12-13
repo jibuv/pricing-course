@@ -43,7 +43,7 @@ function ep11s1Setup(ctx) {
     { label: "Sports car", value: ep11Fo["body=sports"], truth: ep11Int.true_sports },
   ] });
   ep11s1State.legend = ep11Legend(ctx, ctx.root, 420, 520);
-  ep11s1State.corners = ep11Corners(ctx, ctx.root, 240, 200);
+  ep11s1State.corners = ep11Corners(ctx, ctx.root, 330, 200);
   for (const n of [ep11s1State.bars.group, ep11s1State.legend, ep11s1State.corners]) n.style.opacity = "0";
 }
 
@@ -108,7 +108,7 @@ const ep11d1Hints = {
 };
 
 function ep11d1Setup(ctx) {
-  ep11Corners(ctx, ctx.root, 240, 150);
+  ep11Corners(ctx, ctx.root, 330, 150);
   ep11d1State.group = ctx.el("g", {});
 }
 

@@ -55,7 +55,8 @@ class TestEp09Figures(unittest.TestCase):
         r = F["resim"]
         self.assertEqual(r["count"], 20)
         self.assertEqual(r["misses"], sum(1 for x in r["runs"] if x["miss"]))
-        self.assertIsNone(small_book._DATA)
+        # the re-simulation must leave the real book (seed 2033) in place afterwards
+        self.assertEqual(small_book.frequency_model(figures_ep09.OD, figures_ep09.OD_FACTORS)["deviance"], F["factor_test"]["deviance_with"])
         self.assertLessEqual(r["tally"]["misses"], r["tally"]["intervals"])
 
 

@@ -39,7 +39,7 @@ function ep05BoardDraw(ctx) {
   });
   board.lines = [250, 300].map((y) => sceneText(ctx, ctx.root, "", 800, y, { anchor: "middle", size: 30, tone: "prompt" }));
   board.scales = ep05Groups.map((g, i) => {
-    const s = ep05Scale(ctx, ctx.root, 260 + i * 360, 615, { label: g[0].toUpperCase() + g.slice(1), places: 1, scale: 0.9 });
+    const s = ep05Scale(ctx, ctx.root, 260 + i * 360, 615, { label: g[0].toUpperCase() + g.slice(1), places: 1, scale: 0.85 });
     s.set(0, 0);
     return s;
   });

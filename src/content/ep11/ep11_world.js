@@ -42,17 +42,20 @@ export function ep11Workshop(ctx, parent) {
 }
 
 /**
- * Horizontal relativity bars from 0, each with a white tick at its true value.
- * `set(rows)` redraws the bars at new values (used when a model is refitted).
+ * Horizontal relativity bars, each with a white tick at its true value. Bars
+ * start at 0, or with `fromOne` at relativity 1 (so shrinkage towards 1 shows
+ * as a bar shrinking away). `set(rows)` redraws the bars at new values.
  *
- * @param {{x: number, y: number, width: number, max: number, step?: number,
+ * @param {{x: number, y: number, width: number, max: number, min?: number, fromOne?: boolean, step?: number,
  *   rows: {label: string, value: number, truth?: number, tone?: string}[]}} spec Layout.
  * @returns {{group: Element, set: function(Object[]): void, bars: Element[]}} The chart.
  */
 export function ep11RelBars(ctx, parent, spec) {
   const step = spec.step || 80;
   const group = ctx.el("g", {}, parent);
-  const sx = (v) => spec.x + (v / spec.max) * spec.width;
+  const min = spec.min || 0;
+  const sx = (v) => spec.x + ((v - min) / (spec.max - min)) * spec.width;
+  const start = spec.fromOne ? sx(1) : spec.x;
   ctx.el("line", { x1: sx(1), y1: spec.y - 40, x2: sx(1), y2: spec.y + step * (spec.rows.length - 1) + 30, style: "stroke: rgba(251,241,220,0.35); stroke-width: 2; stroke-dasharray: 6 6" }, group);
   sceneText(ctx, group, "1", sx(1), spec.y - 50, { anchor: "middle", cls: "scene-small" });
   const rows = spec.rows.map((row, i) => {
@@ -67,9 +70,10 @@ export function ep11RelBars(ctx, parent, spec) {
     data.forEach((row, i) => {
       const r = rows[i];
       r.label.textContent = row.label;
-      r.bar.setAttribute("width", Math.max(3, sx(row.value) - spec.x));
+      r.bar.setAttribute("x", Math.min(start, sx(row.value)));
+      r.bar.setAttribute("width", Math.max(3, Math.abs(sx(row.value) - start)));
       r.value.textContent = row.text || motorDec(row.value, 3);
-      r.value.setAttribute("x", Math.max(sx(row.value), row.truth ? sx(row.truth) : 0) + 22);
+      r.value.setAttribute("x", Math.max(start, sx(row.value), row.truth ? sx(row.truth) : 0) + 22);
       r.tick.style.display = row.truth ? "" : "none";
       if (row.truth) r.tick.setAttribute("x", sx(row.truth) - 3);
     });

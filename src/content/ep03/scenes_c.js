@@ -6,7 +6,7 @@
  */
 
 import { bibleFigures } from "../bible/figures.js";
-import { sceneText, sceneFadeIn } from "../shared/scene_draw.js";
+import { sceneText, sceneFadeIn, sceneFadeOut } from "../shared/scene_draw.js";
 import { motorTimeline } from "../shared/motor_chart.js";
 import { motorNum, motorDec, motorPct } from "../shared/motor_format.js";
 import { fRow, fOp, fNum, fVar, fSup } from "../../domain/formula/formula_nodes.js";
@@ -45,11 +45,16 @@ function ep03ParkShow(state, lam) {
 
 /* ------------------------------------------------------------ scene 4 */
 
-const ep03s4State = { park: null, bars: null, readout: null, dialGroup: null };
+const ep03s4State = { park: null, bars: null, readout: null, dialGroup: null, tally: null };
 
 function ep03s4Setup(ctx) {
   ep03ParkScene(ctx, ep03s4State);
   ep03s4State.bars.group.style.opacity = "0";
+  ep03s4State.tally = ctx.el("g", {});
+  [["No claim", 0, "paper"], ["One claim", 1, "claims"], ["Two claims", 2, "sun"]].forEach(([label, k, tone], i) => {
+    sceneText(ctx, ep03s4State.tally, `${label}: 1,000 × ${motorDec(ep03Pc.p_show[k], k < 2 ? 3 : 4)} ≈ ${ep03Pc.per_1000[k]}`, 1200, 260 + i * 80, { anchor: "middle", size: 34, tone });
+  });
+  ep03s4State.tally.style.opacity = "0";
 }
 
 async function ep03s4Rain(ctx) {
@@ -66,6 +71,7 @@ async function ep03s4Rain(ctx) {
     { duration: 900, delay, easing: "ease-in" })));
   for (const { drop } of drops) drop.remove();
   ep03ParkShow(ep03s4State, ep03Pc.lam);
+  await sceneFadeIn(ctx, ep03s4State.tally, 500);
 }
 
 export const ep03Scene4 = {
@@ -98,6 +104,7 @@ export const ep03Scene4 = {
         ],
       },
       run: async (ctx) => {
+        await sceneFadeOut(ctx, ep03s4State.tally, 300);
         await sceneFadeIn(ctx, ep03s4State.bars.group, 400);
         ep03s4State.dialGroup.replaceChildren();
         await ctx.ask({

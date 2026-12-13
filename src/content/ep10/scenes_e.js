@@ -19,7 +19,7 @@ const ep10e8Pts = ep10e8G.points;
 const ep10e8M = ep10Sm.models.new;
 const ep10e8Start = [3, 0, 2, 1];  // the cards' shuffled starting rows, by sorted position
 
-const ep10s8State = { ax: null, curve: null, cards: [], readout: null, strips: [], sums: [], gap: null, gini: null, small: null, slider: null, dot: null };
+const ep10s8State = { ax: null, curve: null, cards: [], dims: [], readout: null, strips: [], sums: [], gap: null, gini: null, small: null, slider: null, dot: null };
 
 function ep10s8Pts(n) {
   return ep10e8Pts.slice(0, n + 1).map((p) => [ep10s8State.ax.sx(p.exposure_share), ep10s8State.ax.sy(p.claims_share)]);
@@ -27,7 +27,7 @@ function ep10s8Pts(n) {
 
 function ep10s8Draw(n) {
   ep10s8State.curve.setAttribute("points", ep10s8Pts(n).map((p) => p.join(",")).join(" "));
-  ep10s8State.cards.forEach((c, k) => { c.style.opacity = k < n ? "1" : "0.45"; });
+  ep10s8State.dims.forEach((c, k) => { c.style.opacity = k < n ? "1" : "0.45"; });
   const p = ep10e8Pts[n];
   ep10s8State.dot.setAttribute("cx", ep10s8State.ax.sx(p.exposure_share));
   ep10s8State.dot.setAttribute("cy", ep10s8State.ax.sy(p.claims_share));
@@ -50,14 +50,17 @@ function ep10s8Setup(ctx) {
   ep10s8State.gap = ctx.el("polygon", { points: [...ep10e8Pts.map((p) => `${ax.sx(p.exposure_share)},${ax.sy(p.claims_share)}`), `${ax.sx(0)},${ax.sy(0)}`].join(" "), style: "fill: var(--tone-model); opacity: 0" });
   ep10s8State.curve = motorPolyline(ctx, ctx.root, [[ax.sx(0), ax.sy(0)]], "claims", 6);
   ep10s8State.dot = ctx.el("circle", { cx: ax.sx(0), cy: ax.sy(0), r: 10, style: "fill: var(--tone-claims)" });
+  ep10s8State.dims = [];
   ep10s8State.cards = ep10e8L.order_cells.map((c, k) => {
-    const g = ctx.el("g", { transform: `translate(760 ${150 + ep10e8Start[k] * 78})` });
-    ctx.el("rect", { x: 0, y: 0, width: 760, height: 64, rx: 12, style: "fill: rgba(255,244,214,0.08); stroke: rgba(251,241,220,0.35); stroke-width: 2" }, g);
-    sceneText(ctx, g, ep10CellName[c.cell], 22, 41, { size: 26 });
-    sceneText(ctx, g, `predicted ${motorDec(c.predicted_frequency, 4)}`, 300, 41, { size: 24, tone: "model" });
-    sceneText(ctx, g, `${motorNum(c.exposure)} car-years · ${c.claims} claims`, 740, 41, { size: 24, anchor: "end" });
-    g.style.opacity = "0";
-    return g;
+    const outer = ctx.el("g", { transform: `translate(720 ${150 + ep10e8Start[k] * 78})` });
+    const g = ctx.el("g", {}, outer);
+    ctx.el("rect", { x: 0, y: 0, width: 820, height: 64, rx: 12, style: "fill: rgba(255,244,214,0.08); stroke: rgba(251,241,220,0.35); stroke-width: 2" }, g);
+    sceneText(ctx, g, ep10CellName[c.cell], 20, 41, { size: 24 });
+    sceneText(ctx, g, `predicted ${motorDec(c.predicted_frequency, 4)}`, 230, 41, { size: 22, tone: "model" });
+    sceneText(ctx, g, `${motorNum(c.exposure)} car-years, ${c.claims} claims`, 800, 41, { size: 22, anchor: "end" });
+    outer.style.opacity = "0";
+    ep10s8State.dims.push(g);
+    return outer;
   });
   ep10s8State.readout = sceneText(ctx, ctx.root, "", 1140, 500, { anchor: "middle", tone: "claims", size: 28 });
   ep10s8State.slider = ctx.el("g", {});
@@ -97,8 +100,8 @@ export const ep10Scene8 = {
       run: async (ctx) => {
         for (const c of ep10s8State.cards) await sceneFadeIn(ctx, c, 200);
         await Promise.all(ep10s8State.cards.map(async (c, k) => {
-          await ctx.animate(c, [{ transform: `translate(760px, ${150 + ep10e8Start[k] * 78}px)` }, { transform: `translate(760px, ${150 + k * 78}px)` }], { duration: 900, easing: "ease-in-out" });
-          c.setAttribute("transform", `translate(760 ${150 + k * 78})`);
+          await ctx.animate(c, [{ transform: `translate(720px, ${150 + ep10e8Start[k] * 78}px)` }, { transform: `translate(720px, ${150 + k * 78}px)` }], { duration: 900, easing: "ease-in-out" });
+          c.setAttribute("transform", `translate(720 ${150 + k * 78})`);
         }));
       },
     },
@@ -143,7 +146,7 @@ export const ep10Scene8 = {
       },
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep10s8State.gap, 200);
-        for (const c of ep10s8State.cards) c.style.opacity = "0";
+        await Promise.all(ep10s8State.cards.map((c) => sceneFadeOut(ctx, c, 300)));
         for (let i = 0; i < 4; i += 1) {
           await ctx.animate(ep10s8State.strips[i], [{ opacity: 0 }, { opacity: 0.55 }], { duration: 350 });
           ep10s8State.strips[i].style.opacity = "0.55";
@@ -163,7 +166,7 @@ export const ep10Scene8 = {
         ],
       },
       run: async (ctx) => {
-        for (const s of ep10s8State.strips) s.style.opacity = "0.2";
+        await Promise.all(ep10s8State.strips.map((s) => ctx.animate(s, [{ opacity: 0.55 }, { opacity: 0.2 }], { duration: 300 })));
         await ctx.animate(ep10s8State.gap, [{ opacity: 0 }, { opacity: 0.4 }], { duration: 500 });
         ep10s8State.gap.style.opacity = "0.4";
         await formulaBuild(ctx, ep10s8State.gini, ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"], { each: 220 });
@@ -179,7 +182,7 @@ export const ep10Scene8 = {
         ],
       },
       run: async (ctx) => {
-        for (const n of [ep10s8State.gini.group, ...ep10s8State.sums, ep10s8State.curve, ep10s8State.dot, ep10s8State.gap, ...ep10s8State.strips]) n.style.opacity = "0";
+        await Promise.all([ep10s8State.gini.group, ...ep10s8State.sums, ep10s8State.curve, ep10s8State.dot, ep10s8State.gap, ...ep10s8State.strips].map((n) => sceneFadeOut(ctx, n, 300)));
         await sceneFadeIn(ctx, ep10s8State.small, 800);
       },
     },

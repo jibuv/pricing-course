@@ -10,7 +10,7 @@ import { motorGrid } from "../shared/motor_chart.js";
 import { motorNum, motorDec } from "../shared/motor_format.js";
 import { fRow, fText, fOp, fVar, fNum, fFrac, fSub, fParen, fBigOp } from "../../domain/formula/formula_nodes.js";
 import { formulaDraw, formulaBuild, formulaHide } from "../../interfaces/formula/formula_draw.js";
-import { ep05Hill, ep05Slope, ep05Scale } from "./ep05_world.js";
+import { ep05Hill, ep05Slope, ep05Scale, ep05HatOver } from "./ep05_world.js";
 
 const ep05Bk2 = bibleFigures.ep05.book;
 const ep05Raw2 = bibleFigures.tiny.raw;
@@ -30,10 +30,10 @@ function ep05d2Guide(lam) {
 }
 
 function ep05d2Setup(ctx) {
-  ep05d2State.hill = ep05Hill(ctx, ctx.root, { x: 300, y: 520, width: 1000, height: 380 });
+  ep05d2State.hill = ep05Hill(ctx, ctx.root, { x: 300, y: 500, width: 1000, height: 360 });
   ep05d2State.hill.showCurve();
   ep05d2State.hill.at(ep05Bk2.stops[0].lam);
-  ep05d2State.guide = sceneText(ctx, ctx.root, ep05d2Guide(ep05Bk2.stops[0].lam), 1300, 210, { anchor: "end", tone: "prompt", size: 28 });
+  ep05d2State.guide = sceneText(ctx, ctx.root, ep05d2Guide(ep05Bk2.stops[0].lam), ep05d2State.hill.axes.sx(0.105), 470, { anchor: "middle", tone: "prompt", size: 28 });
   ep05d2State.group = ctx.el("g", {});
 }
 
@@ -51,7 +51,7 @@ export const ep05Decision2 = {
         const stops = ep05Bk2.stops.map((s) => s.lam);
         await ctx.ask({
           type: "slider", root: ep05d2State.group, prompt: "Move λ to the top",
-          x1: ep05d2State.hill.axes.sx(stops[0]), x2: ep05d2State.hill.axes.sx(stops[stops.length - 1]), y: 640,
+          x1: ep05d2State.hill.axes.sx(stops[0]), x2: ep05d2State.hill.axes.sx(stops[stops.length - 1]), y: 665,
           min: stops[0], max: stops[stops.length - 1], step: 0, value: stops[0], stops,
           format: (v) => `λ = ${motorDec(v, 4)}`,
           onChange: (v) => {
@@ -83,22 +83,23 @@ export const ep05Decision2 = {
 /* ------------------------------------------------------------ scene 5 */
 
 const ep05s5State = { lines: [], general: null };
-const ep05Hatted = fText("λ̂", { tone: "model" });
 
 function ep05s5Setup(ctx) {
   const rows = [
     fRow([fFrac(fNum(ep05N2, { tone: "claims" }), fVar("λ")), fOp("−"), fNum(ep05E2, { tone: "exposure" }), fOp("="), fNum("0")]),
     fRow([fFrac(fNum(ep05N2, { tone: "claims" }), fVar("λ")), fOp("="), fNum(ep05E2, { tone: "exposure" })]),
     fRow([fNum(ep05N2, { tone: "claims" }), fOp("="), fNum(ep05E2, { tone: "exposure" }), fVar("λ")]),
-    fRow([ep05Hatted, fOp("="), fFrac(fNum(ep05N2, { tone: "claims" }), fNum(ep05E2, { tone: "exposure" })), fOp("="), fNum(ep05Hat, { tone: "model" })]),
+    fRow([fVar("λ", { id: "hat-a", tone: "model" }), fOp("="), fFrac(fNum(ep05N2, { tone: "claims" }), fNum(ep05E2, { tone: "exposure" })), fOp("="), fNum(ep05Hat, { tone: "model" })]),
   ];
   ep05s5State.lines = rows.map((row, i) => {
     const d = formulaDraw(ctx, row, { x: 800, y: 150 + i * 135, size: 48, align: "centre" });
+    ep05HatOver(ctx, d, "hat-a");
     d.group.style.opacity = "0";
     return d;
   });
-  ep05s5State.general = formulaDraw(ctx, fRow([fText("In general:  "), fText("λ̂", { tone: "model" }), fOp("="), fFrac(fVar("N", { tone: "claims" }), fVar("E", { tone: "exposure" }))]),
+  ep05s5State.general = formulaDraw(ctx, fRow([fText("In general:\u00A0\u00A0"), fVar("λ", { id: "hat-b", tone: "model" }), fOp("="), fFrac(fVar("N", { tone: "claims" }), fVar("E", { tone: "exposure" }))]),
     { x: 800, y: 660, size: 40, align: "centre" });
+  ep05HatOver(ctx, ep05s5State.general, "hat-b");
   ep05s5State.general.group.style.opacity = "0";
 }
 
@@ -155,10 +156,10 @@ function ep05s6Setup(ctx) {
   });
   ep05s6State.sum = formulaDraw(ctx, fRow([
     fVar("ℓ", { tone: "cost" }), fOp("="),
-    fBigOp("Σ", fText("4 cells"), null, fParen(fRow([fVar("n", { tone: "claims" }), fText(" ln "), fVar("μ", { tone: "model" }), fOp("−"), fVar("μ", { tone: "model" })]))),
+    fBigOp("Σ", fText("4 cells"), null, fParen(fRow([fVar("n", { tone: "claims" }), fText("\u00A0ln\u00A0"), fVar("μ", { tone: "model" }), fOp("−"), fVar("μ", { tone: "model" })]))),
   ]), { x: 800, y: 470, size: 44, align: "centre" });
   ep05s6State.slope = formulaDraw(ctx, fRow([
-    fText("slope for "), fVar("y"), fOp("="),
+    fText("slope for\u00A0"), fVar("y"), fOp("="),
     fFrac(fRow([fNum(String(ep05N6[2]), { tone: "claims" }), fOp("+"), fNum(String(ep05N6[3]), { tone: "claims" }), fOp("−"), fSub(fVar("μ"), fNum("3"), { tone: "model" }), fOp("−"), fSub(fVar("μ"), fNum("4"), { tone: "model" })]), fVar("y")),
   ]), { x: 800, y: 600, size: 42, align: "centre" });
   ep05s6State.slope.group.style.opacity = "0";

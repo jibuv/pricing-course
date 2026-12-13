@@ -26,7 +26,7 @@ function ep11s6Setup(ctx) {
   const sd = ep11Cr.sd_example;
   ep11s6State.f1 = formulaDraw(ctx, fRow([
     fText("SD of a count", { id: "a-sd" }), fOp("=", { id: "a-eq" }), fSqrt(fVar("N"), { id: "a-r" }),
-    fText(`   e.g. √${sd.n} = ${sd.sd}; ${ep11Cr.z_value} × ${sd.sd} = ${motorDec(sd.band, 1)}, ${motorPct(sd.share, 1)} of ${sd.n}`, { id: "a-ex", tone: "muted" }),
+    fText(`\u00A0\u00A0\u00A0e.g. √${sd.n} = ${sd.sd}; ${ep11Cr.z_value} × ${sd.sd} = ${motorDec(sd.band, 1)}, ${motorPct(sd.share, 1)} of ${sd.n}`, { id: "a-ex", tone: "muted" }),
   ]), { x: 800, y: 150, size: 36, align: "centre" });
   ep11s6State.f2 = formulaDraw(ctx, fRow([
     fRow([fNum(String(ep11Cr.z_value)), fSqrt(fVar("N"))], { id: "b-l" }), fOp("≤", { id: "b-le" }),
@@ -35,7 +35,7 @@ function ep11s6Setup(ctx) {
   ep11s6State.f3 = formulaDraw(ctx, fRow([
     fSqrt(fVar("N"), { id: "c-l" }), fOp("≥", { id: "c-ge" }),
     fRow([fFrac(fNum(String(ep11Cr.z_value)), fNum(motorDec(ep11Cr.tolerance, 2))), fOp("="), fNum(motorDec(ep11Cr.ratio, 1))], { id: "c-r" }),
-    fText("   so", { id: "c-so", tone: "muted" }),
+    fText("\u00A0\u00A0so\u00A0", { id: "c-so", tone: "muted" }),
     fRow([fVar("N"), fOp("≥"), fSup(fNum(motorDec(ep11Cr.ratio, 1)), fNum("2")), fOp("≈"), fNum(motorNum(ep11Cr.full), { tone: "claims" })], { id: "c-n" }),
   ]), { x: 800, y: 450, size: 46, align: "centre" });
   ep11s6State.f4 = formulaDraw(ctx, fRow([
@@ -129,10 +129,6 @@ export const ep11Scene6 = {
     },
     {
       caption: `Drag n up. An area's own frequency is ${ep11F4(ep11Cr.own)}; the book's is ${ep11F4(ep11Cr.book)}. Watch the blend leave the book and reach the area at ${motorNum(ep11Cr.full)} claims.`,
-      more: {
-        title: "Reading the blend",
-        text: ep11Cr.table.map((t) => `n = ${motorNum(t.n)}: Z = ${motorDec(t.z, 2)}, blend = ${motorDec(t.z, 2)} × ${ep11F4(ep11Cr.own)} + ${motorDec(1 - t.z, 2)} × ${ep11F4(ep11Cr.book)} = ${ep11F4(t.blend)}.`).join(" ") + " Beyond the standard Z stays at 1.",
-      },
       run: async (ctx) => {
         await sceneFadeIn(ctx, ep11s6State.show, 500);
         ep11s6State.slider = ctx.el("g", {});

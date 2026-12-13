@@ -68,7 +68,7 @@ export function ep10Ramp(ctx, parent, x, y) {
 export function ep10Board(ctx, parent, spec) {
   const w = 400;
   const h = 170;
-  const scale = spec.scale || 10;
+  const scale = spec.scale || 13;
   const grid = motorGrid(ctx, parent, { x: spec.x, y: spec.y, cell: [w, h], gap: 20 });
   const cells = ep10Res.cells.map((c, i) => {
     const [a, b] = ep10Pos[i];
@@ -76,7 +76,7 @@ export function ep10Board(ctx, parent, spec) {
     const head = sceneText(ctx, box, `${c.actual} actual · ${motorDec(c.fitted, 1)} fitted`, w / 2, 40, { anchor: "middle", size: 24 });
     const cy = 112;
     const sd = c.root_fitted * scale;
-    const band = ctx.el("rect", { x: w / 2 - sd, y: cy - 18, width: 2 * sd, height: 36, rx: 8, style: "fill: var(--tone-model); opacity: 0.28" }, box);
+    const band = ctx.el("rect", { x: w / 2 - sd, y: cy - 18, width: 2 * sd, height: 36, rx: 8, style: "fill: var(--tone-model); opacity: 0.22" }, box);
     ctx.el("line", { x1: 24, y1: cy, x2: w - 24, y2: cy, style: "stroke: rgba(251,241,220,0.45); stroke-width: 3" }, box);
     ctx.el("line", { x1: w / 2, y1: cy - 26, x2: w / 2, y2: cy + 26, style: "stroke: var(--tone-model); stroke-width: 5" }, box);
     const ax = w / 2 + c.raw * scale;
@@ -155,7 +155,7 @@ export function ep10Gauge(ctx, parent, cx, cy, r, min, max, ticks) {
   }
   const needle = ctx.el("g", { transform: `translate(${cx} ${cy}) rotate(0)` }, group);
   ctx.el("line", { x1: 0, y1: 0, x2: -(r - 30), y2: 0, style: "stroke: var(--tone-paper); stroke-width: 7; stroke-linecap: round" }, needle);
-  ctx.el("circle", { cx: 0, cy: 0, r: 16, style: "fill: var(--tone-paper)" }, group);
+  ctx.el("circle", { cx, cy, r: 16, style: "fill: var(--tone-paper)" }, group);
   return {
     group,
     async point(v, ms = 1200) {

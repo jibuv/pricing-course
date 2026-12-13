@@ -85,10 +85,6 @@ export const ep11Scene7 = {
         const c = ep11Ter.areas[2];
         return `For C: ${motorDec(c.top, 1)} ÷ ${motorNum(c.bottom)} = ${ep11F4(c.smoothed)}, down from ${ep11F4(c.frequency)}. The big areas barely move: their own claims outweigh their neighbours'.`;
       })(),
-      more: {
-        title: "Every area, smoothed",
-        text: ep11Ter.areas.map((a) => `Area ${a.area}: ${ep11F4(a.frequency)} becomes ${motorDec(a.top, 1)} ÷ ${motorNum(a.bottom)} = ${ep11F4(a.smoothed)}.`).join(" ") + " Areas A and E sit at the ends of the row, so they have only one neighbour each.",
-      },
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep11s7State.sym.group, 300);
         await sceneFadeIn(ctx, ep11s7State.nums, 400);
@@ -107,19 +103,19 @@ const ep11RegRows = (rel) => ep11RegNames.map(([k, label]) => ({ label, value: r
 
 function ep11Penalty(prefix, body) {
   return fRow([
-    fText("minimise", { id: `${prefix}-min`, tone: "muted" }), fText(" deviance", { id: `${prefix}-dev` }), fOp("+", { id: `${prefix}-plus` }),
+    fText("minimise", { id: `${prefix}-min`, tone: "muted" }), fText("\u00A0deviance", { id: `${prefix}-dev` }), fOp("+", { id: `${prefix}-plus` }),
     fRow([fVar("λ", { tone: "model" }), fBigOp("Σ", null, null, body)], { id: `${prefix}-pen` }),
   ]);
 }
 
 function ep11s8Setup(ctx) {
-  ep11s8State.bars = ep11RelBars(ctx, ctx.root, { x: 520, y: 250, width: 520, max: 2.4, step: 75, rows: ep11RegRows(ep11Reg.ridge[0].rel) });
-  ep11s8State.legend = ep11Legend(ctx, ctx.root, 360, 560, "Fitted relativity");
-  ep11s8State.ridge = formulaDraw(ctx, ep11Penalty("r", fSup(fVar("β"), fText("2"))), { x: 800, y: 120, size: 42, align: "centre" });
-  ep11s8State.lasso = formulaDraw(ctx, ep11Penalty("l", fRow([fText("|"), fVar("β"), fText("|")])), { x: 800, y: 120, size: 42, align: "centre" });
+  ep11s8State.bars = ep11RelBars(ctx, ctx.root, { x: 500, y: 290, width: 760, min: 0.5, max: 2.3, fromOne: true, step: 72, rows: ep11RegRows(ep11Reg.ridge[0].rel) });
+  ep11s8State.legend = ep11Legend(ctx, ctx.root, 420, 185, "Fitted relativity");
+  ep11s8State.ridge = formulaDraw(ctx, ep11Penalty("r", fSup(fVar("β"), fText("2"))), { x: 800, y: 110, size: 42, align: "centre" });
+  ep11s8State.lasso = formulaDraw(ctx, ep11Penalty("l", fRow([fText("|"), fVar("β"), fText("|")])), { x: 800, y: 110, size: 42, align: "centre" });
   formulaHide(ep11s8State.ridge, ep11RidgeIds);
   formulaHide(ep11s8State.lasso, ep11LassoIds);
-  ep11s8State.lamText = sceneText(ctx, ctx.root, "λ = 0: the plain fit", 1400, 200, { anchor: "end", tone: "model" });
+  ep11s8State.lamText = sceneText(ctx, ctx.root, "λ = 0: the plain fit", 1400, 245, { anchor: "end", tone: "model" });
   for (const n of [ep11s8State.bars.group, ep11s8State.legend]) n.style.opacity = "0";
   ep11s8State.slider = null;
 }
@@ -139,7 +135,6 @@ export const ep11Scene8 = {
   beats: [
     {
       caption: `The bodily-injury model has only ${ep11Reg.claims} claims, and its relativities wander: 60+ came out at ${motorDec(ep11Reg.ridge[0].rel["driver_age=60+"], 3)} against a true ${motorDec(ep11Reg.true["driver_age=60+"], 2)}.`,
-      more: `These are Poisson frequency relativities for third-party injury claims in the Small Motor Book, by driver age and location, fitted the ordinary way. With ${ep11Reg.claims} claims spread over twelve age-and-location cells, each relativity rests on a few claims, and their 95% intervals are wide. The white ticks show the true values built into the book.`,
       run: async (ctx) => {
         await sceneFadeIn(ctx, ep11s8State.bars.group, 600);
         await sceneFadeIn(ctx, ep11s8State.legend, 400);
@@ -163,8 +158,8 @@ export const ep11Scene8 = {
       run: async (ctx) => {
         ep11s8State.slider = ctx.el("g", {});
         await ctx.ask({
-          type: "slider", root: ep11s8State.slider, x1: 300, x2: 1300, y: 640, min: 0, max: ep11Reg.lams.length - 1, step: 1, value: 0,
-          stops: ep11Reg.lams.map((lam, i) => ({ value: i })), format: (i) => `λ = ${ep11Reg.lams[i]}`,
+          type: "slider", root: ep11s8State.slider, x1: 300, x2: 1300, y: 615, min: 0, max: ep11Reg.lams.length - 1, step: 1, value: 0,
+          stops: ep11Reg.lams.map((lam, i) => ({ value: i, label: String(lam) })), format: (i) => `λ = ${ep11Reg.lams[i]}`,
           onChange: ep11s8Ridge, until: (v, visited) => visited.has(ep11Reg.lams.length - 1), prompt: "Penalty strength λ",
         });
       },
@@ -235,13 +230,6 @@ export const ep11Decision4 = {
   beats: [
     {
       caption: `Your call. Cross-validation: split the policies into ${ep11Reg.folds} parts, fit on ${ep11Reg.folds - 1}, score the one left out, and repeat for each part. Which λ should the model use?`,
-      more: {
-        title: "Cross-validation",
-        text: [
-          `The policies are split into ${ep11Reg.folds} parts by policy number. For each λ, the model is fitted ${ep11Reg.folds} times, each time leaving one part out, and its deviance is measured on the part it never saw. Adding the ${ep11Reg.folds} held-out deviances gives one score per λ.`,
-          "A model that chases noise looks good on its own data but scores badly on new policies. Held-out deviance rewards only what carries over, so the λ with the lowest score is the one to use.",
-        ],
-      },
       run: (ctx) => ctx.wait(400),
     },
     {

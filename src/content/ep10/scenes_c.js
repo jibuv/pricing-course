@@ -83,7 +83,7 @@ export const ep10Decision2 = {
 
 /* ------------------------------------------------------------ scene 5 */
 
-const ep10s5State = { hist: null, chi: null, ratio: null, gauge: null, numbers: null };
+const ep10s5State = { hist: null, chi: null, ratio: null, note: null, gauge: null, numbers: null };
 
 /** Bars of a count distribution (no figures shown: the shape is the point). */
 function ep10s5Hist(ctx, parent, x, probs, tone, label) {
@@ -123,10 +123,11 @@ function ep10s5Setup(ctx) {
   ep10s5State.ratio = formulaDraw(ctx, fRow([
     fText("dispersion", { id: "r1", tone: "prompt" }), fOp("=", { id: "r2" }),
     fFrac(fText("Pearson χ²"), fText("degrees of freedom"), { id: "r3" }), fOp("≈", { id: "r4" }), fNum("1", { id: "r5", tone: "right" }),
-    fText("for a true Poisson", { id: "r6", tone: "muted" }),
   ]), { x: 800, y: 380, size: 40, align: "centre" });
   formulaHide(ep10s5State.chi, ["c1", "c2", "c3"]);
-  formulaHide(ep10s5State.ratio, ["r1", "r2", "r3", "r4", "r5", "r6"]);
+  formulaHide(ep10s5State.ratio, ["r1", "r2", "r3", "r4", "r5"]);
+  ep10s5State.note = sceneText(ctx, ctx.root, "for a true Poisson model", 800, 470, { anchor: "middle", tone: "muted", size: 30 });
+  ep10s5State.note.style.opacity = "0";
   ep10s5State.gauge = ep10Gauge(ctx, ctx.root, 800, 480, 230, 0, 2, [0, 0.5, 1, 1.5, 2]);
   ep10s5State.gauge.group.style.opacity = "0";
   ep10s5State.numbers = sceneText(ctx, ctx.root, `${motorNum(ep10c5D.pearson_chi2, 1)} ÷ (${ep10c5D.cells} − ${ep10c5D.params}) = ${motorNum(ep10c5D.pearson_chi2, 1)} ÷ ${ep10c5D.df_resid} = ${motorDec(ep10c5D.ratio, 2)}`, 800, 600, { anchor: "middle", size: 40, tone: "right" });
@@ -157,7 +158,8 @@ export const ep10Scene5 = {
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep10s5State.hist, 300);
         await formulaBuild(ctx, ep10s5State.chi, ["c1", "c2", "c3"], { each: 300 });
-        await formulaBuild(ctx, ep10s5State.ratio, ["r1", "r2", "r3", "r4", "r5", "r6"], { each: 250 });
+        await formulaBuild(ctx, ep10s5State.ratio, ["r1", "r2", "r3", "r4", "r5"], { each: 250 });
+        await sceneFadeIn(ctx, ep10s5State.note, 300);
       },
     },
     {
@@ -173,6 +175,7 @@ export const ep10Scene5 = {
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep10s5State.chi.group, 250);
         await sceneFadeOut(ctx, ep10s5State.ratio.group, 250);
+        await sceneFadeOut(ctx, ep10s5State.note, 250);
         await sceneFadeIn(ctx, ep10s5State.gauge.group, 400);
         await ep10s5State.gauge.point(ep10c5D.ratio);
         await sceneFadeIn(ctx, ep10s5State.numbers, 400);

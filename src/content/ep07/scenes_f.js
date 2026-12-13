@@ -39,9 +39,9 @@ function ep07s7Setup(ctx) {
   ep07s7State.extra = sceneText(ctx, ctx.root, `${motorEur(ep07Ro.extra)} more per repair than the base sedan`, 800, 560, { anchor: "middle", size: 32, tone: "prompt" });
   ep07s7State.extra.style.opacity = "0";
   const tools = ctx.el("g", {});
-  [["Fit on claiming policies", "averages, weighted by claims"], ["Gamma GLM, log link", "factors multiply"],
+  [["Fit on claiming policies", "weight = claim count"], ["Gamma GLM, log link", "factors multiply"],
     ["Trend, then cap", `injuries at ${motorEur(ep07RoInj.cap)}`], ["Excess loading", "puts the cut back fairly"]].forEach(([t, l], i) => {
-    motorCard(ctx, tools, 110 + i * 350, 400, { width: 330, title: t, tone: ["cost", "model", "prompt", "right"][i], size: 22, lines: [l] });
+    motorCard(ctx, tools, 90 + i * 355, 400, { width: 340, title: t, tone: ["cost", "model", "prompt", "right"][i], size: 22, lines: [l] });
   });
   tools.style.opacity = "0";
   ep07s7State.tools = tools;

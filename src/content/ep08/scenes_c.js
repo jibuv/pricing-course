@@ -23,15 +23,16 @@ const ep08AgeNames = { "0-2": "0 to 2 years", "3-7": "3 to 7 years", "8+": "8 ye
 const ep08s4State = { bars: null, coins: null };
 
 function ep08s4Setup(ctx) {
-  sceneText(ctx, ctx.root, "Share of own-damage claims that were write-offs, by the car's age", 800, 140, { anchor: "middle", cls: "scene-small" });
   ep08s4State.bars = motorBars(ctx, ctx.root, {
     x: 560, y: 230, width: 640, step: 90, max: 0.12,
     rows: Object.entries(ep08Tl.rate_by_vehicle_age).map(([k, v]) => ({ label: ep08AgeNames[k], value: v, text: motorPct(v, 1), tone: "rose" })),
   });
+  sceneText(ctx, ep08s4State.bars.group, "Share of own-damage claims that were write-offs, by the car's age", 800, 140, { anchor: "middle", cls: "scene-small" });
   const coins = ctx.el("g", {});
-  ep08Form(ctx, coins, 560, 560, "rose", "1 = written off");
-  ep08Form(ctx, coins, 1040, 560, "blade", "0 = repaired");
-  sceneText(ctx, coins, "or", 800, 570, { anchor: "middle", size: 34 });
+  const big = ctx.el("g", { transform: "translate(800 380) scale(1.8)" }, coins);
+  ep08Form(ctx, big, -150, 0, "rose", "1 = written off");
+  ep08Form(ctx, big, 150, 0, "blade", "0 = repaired");
+  sceneText(ctx, big, "or", 0, 10, { anchor: "middle", size: 34 });
   coins.style.opacity = "0";
   ep08s4State.coins = coins;
 }
@@ -107,7 +108,6 @@ export const ep08Scene5 = {
     },
     {
       caption: `Take the natural logarithm of the odds: the log-odds. ln(${motorDec(ep08Trap.odds0, 4)}) = ${ep08Signed(ep08Trap.log_odds0, 2)}. Log-odds can be any number at all, negative or positive.`,
-      more: "The natural logarithm, met at the Dice Hall, turns numbers between 0 and 1 into negative numbers and numbers above 1 into positive ones: ln(1) = 0. Odds below 1 (a write-off less likely than not) give negative log-odds; odds above 1 give positive log-odds. So log-odds cover the whole number line, from minus infinity to plus infinity, with nothing forbidden.",
       run: (ctx) => formulaBuild(ctx, ep08s5State.logodds, ["l-name", "l-eq", "l-ln", "l-arg", "l-eq2", "l-val"], { each: 300 }),
     },
     {

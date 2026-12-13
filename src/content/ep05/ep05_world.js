@@ -34,7 +34,7 @@ function ep05ScaleAngle(left, right) {
  * A balance scale with its base on y: actual claims in the left pan, predicted
  * claims in the right pan. `set(left, right)` redraws at once; `tilt` animates.
  *
- * @param {{label?: string, scale?: number, places?: number}} [opts] Options.
+ * @param {{label?: string, scale?: number, places?: number, hideText?: boolean}} [opts] Options.
  * @returns {{group: Element, set: function(number, number): void, tilt: function(Object, number, number, number=): Promise<void>, now: function(): number[]}} The scale.
  */
 export function ep05Scale(ctx, parent, x, y, opts = {}) {
@@ -48,10 +48,10 @@ export function ep05Scale(ctx, parent, x, y, opts = {}) {
   const cap = ctx.el("circle", { cx: 0, cy: -170, r: 13, style: "fill: var(--tone-cost); stroke: #2A160A; stroke-width: 3" }, group);
   const pan = (tone) => {
     const g = ctx.el("g", {}, group);
-    const s1 = ctx.el("line", { x1: 0, y1: 0, x2: -52, y2: 78, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, g);
-    const s2 = ctx.el("line", { x1: 0, y1: 0, x2: 52, y2: 78, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, g);
-    ctx.el("path", { d: "M -66 78 Q 0 128 66 78 Z", style: `fill: var(--tone-${tone}); fill-opacity: 0.28; stroke: var(--tone-${tone}); stroke-width: 4` }, g);
-    const text = sceneText(ctx, g, "", 0, 70, { anchor: "middle", tone, size: 28 });
+    const s1 = ctx.el("line", { x1: 0, y1: 0, x2: -66, y2: 58, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, g);
+    const s2 = ctx.el("line", { x1: 0, y1: 0, x2: 66, y2: 58, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, g);
+    ctx.el("path", { d: "M -76 58 Q 0 142 76 58 Z", style: `fill: var(--tone-${tone}); fill-opacity: 0.45; stroke: var(--tone-${tone}); stroke-width: 4` }, g);
+    const text = sceneText(ctx, g, "", 0, 88, { anchor: "middle", tone: "paper", size: 27 });
     return { g, text, s1, s2 };
   };
   const left = pan("claims");
@@ -67,10 +67,10 @@ export function ep05Scale(ctx, parent, x, y, opts = {}) {
     beam.setAttribute("x2", dx); beam.setAttribute("y2", -170 + dy);
     left.g.setAttribute("transform", `translate(${-dx} ${-170 - dy})`);
     right.g.setAttribute("transform", `translate(${dx} ${-170 + dy})`);
-    const blank = l === 0 && r === 0;
+    const blank = opts.hideText || (l === 0 && r === 0);
     left.text.textContent = blank ? "" : motorNum(l, Number.isInteger(l) ? 0 : places);
     right.text.textContent = blank ? "" : motorNum(r, places);
-    const level = !blank && Math.abs(l - r) < 0.05;
+    const level = !(l === 0 && r === 0) && Math.abs(l - r) < 0.05;
     cap.style.fill = level ? "var(--tone-right)" : "var(--tone-cost)";
   };
   draw(0, 0);
@@ -121,18 +121,26 @@ export function ep05Hill(ctx, parent, spec = {}) {
   curve.style.strokeDashoffset = `${length}`;
   const tangent = ctx.el("line", { x1: 800, y1: 400, x2: 800, y2: 400, style: "stroke: var(--tone-premium); stroke-width: 5; stroke-linecap: round; opacity: 0" }, group);
   const dot = ctx.el("circle", { cx: 800, cy: 400, r: 11, style: "fill: var(--tone-premium); stroke: #2A160A; stroke-width: 3; opacity: 0" }, group);
-  const readout = sceneText(ctx, group, "", axes.sx(0.15), axes.sy(-1175) + 10, { anchor: "end", tone: "premium", size: 34 });
-  const yTop = -1176;
+  const bottom = spec.y ?? 560;
+  const height = spec.height ?? 420;
+  const readout = sceneText(ctx, group, "", axes.sx(0.105), bottom - height * 0.2, { anchor: "middle", tone: "premium", size: 34 });
+  const yTop = -1181;
   const yBottom = -1229;
   const at = (lam, label = true) => {
     const ll = ep05LogLik(lam);
     const m = ep05Slope(lam);
-    let half = 0.016;
-    for (const end of [-1, 1]) {
-      while (half > 0.002 && (ll + end * m * half > yTop || ll + end * m * half < yBottom)) half -= 0.001;
-    }
-    tangent.setAttribute("x1", axes.sx(lam - half)); tangent.setAttribute("y1", axes.sy(ll - m * half));
-    tangent.setAttribute("x2", axes.sx(lam + half)); tangent.setAttribute("y2", axes.sy(ll + m * half));
+    const ends = [-1, 1].map((side) => {
+      let half = 0.016;
+      const ok = (h) => {
+        const v = ll + side * m * h;
+        const x = lam + side * h;
+        return v <= yTop && v >= yBottom && x >= 0.0605 && x <= 0.1495;
+      };
+      while (half > 0.001 && !ok(half)) half -= 0.0005;
+      return half;
+    });
+    tangent.setAttribute("x1", axes.sx(lam - ends[0])); tangent.setAttribute("y1", axes.sy(ll - m * ends[0]));
+    tangent.setAttribute("x2", axes.sx(lam + ends[1])); tangent.setAttribute("y2", axes.sy(ll + m * ends[1]));
     dot.setAttribute("cx", axes.sx(lam)); dot.setAttribute("cy", axes.sy(ll));
     tangent.style.opacity = "1";
     dot.style.opacity = "1";
@@ -146,4 +154,23 @@ export function ep05Hill(ctx, parent, spec = {}) {
   });
   const showCurve = () => { curve.style.strokeDashoffset = "0"; };
   return { group, axes, curve, at, drawCurve, showCurve, tangent, dot, readout };
+}
+
+/**
+ * Put a hat (ˆ) over one part of a drawn formula, e.g. λ → λ̂ for "the best
+ * estimate"; a combining accent does not lay out reliably in SVG text.
+ *
+ * @returns {void}
+ */
+export function ep05HatOver(ctx, drawing, id) {
+  const part = drawing.parts.get(id);
+  if (!part) return;
+  const box = part.getBBox();
+  const top = box.y + box.height * 0.12;
+  const mid = box.x + box.width * 0.58;
+  const half = Math.max(7, box.width * 0.32);
+  ctx.el("path", {
+    d: `M ${mid - half} ${top + 2} L ${mid} ${top - box.height * 0.13} L ${mid + half} ${top + 2}`,
+    style: "fill: none; stroke: var(--tone-model); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round",
+  }, part);
 }

@@ -57,9 +57,15 @@ def od_severity():
     part = [o for o in od if not o["tl"]]
     xs, ns = design(part, ["body", "value_band", "vehicle_age"])
     g = fit("gamma", xs, [o["cost"] for o in part])
-    partial = round(math.exp(g["beta"][0] + sum(g["beta"][ns.index(k)] for k in _keys(["body", "value_band", "vehicle_age"]))), 0)
+    base_sev = round(math.exp(g["beta"][0]), 0)
+    sev_factors = {k: round(math.exp(g["beta"][ns.index(k)]), 3) for k in _keys(["body", "value_band", "vehicle_age"])}
+    partial = base_sev
+    for v in sev_factors.values():
+        partial *= v
+    partial = round(partial, 0)  # from the rounded base and relativities shown
     tl_cost = round(PROFILE["value"] * (1 - SALVAGE), 0)
     return {"p_total_loss": p_tl, "eta": round(eta, 3), "total_loss_cost": tl_cost, "partial_severity": partial,
+            "partial_base": base_sev, "partial_factors": sev_factors,
             "severity": round(p_tl * tl_cost + (1 - p_tl) * partial, 0)}
 
 

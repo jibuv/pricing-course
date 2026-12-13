@@ -15,9 +15,9 @@ const ep07Ten = bibleFigures.ep07.ten;
 const ep07Big = Math.max(...ep07Ten.claims);
 const ep07Cap10 = ep07Ten.caps.find((c) => c.cap === 10000);
 const ep07Last = ep07Ten.first + ep07Ten.claims.length - 1;
-const ep07Chart = { x: 130, y: 500, width: 1000, height: 360, max: 16000, labels: true, bar: 64, size: 19 };
+const ep07Chart = { x: 120, y: 500, width: 950, height: 360, max: 16000, labels: true, bar: 64, size: 19 };
 const ep07Rows = [{ label: "Total of the ten claims", tone: "cost" }, { label: "Capped total", tone: "cost" },
-  { label: "Excess loading", tone: "prompt" }, { label: "Limited expected value", tone: "model" }];
+  { label: `Excess loading (limit ${motorDec(ep07Ten.limit, 2)})`, tone: "prompt" }, { label: "Limited expected value", tone: "model" }];
 
 /* ------------------------------------------------------------ scene 5 */
 
@@ -27,12 +27,12 @@ const ep07s5Ids = ["e-name", "e-eq", "e-top", "e-div", "e-bot", "e-eq2", "e-res"
 function ep07s5Setup(ctx) {
   ep07s5State.chart = ep07ClaimBars(ctx, ctx.root, { ...ep07Chart, claims: ep07Ten.claims });
   ep07s5State.chart.group.style.opacity = "0";
-  ep07s5State.read = ep07Readout(ctx, ctx.root, 1310, 150, ep07Rows, 92);
+  ep07s5State.read = ep07Readout(ctx, ctx.root, 1270, 150, ep07Rows, 92);
   ep07s5State.formula = formulaDraw(ctx, fRow([
     fText("excess loading", { id: "e-name", tone: "prompt" }), fOp("=", { id: "e-eq" }), fNum(motorEur(ep07Ten.total), { id: "e-top", tone: "cost" }),
     fOp("÷", { id: "e-div" }), fNum(motorEur(ep07Cap10.capped_total), { id: "e-bot", tone: "cost" }), fOp("=", { id: "e-eq2" }),
     fNum(motorDec(ep07Cap10.loading, 3), { id: "e-res", tone: "prompt" }),
-  ]), { x: 630, y: 610, size: 40, align: "centre" });
+  ]), { x: 595, y: 610, size: 40, align: "centre" });
   formulaHide(ep07s5State.formula, ep07s5Ids);
 }
 
@@ -109,14 +109,14 @@ function ep07d3Show(i) {
   ep07d3State.chart.setCap(c.cap);
   ep07d3State.read.values[0].textContent = motorEur(ep07Ten.total);
   ep07d3State.read.values[1].textContent = motorEur(c.capped_total);
-  ep07d3State.read.values[2].textContent = `${motorDec(c.loading, 3)} ${c.loading < ep07Ten.limit ? "under" : "over"} ${motorDec(ep07Ten.limit, 2)}`;
+  ep07d3State.read.values[2].textContent = `${motorDec(c.loading, 3)} ${c.loading < ep07Ten.limit ? "✓ under" : "✗ over"}`;
   ep07d3State.read.values[2].style.fill = `var(--tone-${c.loading < ep07Ten.limit ? "right" : "wrong"})`;
   ep07d3State.read.values[3].textContent = motorEur(c.lev);
 }
 
 function ep07d3Setup(ctx) {
   ep07d3State.chart = ep07ClaimBars(ctx, ctx.root, { ...ep07Chart, claims: ep07Ten.claims });
-  ep07d3State.read = ep07Readout(ctx, ctx.root, 1310, 150, ep07Rows, 92);
+  ep07d3State.read = ep07Readout(ctx, ctx.root, 1270, 150, ep07Rows, 92);
   ep07d3State.group = ctx.el("g", {});
   ep07d3Show(ep07Ten.caps.length - 1);
 }

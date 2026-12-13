@@ -27,7 +27,7 @@ function ep08s6Mark(ctx, axes, eta, tone, label) {
   ctx.el("line", { x1: x, y1: axes.sy(0), x2: x, y2: y, style: `stroke: var(--tone-${tone}); stroke-width: 3; stroke-dasharray: 6 6` }, g);
   ctx.el("line", { x1: axes.sx(-6), y1: y, x2: x, y2: y, style: `stroke: var(--tone-${tone}); stroke-width: 3; stroke-dasharray: 6 6` }, g);
   ctx.el("circle", { cx: x, cy: y, r: 11, style: `fill: var(--tone-${tone})` }, g);
-  sceneText(ctx, g, label, x + 16, y - 16, { cls: "scene-small", tone });
+  sceneText(ctx, g, label, axes.sx(-6) + 12, y - 10, { cls: "scene-small", tone });
   g.style.opacity = "0";
   return g;
 }
@@ -55,8 +55,8 @@ function ep08s6Setup(ctx) {
       fFrac(fNum("1"), fNum(`1 + ${motorDec(ep08T.exp_neg_eta1, 3)}`), { id: "b8" }), fOp("=", { id: "b9" }), fNum(ep08P(ep08T.p1), { id: "b10", tone: "cost" })],
     ["b0", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10"], 310),
     ep08s6Line(ctx, [fText("odds ratio", { id: "c0", tone: "blade" }), fOp("=", { id: "c1" }), fFrac(fNum(motorDec(ep08T.odds1, 4)), fNum(motorDec(ep08T.odds0, 4)), { id: "c2" }), fOp("=", { id: "c3" }),
-      fNum(motorDec(ep08T.odds_ratio_check, 2), { id: "c4", tone: "blade" }), fOp("=", { id: "c5" }), e(motorDec(ep08T.beta, 1))],
-    ["c0", "c1", "c2", "c3", "c4", "c5"], 450),
+      fNum(motorDec(ep08T.odds_ratio_check, 2), { id: "c4", tone: "blade" }), fOp("=", { id: "c5" }), fRow([e(motorDec(ep08T.beta, 1))], { id: "c6" })],
+    ["c0", "c1", "c2", "c3", "c4", "c5", "c6"], 450),
     ep08s6Line(ctx, [fText("probability ratio", { id: "d0", tone: "model" }), fOp("=", { id: "d1" }), fFrac(fNum(ep08P(ep08T.p1)), fNum(ep08P(ep08T.p0)), { id: "d2" }), fOp("=", { id: "d3" }),
       fNum(motorDec(ep08T.prob_ratio, 2), { id: "d4", tone: "model" })],
     ["d0", "d1", "d2", "d3", "d4"], 590),
@@ -205,7 +205,6 @@ export const ep08Scene7 = {
     },
     {
       caption: `Sports cars came out at ${motorDec(ep08Fit.odds_ratios["body=sports"], 3)}, though the truth is ${motorDec(ep08Fit8.true.odds_ratios["body=sports"], 2)}. With only ${ep08Fit.total_losses} write-offs, chance blurs the smaller effects.`,
-      more: `The big effects (age and value) are found well. The body types are not: hatchback and SUV should be 1 and sports ${motorDec(ep08Fit8.true.odds_ratios["body=sports"], 2)}. A model learns from the events it sees, and ${ep08Fit.total_losses} write-offs is not many. Rare events need a lot of data before small effects stand out from chance. The Test Track will show how to measure how far a fitted value could stray.`,
       run: (ctx) => ctx.animate(ep08s7State.chart, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 900 }),
     },
   ],

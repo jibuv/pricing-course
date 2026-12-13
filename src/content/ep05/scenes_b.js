@@ -9,7 +9,7 @@ import { bibleFigures } from "../bible/figures.js";
 import { sceneText, sceneFadeIn, sceneFadeOut } from "../shared/scene_draw.js";
 import { motorAxes, motorPolyline } from "../shared/motor_chart.js";
 import { motorNum, motorDec } from "../shared/motor_format.js";
-import { fRow, fText, fOp, fVar, fNum, fFrac, fParen } from "../../domain/formula/formula_nodes.js";
+import { fRow, fText, fOp, fVar, fNum, fFrac, fParen, fSup } from "../../domain/formula/formula_nodes.js";
 import { formulaDraw, formulaBuild, formulaHide } from "../../interfaces/formula/formula_draw.js";
 import { ep05Hill, ep05Tween, ep05LogLik } from "./ep05_world.js";
 
@@ -22,7 +22,7 @@ const ep05Tan = (lam) => ep05Bk.tangents.find((t) => t.lam === lam);
 
 /* ------------------------------------------------------------ scene 3 */
 
-const ep05s3State = { tiles: null, product: null, tiny: null, logs: null, twins: null, book: null };
+const ep05s3State = { tiles: null, product: null, tiny: null, lik: null, arrow: null, logs: null, twins: null, book: null };
 const ep05s3LogIds = ["l-ln", "l-eq", "l-a", "l-p1", "l-b", "l-p2", "l-c", "l-eq2", "l-s"];
 const ep05s3BookIds = ["b-l", "b-eq", "b-n", "b-t1", "b-p", "b-q", "b-eq2", "b-r"];
 
@@ -52,8 +52,16 @@ function ep05s3Twins(ctx) {
 
 function ep05s3Setup(ctx) {
   ep05s3State.tiles = ep05s3Tiles(ctx);
-  ep05s3State.product = sceneText(ctx, ctx.root, `e^−λ × e^−λ × λe^−λ × e^−λ × …   (${ep05E} factors)`, 800, 545, { anchor: "middle", size: 36, tone: "model" });
-  ep05s3State.tiny = sceneText(ctx, ctx.root, `≈ 1 in 10^${-ep05Bk.log10_lik}`, 800, 625, { anchor: "middle", size: 52, tone: "cost" });
+  const eNeg = () => fSup(fText("e"), fText("−λ"));
+  ep05s3State.product = formulaDraw(ctx, fRow([
+    eNeg(), fOp("×"), eNeg(), fOp("×"), fVar("λ"), eNeg(), fOp("×"), eNeg(), fOp("×"), fText("…"),
+    fText(`\u00A0\u00A0(${ep05E} factors)`),
+  ], { tone: "model" }), { x: 800, y: 545, size: 36, align: "centre" }).group;
+  ep05s3State.tiny = formulaDraw(ctx, fRow([fOp("≈"), fText("1 in\u00A0"), fSup(fNum("10"), fNum(String(-ep05Bk.log10_lik)))], { tone: "cost" }),
+    { x: 800, y: 630, size: 52, align: "centre" }).group;
+  ep05s3State.lik = formulaDraw(ctx, fRow([fVar("L"), fOp("="), fNum(motorDec(ep05Th.p0, 4)), fOp("×"), fNum(motorDec(ep05Th.p1, 4)), fOp("×"), fNum(motorDec(ep05Th.p0, 4)), fOp("="), fNum(motorDec(ep05Th.product, 4))], { tone: "model" }),
+    { x: 800, y: 190, size: 40, align: "centre" }).group;
+  ep05s3State.arrow = sceneText(ctx, ctx.root, "↓  take logs", 800, 265, { anchor: "middle", tone: "prompt", size: 30 });
   const d = (v) => motorDec(v, 4);
   ep05s3State.logs = formulaDraw(ctx, fRow([
     fRow([fText("ln"), fParen(fRow([fNum(d(ep05Th.p0)), fOp("×"), fNum(d(ep05Th.p1)), fOp("×"), fNum(d(ep05Th.p0))]))], { id: "l-ln", tone: "model" }),
@@ -61,19 +69,19 @@ function ep05s3Setup(ctx) {
     fParen(fNum(motorDec(ep05Th.ln_p1, 3)), "(", { id: "l-b", tone: "cost" }), fOp("+", { id: "l-p2" }),
     fParen(fNum(motorDec(ep05Th.ln_p0, 3)), "(", { id: "l-c", tone: "cost" }), fOp("=", { id: "l-eq2" }),
     fNum(motorDec(ep05Th.ln_sum, 3), { id: "l-s", tone: "cost" }),
-  ]), { x: 800, y: 330, size: 40, align: "centre" });
+  ]), { x: 800, y: 360, size: 40, align: "centre" });
   formulaHide(ep05s3State.logs, ep05s3LogIds);
   ep05s3State.twins = ep05s3Twins(ctx);
   ep05s3State.book = formulaDraw(ctx, fRow([
     fRow([fVar("ℓ"), fParen(fVar("λ"))], { id: "b-l", tone: "cost" }), fOp("=", { id: "b-eq" }),
-    fRow([fNum(ep05N, { tone: "claims" }), fParen(fRow([fText("ln "), fVar("λ"), fOp("−"), fVar("λ")]))], { id: "b-n" }),
+    fRow([fNum(ep05N, { tone: "claims" }), fParen(fRow([fText("ln\u00A0"), fVar("λ"), fOp("−"), fVar("λ")]))], { id: "b-n" }),
     fOp("+", { id: "b-t1" }), fNum(motorNum(ep05Bk.no_claim), { id: "b-p", tone: "exposure" }),
     fParen(fRow([fText("−"), fVar("λ")]), "(", { id: "b-q" }),
     fOp("=", { id: "b-eq2" }),
-    fRow([fNum(ep05N, { tone: "claims" }), fText(" ln "), fVar("λ"), fOp("−"), fNum(ep05E, { tone: "exposure" }), fVar("λ")], { id: "b-r" }),
+    fRow([fNum(ep05N, { tone: "claims" }), fText("\u00A0ln\u00A0"), fVar("λ"), fOp("−"), fNum(ep05E, { tone: "exposure" }), fVar("λ")], { id: "b-r" }),
   ]), { x: 800, y: 360, size: 44, align: "centre" });
   formulaHide(ep05s3State.book, ep05s3BookIds);
-  for (const n of [ep05s3State.tiles, ep05s3State.product, ep05s3State.tiny, ep05s3State.twins]) n.style.opacity = "0";
+  for (const n of [ep05s3State.tiles, ep05s3State.product, ep05s3State.tiny, ep05s3State.twins, ep05s3State.lik, ep05s3State.arrow]) n.style.opacity = "0";
 }
 
 export const ep05Scene3 = {
@@ -83,7 +91,7 @@ export const ep05Scene3 = {
   setup: ep05s3Setup,
   beats: [
     {
-      caption: `The whole Tiny Motor Book is ${ep05E} car-years, ${ep05N} with a claim. Its likelihood multiplies ${ep05E} chances: about 1 in 10^${-ep05Bk.log10_lik}. Far too small to handle.`,
+      caption: `The whole Tiny Motor Book is ${ep05E} car-years, ${ep05N} with a claim. Its likelihood multiplies ${ep05E} chances: a decimal with over ${Math.floor(-ep05Bk.log10_lik / 100) * 100} zeros before its first digit. Far too small to handle.`,
       more: {
         title: "Why the product gets so small",
         text: [
@@ -112,6 +120,8 @@ export const ep05Scene3 = {
         await sceneFadeOut(ctx, ep05s3State.tiles, 300);
         await sceneFadeOut(ctx, ep05s3State.product, 200);
         await sceneFadeOut(ctx, ep05s3State.tiny, 200);
+        await sceneFadeIn(ctx, ep05s3State.lik, 400);
+        await sceneFadeIn(ctx, ep05s3State.arrow, 300);
         await formulaBuild(ctx, ep05s3State.logs, ep05s3LogIds, { each: 260 });
       },
     },
@@ -120,6 +130,8 @@ export const ep05Scene3 = {
       more: "The natural log is an increasing curve: if a is bigger than b, then ln a is bigger than ln b. So whatever λ gives the largest likelihood also gives the largest log-likelihood. The two pictures have different heights and shapes, but their tops sit at the same λ, here 1/3 for the three drivers.",
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep05s3State.logs.group, 300);
+        await sceneFadeOut(ctx, ep05s3State.lik, 200);
+        await sceneFadeOut(ctx, ep05s3State.arrow, 200);
         await sceneFadeIn(ctx, ep05s3State.twins, 800);
       },
     },
@@ -144,10 +156,32 @@ export const ep05Scene3 = {
 
 /* ------------------------------------------------------------ scene 4 */
 
-const ep05s4State = { hill: null, flat: null, rules: null, apply: null };
+const ep05s4State = { hill: null, flat: null, rules: null, sketch: null, apply: null };
 const ep05s4RuleIds = ["r1", "r2"];
 const ep05s4ApplyIds = ["a-d", "a-eq", "a-n", "a-x", "a-f", "a-m", "a-e", "a-eq2", "a-r"];
-const ep05Dfrac = (top) => fFrac(fRow([fText("d"), top]), fRow([fText("d"), fVar("x")]));
+const ep05Dfrac = (top) => fFrac(fRow([fText("d"), fParen(top)]), fRow([fText("d"), fVar("x")]));
+
+/** Two small pictures under the rules: ln x with tangents of slope 1 and ½, and a line c × x. */
+function ep05s4Sketch(ctx) {
+  const g = ctx.el("g", {});
+  const lnAxes = motorAxes(ctx, g, { x: 300, y: 610, width: 420, height: 230, xmin: 0, xmax: 4.4, ymin: -1.6, ymax: 1.6,
+    xticks: [1, 2, 4].map((v) => ({ v, t: String(v) })), xlabel: "x" });
+  const pts = Array.from({ length: 60 }, (_, i) => 0.22 + i * 0.07).map((x) => [lnAxes.sx(x), lnAxes.sy(Math.log(x))]);
+  motorPolyline(ctx, g, pts, "cost", 4);
+  ep05Ln.slice(0, 2).forEach((row) => {
+    const y0 = Math.log(row.x);
+    const k = row.one_over;
+    ctx.el("line", { x1: lnAxes.sx(row.x - 0.8), y1: lnAxes.sy(y0 - 0.8 * k), x2: lnAxes.sx(row.x + 0.8), y2: lnAxes.sy(y0 + 0.8 * k), style: "stroke: var(--tone-premium); stroke-width: 3" }, g);
+    sceneText(ctx, g, `slope ${row.x === 1 ? "1" : "½"}`, lnAxes.sx(row.x) + 10, lnAxes.sy(y0) + 34, { tone: "premium", size: 22 });
+  });
+  const cAxes = motorAxes(ctx, g, { x: 900, y: 610, width: 420, height: 230, xmin: 0, xmax: 4, ymin: 0, ymax: 4, xlabel: "x" });
+  ctx.el("line", { x1: cAxes.sx(0), y1: cAxes.sy(0), x2: cAxes.sx(4), y2: cAxes.sy(3.6), style: "stroke: var(--tone-exposure); stroke-width: 4" }, g);
+  ctx.el("path", { d: `M ${cAxes.sx(2)} ${cAxes.sy(1.8)} H ${cAxes.sx(3)} V ${cAxes.sy(2.7)}`, style: "fill: none; stroke: var(--tone-prompt); stroke-width: 3; stroke-dasharray: 8 6" }, g);
+  sceneText(ctx, g, "1", cAxes.sx(2.5), cAxes.sy(1.8) + 28, { anchor: "middle", size: 24 });
+  sceneText(ctx, g, "c", cAxes.sx(3) + 14, cAxes.sy(2.25) + 8, { size: 26, tone: "exposure" });
+  g.style.opacity = "0";
+  return g;
+}
 
 function ep05s4Setup(ctx) {
   ep05s4State.hill = ep05Hill(ctx, ctx.root, { x: 300, y: 560, width: 1000, height: 420 });
@@ -156,12 +190,13 @@ function ep05s4Setup(ctx) {
   ctx.el("line", { x1: top[0] - 150, y1: top[1], x2: top[0] + 150, y2: top[1], style: "stroke: var(--tone-right); stroke-width: 4; stroke-dasharray: 12 8" }, ep05s4State.flat);
   sceneText(ctx, ep05s4State.flat, "slope 0", top[0], top[1] - 22, { anchor: "middle", tone: "right", size: 30 });
   ep05s4State.flat.style.opacity = "0";
-  ep05s4State.rules = formulaDraw(ctx, fRow([
-    fRow([ep05Dfrac(fRow([fText("ln "), fVar("x")])), fOp("="), fFrac(fNum("1"), fVar("x"))], { id: "r1", tone: "cost" }),
-    fText("          "),
-    fRow([ep05Dfrac(fRow([fVar("c"), fVar("x")])), fOp("="), fVar("c")], { id: "r2", tone: "exposure" }),
-  ]), { x: 800, y: 240, size: 52, align: "centre" });
+  const r1 = formulaDraw(ctx, fRow([ep05Dfrac(fRow([fText("ln\u00A0"), fVar("x")])), fOp("="), fFrac(fNum("1"), fVar("x"))], { id: "r1", tone: "cost" }),
+    { x: 510, y: 240, size: 52, align: "centre" });
+  const r2 = formulaDraw(ctx, fRow([ep05Dfrac(fRow([fVar("c"), fVar("x")])), fOp("="), fVar("c")], { id: "r2", tone: "exposure" }),
+    { x: 1110, y: 240, size: 52, align: "centre" });
+  ep05s4State.rules = { parts: new Map([["r1", r1.parts.get("r1")], ["r2", r2.parts.get("r2")]]) };
   formulaHide(ep05s4State.rules, ep05s4RuleIds);
+  ep05s4State.sketch = ep05s4Sketch(ctx);
   ep05s4State.apply = formulaDraw(ctx, fRow([
     fFrac(fRow([fText("d"), fVar("ℓ")]), fRow([fText("d"), fVar("λ")]), { id: "a-d", tone: "premium" }), fOp("=", { id: "a-eq" }),
     fNum(ep05N, { id: "a-n", tone: "claims" }), fOp("×", { id: "a-x" }), fFrac(fNum("1"), fVar("λ"), { id: "a-f", tone: "cost" }),
@@ -221,13 +256,14 @@ export const ep05Scene4 = {
         await sceneFadeOut(ctx, ep05s4State.hill.group, 300);
         await sceneFadeOut(ctx, ep05s4State.flat, 200);
         await formulaBuild(ctx, ep05s4State.rules, ep05s4RuleIds, { each: 600, gap: 300 });
+        await sceneFadeIn(ctx, ep05s4State.sketch, 600);
       },
     },
     {
       caption: `Apply them to ℓ(λ) = ${ep05N} ln λ − ${ep05E}λ, term by term. The slope is ${ep05N} × 1/λ − ${ep05E}, which is ${ep05N}/λ − ${ep05E}.`,
       run: async (ctx) => {
         ep05s4State.hill.group.style.opacity = "0";
-        formulaHide(ep05s4State.rules, []);
+        await sceneFadeOut(ctx, ep05s4State.sketch, 300);
         await formulaBuild(ctx, ep05s4State.apply, ep05s4ApplyIds, { each: 300 });
       },
     },

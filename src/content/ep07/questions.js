@@ -15,7 +15,7 @@ export function ep07Q01(rng) {
   const total = costs.reduce((a, b) => a + b, 0);
   const avg = Math.round(total / n);
   return ep07Q(1, "Severity response and weight", "table", {
-    prompt: `A policy had ${n} repair claims: ${costs.map((c) => motorEur(c)).join(", ")}. Fill in the row it adds to a severity model: the response (€, nearest euro) and the weight.`,
+    prompt: `A policy had ${n} repair claims: ${costs.map((c) => motorEur(c)).join(", ")}. Fill in its severity row: response (€, nearest euro) and weight.`,
     rows: [{ id: "response", label: "Response: average claim (€)" }, { id: "weight", label: "Weight" }],
     answer: { response: avg, weight: n }, tolerance: 0.5,
     explain: `The response is the average claim: ${motorEur(total)} ÷ ${n} = ${motorEur(avg)}. The weight is the number of claims behind that average, ${n}, because an average of ${n} claims has variance σ² ÷ ${n}.`,

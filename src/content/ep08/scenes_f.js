@@ -52,8 +52,7 @@ function ep08s9Setup(ctx) {
   const pts = ep08Chk.points.map((p) => [axes.sx(p.fpr), axes.sy(p.tpr)]);
   ep08s9State.area = ctx.el("polygon", { points: [...pts, [axes.sx(1), axes.sy(0)]].map((p) => p.join(",")).join(" "), style: "fill: var(--tone-model); opacity: 0" }, roc);
   ep08s9State.curve = motorPolyline(ctx, roc, pts, "model", 6);
-  ep08s9State.auc = sceneText(ctx, roc, `AUC = ${motorDec(ep08Chk.auc, 3)}`, axes.sx(0.55), axes.sy(0.2), { anchor: "middle", size: 40 });
-  ep08s9State.auc.style.fill = "#14232B";
+  ep08s9State.auc = sceneText(ctx, roc, `AUC = ${motorDec(ep08Chk.auc, 3)}`, axes.sx(0.55), axes.sy(0.2), { anchor: "middle", size: 44 });
   ep08s9State.auc.style.opacity = "0";
   roc.style.opacity = "0";
   ep08s9State.roc = roc;
@@ -119,7 +118,22 @@ export const ep08Scene9 = {
 
 /* --------------------------------------------------------- decision 4 */
 
-const ep08d4State = { group: null, calib: null, verdict: null };
+const ep08d4State = { group: null, calib: null, verdict: null, summary: null, title: null };
+
+/** The station in three steps: split, model, recombine (hidden until the last page). */
+function ep08d4Summary(ctx) {
+  const g = ctx.el("g", {});
+  const steps = [["Split", "into perils", "blade"], ["Model", "P(write-off), logistic", "rose"], ["Check", "ROC, AUC, calibration", "model"], ["Recombine", "own-damage severity", "cost"]];
+  steps.forEach(([big, small, tone], i) => {
+    const x = 260 + i * 360;
+    ctx.el("circle", { cx: x, cy: 330, r: 90, style: `fill: rgba(255,244,214,0.06); stroke: var(--tone-${tone}); stroke-width: 5` }, g);
+    sceneText(ctx, g, big, x, 342, { anchor: "middle", tone, size: 30 });
+    sceneText(ctx, g, small, x, 470, { anchor: "middle", cls: "scene-small" });
+    if (i < 3) ctx.el("line", { x1: x + 100, y1: 330, x2: x + 260, y2: 330, style: "stroke: rgba(251,241,220,0.5); stroke-width: 5" }, g);
+  });
+  g.style.opacity = "0";
+  return g;
+}
 const ep08d4Options = [
   { id: "fitted", label: "The write-off model", x: 220, y: 590, width: 360, height: 80 },
   { id: "halved", label: "Model B", x: 620, y: 590, width: 360, height: 80 },
@@ -131,9 +145,10 @@ const ep08d4Hints = {
 };
 
 function ep08d4Setup(ctx) {
-  sceneText(ctx, ctx.root, `Model B: every P halved. Same order, so AUC = ${motorDec(ep08Chk.auc, 3)}`, 800, 110, { anchor: "middle", tone: "model", size: 32 });
-  ep08d4State.calib = ep08Calib(ctx, ctx.root, ep08Chk.halved, { x: 480, y: 520, width: 640, height: 320 });
-  ep08d4State.verdict = sceneText(ctx, ctx.root, "", 800, 640, { anchor: "middle", tone: "right", size: 34 });
+  ep08d4State.title = sceneText(ctx, ctx.root, `Model B: every P halved. Same order, so AUC = ${motorDec(ep08Chk.auc, 3)}`, 800, 110, { anchor: "middle", tone: "model", size: 32 });
+  ep08d4State.calib = ep08Calib(ctx, ctx.root, ep08Chk.halved, { x: 480, y: 450, width: 640, height: 280 });
+  ep08d4State.summary = ep08d4Summary(ctx);
+  ep08d4State.verdict = sceneText(ctx, ctx.root, "", 800, 560, { anchor: "middle", tone: "right", size: 34 });
   ep08d4State.group = ctx.el("g", {});
 }
 
@@ -157,7 +172,7 @@ export const ep08Decision4 = {
       },
     },
     {
-      caption: `The write-off model. Model B ranks just as well but predicts ${motorPct(ep08Chk.mean_halved, 2)} against an actual ${motorPct(ep08Chk.mean_actual, 1)}, so it would under-price every write-off. Pricing needs the right order and the right level.`,
+      caption: `The write-off model. Model B ranks as well but predicts ${motorPct(ep08Chk.mean_halved, 2)} against an actual ${motorPct(ep08Chk.mean_actual, 1)}: it would under-price every write-off. Pricing needs order and level.`,
       more: "Two checks, two questions. The ROC curve and AUC ask: does the model put the risky claims above the safe ones? Calibration asks: are its probabilities the right size? A model used only to sort claims (say, to send likely write-offs straight to a salvage agent) needs a good order. A model whose P goes into a price, as in the severity formula, also needs the right level, because every euro of the write-off part is P times a cost.",
       run: async (ctx) => {
         ep08d4State.group.replaceChildren();
@@ -168,8 +183,10 @@ export const ep08Decision4 = {
     {
       caption: "That is the Salvage Yard: split the claim into perils, model the write-off chance with logistic regression, check it, and put the pieces back together.",
       run: async (ctx) => {
-        await sceneFadeOut(ctx, ep08d4State.calib.g, 400);
-        await ctx.wait(400);
+        await sceneFadeOut(ctx, ep08d4State.calib.g, 300);
+        await sceneFadeOut(ctx, ep08d4State.verdict, 300);
+        await sceneFadeOut(ctx, ep08d4State.title, 300);
+        await sceneFadeIn(ctx, ep08d4State.summary, 700);
       },
     },
   ],

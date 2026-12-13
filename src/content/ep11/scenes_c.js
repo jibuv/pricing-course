@@ -58,7 +58,7 @@ function ep11s3Setup(ctx) {
     fOp("=", { id: "m-eq2" }),
     fFrac(fNum(String(y.claims), { tone: "claims" }), fNum(motorNum(y.exposure), { tone: "exposure" }), { id: "m-n" }),
     fOp("=", { id: "m-eq3" }), fNum(ep11F4(y.frequency), { id: "m-r" }),
-    fText(`  not ${ep11F4(y.simple_average)}`, { id: "m-not", tone: "wrong" }),
+    fText(`\u00A0\u00A0not ${ep11F4(y.simple_average)}`, { id: "m-not", tone: "wrong" }),
   ]), { x: 800, y: 630, size: 36, align: "centre" });
   formulaHide(ep11s3State.formula, ep11s3Ids);
 }
@@ -196,7 +196,8 @@ function ep11s4Setup(ctx) {
   ep11s4State.dots = ctx.el("g", {});
   for (const r of ep11Spl.rows) {
     ctx.el("circle", { cx: ax.sx(r.age), cy: ax.sy(r.frequency), r: 12, style: "fill: var(--tone-claims)" }, ep11s4State.dots);
-    sceneText(ctx, ep11s4State.dots, r.band, ax.sx(r.age), ax.sy(r.frequency) - 22, { anchor: "middle", cls: "scene-small" });
+    const at = r === ep11Spl.rows[0] ? [24, -14, "start"] : r === ep11Spl.rows[ep11Spl.rows.length - 1] ? [-24, -18, "end"] : [0, 44, "middle"];
+    sceneText(ctx, ep11s4State.dots, r.band, ax.sx(r.age) + at[0], ax.sy(r.frequency) + at[1], { anchor: at[2], cls: "scene-small" });
   }
   ep11s4State.formula = formulaDraw(ctx, fRow([
     fText("max", { id: "h-max", tone: "model" }), fOp("(", { id: "h-open" }),

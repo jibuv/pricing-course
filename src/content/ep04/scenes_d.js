@@ -108,7 +108,7 @@ export const ep04Scene7 = {
       run: (ctx) => formulaBuild(ctx, ep04s7State.top, ep04TopIds, { each: 350 }),
     },
     {
-      caption: "So e^β0 is the base, and each e^β is a relativity: the factor that multiplies the base. Equal steps added to η become equal ratios multiplied in μ.",
+      caption: "So e^β₀ is the base, and each e^β is a relativity: the factor that multiplies the base. Equal steps added to η become equal ratios multiplied in μ.",
       more: {
         title: "Two rulers",
         text: [

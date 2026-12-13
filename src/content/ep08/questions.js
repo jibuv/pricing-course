@@ -17,10 +17,10 @@ export const ep08IdvBands = [
 
 export function ep08Q01(rng) {
   const perils = [
-    ["Repair to own car", ep08R(rng.int(50, 75) / 1000, 3), rng.int(22, 32) * 100],
-    ["Own car written off", ep08R(rng.int(3, 7) / 1000, 3), rng.int(18, 28) * 1000],
-    ["Other people's property", ep08R(rng.int(30, 50) / 1000, 3), rng.int(18, 26) * 100],
-    ["Injury to people", ep08R(rng.int(2, 5) / 1000, 3), rng.int(12, 20) * 1000],
+    ["Repair", ep08R(rng.int(50, 75) / 1000, 3), rng.int(22, 32) * 100],
+    ["Write-off", ep08R(rng.int(3, 7) / 1000, 3), rng.int(18, 28) * 1000],
+    ["Others' property", ep08R(rng.int(30, 50) / 1000, 3), rng.int(18, 26) * 100],
+    ["Injury", ep08R(rng.int(2, 5) / 1000, 3), rng.int(12, 20) * 1000],
   ];
   const parts = perils.map(([, f, s]) => ep08R(f * s, 2));
   const total = ep08R(parts.reduce((a, b) => a + b, 0), 2);

@@ -38,7 +38,7 @@ function ep08s3Setup(ctx) {
     const x = 260 + i * 190;
     const h = s.idv * ep08s3Scale;
     ctx.el("rect", { x, y: ep08s3Base - h, width: 130, height: h, rx: 8, style: "fill: var(--tone-cost)" }, bars);
-    sceneText(ctx, bars, motorEur(s.idv), x + 65, ep08s3Base - h - 14, { anchor: "middle", cls: "scene-small" });
+    sceneText(ctx, bars, motorEur(s.idv), x + 65, ep08s3Base - h + 32, { anchor: "middle", cls: "scene-small" }).style.fill = "#14232B";
     sceneText(ctx, bars, ep08Short[i], x + 65, ep08s3Base + 34, { anchor: "middle", cls: "scene-small" });
     sceneText(ctx, bars, `−${motorPct(s.depreciation, 0)}`, x + 65, ep08s3Base + 64, { anchor: "middle", cls: "scene-small", tone: "wrong" });
     const ly = ep08s3Base - s.line * ep08s3Scale;
@@ -159,7 +159,7 @@ export const ep08Decision1 = {
         const s = ep08Yard.stops[ep08Yard.first_total_loss];
         return `One step earlier, at ${before.age}, the IDV is ${motorEur(before.idv)} and the line is 0.75 × ${motorEur(before.idv)} = ${motorEur(before.line)}. The ${motorEur(ep08Yard.repair)} repair is below it, so the car is repaired. At ${s.age} the line is 0.75 × ${motorEur(s.idv)} = ${motorEur(s.line)}, and ${motorEur(ep08Yard.repair)} is above it. Nothing about the crash changed: only the car's value fell. That is why older cars are written off more often.`;
       })(),
-      run: (ctx) => { ep08d1Draw(ep08Yard.first_total_loss); return ctx.wait(600); },
+      run: (ctx) => { ep08d1State.slider.replaceChildren(); ep08d1Draw(ep08Yard.first_total_loss); return ctx.wait(600); },
     },
     {
       caption: (() => {

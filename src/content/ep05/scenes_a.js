@@ -24,7 +24,7 @@ const ep05s1Ids = ["m-f", "m-eq", "m-b", "m-x1", "m-a", "m-x2", "m-c"];
 
 function ep05s1Setup(ctx) {
   ep05s1State.title = sceneText(ctx, ctx.root, "The Balance Scales", 800, 110, { anchor: "middle", cls: "scene-title" });
-  ep05s1State.scale = ep05Scale(ctx, ctx.root, 800, 470, { scale: 1.25 });
+  ep05s1State.scale = ep05Scale(ctx, ctx.root, 800, 470, { scale: 1.25, hideText: true });
   ep05s1State.scale.set(bibleFigures.tiny.fit.margins[0].actual, bibleFigures.tiny.fit.margins[0].actual);
   ep05s1State.formula = formulaDraw(ctx, fRow([
     fText("frequency", { id: "m-f", tone: "claims" }), fOp("=", { id: "m-eq" }),
@@ -92,9 +92,11 @@ function ep05s2Setup(ctx) {
   ep05s2State.cars = ep05s2X.map((x, i) => motorCar(ctx, ctx.root, x, 330, { body: "sedan", tone: i === 1 ? "claims" : "exposure", scale: 0.9 }));
   ep05s2State.badges = ep05Three.claims.map((n, i) => sceneText(ctx, ctx.root, `${n} claim${n === 1 ? "" : "s"}`, ep05s2X[i], 160, { anchor: "middle", tone: n ? "claims" : "exposure", size: 34 }));
   const lam = motorDec(ep05Three.lam, 1);
-  ep05s2State.probs = ep05Three.claims.map((n, i) => sceneText(ctx, ctx.root,
-    n ? `P(1) = ${lam} × e^−${lam} = ${motorDec(ep05Three.p1, 4)}` : `P(0) = e^−${lam} = ${motorDec(ep05Three.p0, 4)}`,
-    ep05s2X[i], 440, { anchor: "middle", tone: "model", size: 30 }));
+  const pow = fSup(fText("e"), fText(`−${lam}`));
+  ep05s2State.probs = ep05Three.claims.map((n, i) => formulaDraw(ctx, fRow(n
+    ? [fVar("P"), fParen(fNum("1")), fOp("="), fNum(lam), fOp("×"), pow, fOp("="), fNum(motorDec(ep05Three.p1, 4))]
+    : [fVar("P"), fParen(fNum("0")), fOp("="), pow, fOp("="), fNum(motorDec(ep05Three.p0, 4))], { tone: "model" }),
+  { x: ep05s2X[i], y: 450, size: 34, align: "centre" }).group);
   ep05s2State.product = sceneText(ctx, ctx.root, `${motorDec(ep05Three.p0, 4)} × ${motorDec(ep05Three.p1, 4)} × ${motorDec(ep05Three.p0, 4)} = ${motorDec(ep05Three.product, 4)}`,
     800, 580, { anchor: "middle", tone: "cost", size: 48 });
   for (const n of [...ep05s2State.cars, ...ep05s2State.badges, ...ep05s2State.probs, ep05s2State.product]) n.style.opacity = "0";

@@ -25,16 +25,16 @@ function ep11ParamGrid(ctx, parent) {
   const g = ctx.el("g", {}, parent);
   const ages = ["18-24", "25-39", "40-59", "60+"];
   const bodies = ["hatchback", "sedan", "suv", "sports"];
-  bodies.forEach((b, j) => sceneText(ctx, g, b, 640 + j * 170 + 75, 200, { anchor: "middle", cls: "scene-small" }));
+  bodies.forEach((b, j) => sceneText(ctx, g, b, 490 + j * 170 + 75, 200, { anchor: "middle", cls: "scene-small" }));
   ages.forEach((a, i) => {
-    sceneText(ctx, g, a, 610, 260 + i * 100, { anchor: "end", cls: "scene-small" });
+    sceneText(ctx, g, a, 460, 260 + i * 100, { anchor: "end", cls: "scene-small" });
     bodies.forEach((b, j) => {
       const base = a === "25-39" || b === "sedan";
       const ys = a === "18-24" && b === "sports";
-      ctx.el("rect", { x: 640 + j * 170, y: 220 + i * 100, width: 150, height: 80, rx: 10, style: `fill: ${base ? "rgba(255,244,214,0.04)" : ys ? "var(--tone-model)" : "rgba(183,156,255,0.25)"}; stroke: rgba(251,241,220,0.3); stroke-width: 2` }, g);
+      ctx.el("rect", { x: 490 + j * 170, y: 220 + i * 100, width: 150, height: 80, rx: 10, style: `fill: ${base ? "rgba(255,244,214,0.04)" : ys ? "var(--tone-model)" : "rgba(183,156,255,0.25)"}; stroke: rgba(251,241,220,0.3); stroke-width: 2` }, g);
     });
   });
-  sceneText(ctx, g, "Base row and column: no extra parameter", 640, 640, { cls: "scene-small", tone: "muted" });
+  sceneText(ctx, g, "Base row and column: no extra parameter; lit: the 9 interaction cells", 490, 640, { cls: "scene-small", tone: "muted" });
   return g;
 }
 const ep11EtaIds = ["e-l", "e-eq", "e-0", "e-p1", "e-a", "e-p2", "e-b", "e-p3", "e-ab"];
@@ -68,7 +68,7 @@ function ep11s2Setup(ctx) {
     fNum(motorDec(ep11bFw["driver_age=18-24"], 3), { id: "c-a", tone: "claims" }), fOp("×", { id: "c-x1" }),
     fNum(motorDec(ep11bFw["body=sports"], 3), { id: "c-b", tone: "cost" }), fOp("×", { id: "c-x2" }),
     fNum(motorDec(ep11bFw.young_x_sports, 3), { id: "c-i", tone: "model" }), fOp("=", { id: "c-eq" }),
-    fNum(motorDec(c.with, 3), { id: "c-r" }), fText(`  (was ${motorDec(c.without, 3)})`, { id: "c-was", tone: "muted" }),
+    fNum(motorDec(c.with, 3), { id: "c-r" }), fText(`\u00A0\u00A0(was ${motorDec(c.without, 3)})`, { id: "c-was", tone: "muted" }),
   ]), { x: 800, y: 600, size: 44, align: "centre" });
   formulaHide(ep11s2State.combo, ep11ComboIds);
   ep11s2State.rohan = formulaDraw(ctx, fRow([
@@ -82,7 +82,7 @@ function ep11s2Setup(ctx) {
   formulaHide(ep11s2State.rohan, ep11RohanIds);
   ep11s2State.grid = ep11ParamGrid(ctx, ctx.root);
   ep11s2State.grid.style.opacity = "0";
-  const tiny = motorGrid(ctx, ctx.root, { x: 330, y: 170, cell: [380, 170], gap: 20 });
+  const tiny = motorGrid(ctx, ctx.root, { x: 260, y: 170, cell: [380, 170], gap: 20 });
   ep11TinyFit.cells.forEach((tc, i) => {
     const box = tiny.boxes[Math.floor(i / 2)][i % 2];
     sceneText(ctx, box, `${tc.actual} actual, ${motorDec(tc.fitted, 1)} fitted`, 190, 60, { anchor: "middle", cls: "scene-small" });

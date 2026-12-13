@@ -29,9 +29,9 @@ const ep05RelText = `base ${motorDec(ep05Rel.base, 4)}, young ${motorDec(ep05Rel
 
 const ep05d4State = { grid: null, margins: null, group: null, extra: null };
 const ep05d4Options = [
-  { id: "soon", label: "Bailey stopped too soon", x: 200, y: 560, width: 380, height: 90 },
-  { id: "three", label: "3 numbers cannot fit 4 cells", x: 610, y: 560, width: 380, height: 90 },
-  { id: "rounding", label: "Rounding errors", x: 1020, y: 560, width: 380, height: 90 },
+  { id: "soon", label: "Bailey stopped too soon", x: 110, y: 560, width: 440, height: 90 },
+  { id: "three", label: "3 numbers cannot fit 4 cells", x: 580, y: 560, width: 440, height: 90 },
+  { id: "rounding", label: "Rounding errors", x: 1050, y: 560, width: 440, height: 90 },
 ];
 const ep05d4Hints = {
   soon: "Rounds 3 and 4 changed nothing, and every margin already balances exactly. More rounds would not move a single cell.",
@@ -117,7 +117,7 @@ export const ep05Decision4 = {
 
 /* ------------------------------------------------------------ scene 8 */
 
-const ep05s8State = { chart: null, axes: null, steps: [], irls: null, table: null, wrap: null };
+const ep05s8State = { chart: null, axes: null, steps: [], irls: null, legend: null, table: null, wrap: null };
 const ep05IrlsIds = ["i-b", "i-eq", "i-inv", "i-xw", "i-z"];
 
 function ep05s8Chart(ctx) {
@@ -135,8 +135,8 @@ function ep05s8Chart(ctx) {
   return { g, axes };
 }
 
-function ep05s8Step(ctx, axes, step, i) {
-  const g = ctx.el("g", {});
+function ep05s8Step(ctx, parent, axes, step, i) {
+  const g = ctx.el("g", {}, parent);
   const tone = "cost";
   ctx.el("line", { x1: axes.sx(step.from), y1: axes.sy(ep05Slope(step.from)), x2: axes.sx(step.to), y2: axes.sy(0), style: `stroke: var(--tone-${tone}); stroke-width: 4` }, g);
   ctx.el("line", { x1: axes.sx(step.to), y1: axes.sy(0), x2: axes.sx(step.to), y2: axes.sy(ep05Slope(step.to)), style: "stroke: rgba(251,241,220,0.6); stroke-width: 2; stroke-dasharray: 6 6" }, g);
@@ -151,7 +151,7 @@ function ep05s8Setup(ctx) {
   ep05s8State.chart = chart.g;
   ep05s8State.axes = chart.axes;
   chart.g.style.opacity = "0";
-  ep05s8State.steps = ep05Nw.steps.map((s, i) => ep05s8Step(ctx, chart.axes, s, i));
+  ep05s8State.steps = ep05Nw.steps.map((s, i) => ep05s8Step(ctx, chart.g, chart.axes, s, i));
   const sup = (base, s) => fSup(fVar(base), fText(s));
   ep05s8State.irls = formulaDraw(ctx, fRow([
     fSup(fVar("β", { tone: "model" }), fText("new"), { id: "i-b" }), fOp("=", { id: "i-eq" }),
@@ -159,6 +159,15 @@ function ep05s8Setup(ctx) {
     fRow([sup("X", "T"), fVar("W")], { id: "i-xw" }), fVar("z", { id: "i-z", tone: "cost" }),
   ]), { x: 800, y: 200, size: 56, align: "centre" });
   formulaHide(ep05s8State.irls, ep05IrlsIds);
+  ep05s8State.legend = ctx.el("g", {});
+  [["X", "the design matrix from episode 4: one row per cell, its dummy variables", "prompt"],
+    ["W", "a weight for each cell, from the current fit (for Poisson, its predicted claims)", "prompt"],
+    ["z", "the working response: the current fit, nudged by actual minus predicted", "cost"],
+    ["β", "the model's numbers on the log scale: ln base, ln young, ln sports", "model"]].forEach(([sym, text, tone], i) => {
+    sceneText(ctx, ep05s8State.legend, sym, 260, 330 + i * 70, { tone, size: 40 });
+    sceneText(ctx, ep05s8State.legend, text, 320, 330 + i * 70, { size: 30 });
+  });
+  ep05s8State.legend.style.opacity = "0";
   ep05s8State.table = motorTable(ctx, ctx.root, {
     x: 430, y: 380, widths: [260, 260, 240, 240], header: ["IRLS round", "base", "young", "sports"],
     rows: ep05Ir.slice(0, 3).map((r) => [String(r.round), motorDec(r.base, 4), motorDec(r.young, 3), motorDec(r.sports, 3)]),
@@ -227,8 +236,8 @@ export const ep05Scene8 = {
       },
       run: async (ctx) => {
         await sceneFadeOut(ctx, ep05s8State.chart, 300);
-        for (const g of ep05s8State.steps) g.style.opacity = "0";
         await formulaBuild(ctx, ep05s8State.irls, ep05IrlsIds, { each: 350 });
+        await sceneFadeIn(ctx, ep05s8State.legend, 600);
       },
     },
     {
@@ -236,6 +245,7 @@ export const ep05Scene8 = {
       more: `Software starts from a sensible first guess, so its first round already lands close: base ${motorDec(ep05Ir[0].base, 4)}, young ${motorDec(ep05Ir[0].young, 3)}, sports ${motorDec(ep05Ir[0].sports, 3)}. The second round fixes the last decimal. Bailey's method needed about three rounds by pencil to reach the same numbers, because it moves one factor at a time; Newton moves all of them together, using the curvature of the hill.`,
       run: async (ctx) => {
         ep05s8State.chart.style.opacity = "0";
+        await sceneFadeOut(ctx, ep05s8State.legend, 300);
         await sceneFadeIn(ctx, ep05s8State.table.group, 600);
       },
     },

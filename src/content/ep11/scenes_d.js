@@ -22,8 +22,8 @@ function ep11s5Setup(ctx) {
   const st = ctx.el("g", {});
   Object.keys(ep11Mix).forEach((body, i) => {
     const y = 170 + i * 90;
-    sceneText(ctx, st, body, 400, y + 34, { anchor: "end" });
-    let x = 420;
+    sceneText(ctx, st, body, 340, y + 34, { anchor: "end" });
+    let x = 360;
     for (const [key, , tone] of ep11Bands) {
       const w = ep11Mix[body][key] * 900;
       ctx.el("rect", { x, y, width: w, height: 52, style: `fill: var(--tone-${tone})` }, st);
@@ -32,8 +32,8 @@ function ep11s5Setup(ctx) {
     }
   });
   ep11Bands.forEach(([, label, tone], i) => {
-    ctx.el("rect", { x: 440 + i * 300, y: 548, width: 30, height: 24, rx: 5, style: `fill: var(--tone-${tone})` }, st);
-    sceneText(ctx, st, label, 482 + i * 300, 568, { cls: "scene-small" });
+    ctx.el("rect", { x: 380 + i * 300, y: 548, width: 30, height: 24, rx: 5, style: `fill: var(--tone-${tone})` }, st);
+    sceneText(ctx, st, label, 422 + i * 300, 568, { cls: "scene-small" });
   });
   ep11s5State.stack = st;
   const sc = ctx.el("g", {});
@@ -61,6 +61,7 @@ function ep11s5Setup(ctx) {
     x: 520, y: 170, widths: [200, 180, 220], rowHeight: 62, size: 28, tones: [null, "claims", "cost"],
     header: ["Policy", "sports", "over €40k"], rows: pattern.map((v, i) => [`Car ${i + 1}`, String(v), String(v)]),
   }).group;
+  sceneText(ctx, ep11s5State.twins, "Same numbers in both columns: the software drops one and calls it aliased", 800, 600, { anchor: "middle", tone: "muted" });
   for (const n of [st, sc, vn, ep11s5State.twins]) n.style.opacity = "0";
 }
 

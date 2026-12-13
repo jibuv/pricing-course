@@ -636,8 +636,12 @@
    "p_total_loss": 0.0514,
    "eta": -2.915,
    "total_loss_cost": 19200.0,
-   "partial_severity": 3795.0,
-   "severity": 4587.0
+   "partial_severity": 3796.0,
+   "partial_base": 2572.0,
+   "partial_factors": {
+    "body=sports": 1.476
+   },
+   "severity": 4588.0
   },
   "tp_property_frequency": {
    "base": 0.0376,
@@ -656,18 +660,18 @@
    "bi_claims_over_cap": 3
   },
   "lines": {
-   "own_damage": 1120.6,
+   "own_damage": 1120.85,
    "tp_property": 152.14,
    "tp_injury": 92.84,
    "large_loss_load": 1.13
   },
-  "pure_premium": 1366.71,
+  "pure_premium": 1366.96,
   "expenses": {
    "fixed": 60,
    "variable": 0.2,
    "profit": 0.05
   },
-  "gross": 1902.28,
+  "gross": 1902.61,
   "ncb_scale": [
    0.0,
    0.2,
@@ -677,7 +681,7 @@
    0.5
   ],
   "ncb_discount": 0.0,
-  "after_ncb": 1902.28,
+  "after_ncb": 1902.61,
   "band": {
    "floor": 300.0,
    "cap": 1200.0,
@@ -4187,7 +4191,7 @@
    "base": 2572.0,
    "sports": 1.476,
    "shown": 3796.0,
-   "model": 3795.0,
+   "model": 3796.0,
    "hatchback": 0.853,
    "hatchback_shown": 2194.0,
    "extra": 1224.0
@@ -4524,7 +4528,7 @@
   },
   "rohan": {
    "tl_part": 987.0,
-   "partial_part": 3600.0,
+   "partial_part": 3601.0,
    "one_minus_p": 0.9486,
    "exp_neg_eta": 18.449,
    "value": 24000,
@@ -7203,6 +7207,1592 @@
     "location=rural": 1.3
    },
    "folds": 5
+  }
+ },
+ "ep12": {
+  "thin": {
+   "bi_claims": 150,
+   "pd_claims": 1821,
+   "full": 1082,
+   "share_of_full": 0.139,
+   "claims_per_level_min": 15,
+   "levels": [
+    {
+     "key": "driver_age=18-24",
+     "factor": "driver_age",
+     "level": "18-24",
+     "base": false,
+     "exposure": 5137.0,
+     "bi_claims": 36,
+     "pd_claims": 315
+    },
+    {
+     "key": "driver_age=25-39",
+     "factor": "driver_age",
+     "level": "25-39",
+     "base": true,
+     "exposure": 17372.0,
+     "bi_claims": 56,
+     "pd_claims": 682
+    },
+    {
+     "key": "driver_age=40-59",
+     "factor": "driver_age",
+     "level": "40-59",
+     "base": false,
+     "exposure": 14308.0,
+     "bi_claims": 43,
+     "pd_claims": 563
+    },
+    {
+     "key": "driver_age=60+",
+     "factor": "driver_age",
+     "level": "60+",
+     "base": false,
+     "exposure": 6480.0,
+     "bi_claims": 15,
+     "pd_claims": 261
+    },
+    {
+     "key": "location=metro",
+     "factor": "location",
+     "level": "metro",
+     "base": false,
+     "exposure": 15166.0,
+     "bi_claims": 58,
+     "pd_claims": 732
+    },
+    {
+     "key": "location=other_urban",
+     "factor": "location",
+     "level": "other_urban",
+     "base": true,
+     "exposure": 17199.0,
+     "bi_claims": 51,
+     "pd_claims": 693
+    },
+    {
+     "key": "location=rural",
+     "factor": "location",
+     "level": "rural",
+     "base": false,
+     "exposure": 10932.0,
+     "bi_claims": 41,
+     "pd_claims": 396
+    }
+   ],
+   "direct": {
+    "driver_age=18-24": {
+     "fitted": 2.172,
+     "low": 1.429,
+     "high": 3.302,
+     "true": 2.0,
+     "contains_one": false,
+     "effect_pct": 117.0,
+     "low_pct": 43.0,
+     "high_pct": 230.0,
+     "pd_low": 1.368,
+     "pd_high": 1.787
+    },
+    "driver_age=40-59": {
+     "fitted": 0.931,
+     "low": 0.626,
+     "high": 1.385,
+     "true": 0.9,
+     "contains_one": true,
+     "effect_pct": -7.0,
+     "low_pct": -37.0,
+     "high_pct": 38.0,
+     "pd_low": 0.895,
+     "pd_high": 1.119
+    },
+    "driver_age=60+": {
+     "fitted": 0.719,
+     "low": 0.406,
+     "high": 1.27,
+     "true": 1.2,
+     "contains_one": true,
+     "effect_pct": -28.0,
+     "low_pct": -59.0,
+     "high_pct": 27.0,
+     "pd_low": 0.89,
+     "pd_high": 1.184
+    },
+    "location=metro": {
+     "fitted": 1.29,
+     "low": 0.886,
+     "high": 1.879,
+     "true": 1.2,
+     "contains_one": true,
+     "effect_pct": 29.0,
+     "low_pct": -11.0,
+     "high_pct": 88.0,
+     "pd_low": 1.08,
+     "pd_high": 1.33
+    },
+    "location=rural": {
+     "fitted": 1.26,
+     "low": 0.835,
+     "high": 1.9,
+     "true": 1.3,
+     "contains_one": true,
+     "effect_pct": 26.0,
+     "low_pct": -17.0,
+     "high_pct": 90.0,
+     "pd_low": 0.793,
+     "pd_high": 1.015
+    }
+   },
+   "direct_contain_one": 4,
+   "pd_contain_one": 3,
+   "count": 5
+  },
+  "borrow": {
+   "pd_base": 0.0376,
+   "pd_relativities": {
+    "driver_age=18-24": 1.564,
+    "driver_age=40-59": 1.001,
+    "driver_age=60+": 1.026,
+    "location=metro": 1.198,
+    "location=rural": 0.898
+   },
+   "pd_predicted_total": 1821.0,
+   "bi_claims": 150,
+   "ratio": 0.0824,
+   "ratio_exact": 0.0824,
+   "ratio_low": 0.0702,
+   "ratio_high": 0.0967,
+   "true_ratio": 0.075,
+   "bi_frequency": 0.0035,
+   "compare": {
+    "driver_age=18-24": {
+     "true": 2.0,
+     "direct": 2.172,
+     "borrowed": 1.564,
+     "pd_true": 1.6
+    },
+    "driver_age=40-59": {
+     "true": 0.9,
+     "direct": 0.931,
+     "borrowed": 1.001,
+     "pd_true": 0.9
+    },
+    "driver_age=60+": {
+     "true": 1.2,
+     "direct": 0.719,
+     "borrowed": 1.026,
+     "pd_true": 1.1
+    },
+    "location=metro": {
+     "true": 1.2,
+     "direct": 1.29,
+     "borrowed": 1.198,
+     "pd_true": 1.2
+    },
+    "location=rural": {
+     "true": 1.3,
+     "direct": 1.26,
+     "borrowed": 0.898,
+     "pd_true": 0.85
+    }
+   },
+   "rural": {
+    "adjustment": 1.354,
+    "low": 0.945,
+    "high": 1.938,
+    "drop": 2.6,
+    "cut": 3.84,
+    "other_ratio": 0.0765,
+    "rural_relativity": 1.216,
+    "true_gap": 1.529
+   }
+  },
+  "resim": {
+   "books": 40,
+   "miss_pct": {
+    "direct": {
+     "driver_age=18-24": 22.0,
+     "driver_age=40-59": 20.0,
+     "driver_age=60+": 20.0,
+     "location=metro": 19.0,
+     "location=rural": 17.0
+    },
+    "borrowed": {
+     "driver_age=18-24": 20.0,
+     "driver_age=40-59": 6.0,
+     "driver_age=60+": 9.0,
+     "location=metro": 4.0,
+     "location=rural": 36.0
+    }
+   },
+   "borrowed_closer": 4,
+   "count": 5,
+   "average": {
+    "direct": 20.0,
+    "borrowed": 15.0
+   }
+  },
+  "credibility": {
+   "full": 1082,
+   "worked": {
+    "n": 9,
+    "expected": 5,
+    "ae": 1.8,
+    "z": 0.09,
+    "z_exact": 0.0912,
+    "adjustment": 1.07,
+    "inside_sqrt": 0.0083
+   },
+   "rural": {
+    "n": 41,
+    "pd_claims": 396,
+    "expected": 32.6,
+    "ae": 1.26,
+    "z": 0.19,
+    "inside_sqrt": 0.0379,
+    "adjustment": 1.05,
+    "pd_relativity": 0.898,
+    "blended": 0.943,
+    "true": 1.3,
+    "full_trust": 1.131,
+    "linear_z": 0.04,
+    "linear_adj": 1.01,
+    "linear_blended": 0.907
+   }
+  },
+  "pooling": {
+   "rural": [
+    {
+     "years": 1,
+     "claims": 41,
+     "z": 0.19
+    },
+    {
+     "years": 3,
+     "claims": 123,
+     "z": 0.34
+    },
+    {
+     "years": 5,
+     "claims": 205,
+     "z": 0.44
+    },
+    {
+     "years": 10,
+     "claims": 410,
+     "z": 0.62
+    }
+   ],
+   "book": [
+    {
+     "years": 1,
+     "claims": 150,
+     "z": 0.37
+    },
+    {
+     "years": 3,
+     "claims": 450,
+     "z": 0.64
+    },
+    {
+     "years": 5,
+     "claims": 750,
+     "z": 0.83
+    },
+    {
+     "years": 8,
+     "claims": 1200,
+     "z": 1.0
+    }
+   ],
+   "full": 1082
+  },
+  "large": {
+   "claims": 150,
+   "cap": 100000,
+   "exposure": 43297.3,
+   "total": 2445791.0,
+   "capped_total": 2397000.0,
+   "excess": 48791.0,
+   "over": [
+    129252.0,
+    117489.0,
+    102049.0
+   ],
+   "over_excess": [
+    29252.0,
+    17489.0,
+    2049.0
+   ],
+   "capped_severity": 15980.0,
+   "load": 1.13,
+   "load_exact": 1.1269,
+   "pure_premium": 56.49,
+   "caps": [
+    {
+     "cap": 20000,
+     "over": 38,
+     "excess": 904748.0,
+     "capped_severity": 10274.0,
+     "attritional": 35.59,
+     "load": 20.9,
+     "sum": 56.49
+    },
+    {
+     "cap": 30000,
+     "over": 26,
+     "excess": 604466.0,
+     "capped_severity": 12276.0,
+     "attritional": 42.53,
+     "load": 13.96,
+     "sum": 56.49
+    },
+    {
+     "cap": 40000,
+     "over": 15,
+     "excess": 419692.0,
+     "capped_severity": 13507.0,
+     "attritional": 46.8,
+     "load": 9.69,
+     "sum": 56.49
+    },
+    {
+     "cap": 50000,
+     "over": 10,
+     "excess": 293035.0,
+     "capped_severity": 14352.0,
+     "attritional": 49.72,
+     "load": 6.77,
+     "sum": 56.49
+    },
+    {
+     "cap": 60000,
+     "over": 8,
+     "excess": 207654.0,
+     "capped_severity": 14921.0,
+     "attritional": 51.69,
+     "load": 4.8,
+     "sum": 56.49
+    },
+    {
+     "cap": 70000,
+     "over": 5,
+     "excess": 152068.0,
+     "capped_severity": 15291.0,
+     "attritional": 52.98,
+     "load": 3.51,
+     "sum": 56.49
+    },
+    {
+     "cap": 80000,
+     "over": 4,
+     "excess": 110813.0,
+     "capped_severity": 15567.0,
+     "attritional": 53.93,
+     "load": 2.56,
+     "sum": 56.49
+    },
+    {
+     "cap": 90000,
+     "over": 3,
+     "excess": 78791.0,
+     "capped_severity": 15780.0,
+     "attritional": 54.67,
+     "load": 1.82,
+     "sum": 56.49
+    },
+    {
+     "cap": 100000,
+     "over": 3,
+     "excess": 48791.0,
+     "capped_severity": 15980.0,
+     "attritional": 55.36,
+     "load": 1.13,
+     "sum": 56.49
+    },
+    {
+     "cap": 110000,
+     "over": 2,
+     "excess": 26742.0,
+     "capped_severity": 16127.0,
+     "attritional": 55.87,
+     "load": 0.62,
+     "sum": 56.49
+    }
+   ],
+   "steady_claims": 10,
+   "steady_cap": 50000
+  },
+  "pareto": {
+   "theta": 100000,
+   "alpha": 1.8,
+   "survival": [
+    {
+     "x": 100000,
+     "ratio": 1.0,
+     "ln": 0.0,
+     "power": 0.0,
+     "p": 1.0
+    },
+    {
+     "x": 200000,
+     "ratio": 0.5,
+     "ln": -0.693,
+     "power": -1.247,
+     "p": 0.2874
+    },
+    {
+     "x": 500000,
+     "ratio": 0.2,
+     "ln": -1.609,
+     "power": -2.896,
+     "p": 0.0552
+    },
+    {
+     "x": 1000000,
+     "ratio": 0.1,
+     "ln": -2.303,
+     "power": -4.145,
+     "p": 0.0158
+    },
+    {
+     "x": 2000000,
+     "ratio": 0.05,
+     "ln": -2.996,
+     "power": -5.393,
+     "p": 0.0045
+    }
+   ],
+   "mean_excess": 125000.0,
+   "alpha_minus_one": 0.8,
+   "mean": 225000.0,
+   "median": 146973.0,
+   "median_excess": 46973.0,
+   "mean_excess_at": [
+    {
+     "d": 100000,
+     "e": 125000.0
+    },
+    {
+     "d": 200000,
+     "e": 250000.0
+    },
+    {
+     "d": 500000,
+     "e": 625000.0
+    }
+   ],
+   "book_mean_excess": 16264.0,
+   "one_claim": {
+    "cost": 1000000,
+    "excess": 900000,
+    "per_car_year": 20.79,
+    "times_book_excess": 18.4,
+    "new_load": 21.91
+   },
+   "large_share": 0.03,
+   "expected_large": 4.5,
+   "long_run_excess": 562500.0,
+   "long_run_load": 12.99,
+   "alphas": [
+    {
+     "alpha": 1.2,
+     "mean_excess": 500000.0
+    },
+    {
+     "alpha": 1.5,
+     "mean_excess": 200000.0
+    },
+    {
+     "alpha": 1.8,
+     "mean_excess": 125000.0
+    },
+    {
+     "alpha": 2.5,
+     "mean_excess": 66667.0
+    },
+    {
+     "alpha": 3.0,
+     "mean_excess": 50000.0
+    }
+   ],
+   "curve": [
+    {
+     "x": 100000,
+     "p": 1.0
+    },
+    {
+     "x": 125000,
+     "p": 0.6692
+    },
+    {
+     "x": 150000,
+     "p": 0.482
+    },
+    {
+     "x": 175000,
+     "p": 0.3652
+    },
+    {
+     "x": 200000,
+     "p": 0.2872
+    },
+    {
+     "x": 225000,
+     "p": 0.2323
+    },
+    {
+     "x": 250000,
+     "p": 0.1922
+    },
+    {
+     "x": 275000,
+     "p": 0.1619
+    },
+    {
+     "x": 300000,
+     "p": 0.1384
+    },
+    {
+     "x": 325000,
+     "p": 0.1198
+    },
+    {
+     "x": 350000,
+     "p": 0.1049
+    },
+    {
+     "x": 375000,
+     "p": 0.0926
+    },
+    {
+     "x": 400000,
+     "p": 0.0825
+    },
+    {
+     "x": 425000,
+     "p": 0.0739
+    },
+    {
+     "x": 450000,
+     "p": 0.0667
+    },
+    {
+     "x": 475000,
+     "p": 0.0605
+    },
+    {
+     "x": 500000,
+     "p": 0.0552
+    },
+    {
+     "x": 525000,
+     "p": 0.0505
+    },
+    {
+     "x": 550000,
+     "p": 0.0465
+    },
+    {
+     "x": 575000,
+     "p": 0.0429
+    },
+    {
+     "x": 600000,
+     "p": 0.0397
+    },
+    {
+     "x": 625000,
+     "p": 0.0369
+    },
+    {
+     "x": 650000,
+     "p": 0.0344
+    },
+    {
+     "x": 675000,
+     "p": 0.0322
+    },
+    {
+     "x": 700000,
+     "p": 0.0301
+    },
+    {
+     "x": 725000,
+     "p": 0.0283
+    },
+    {
+     "x": 750000,
+     "p": 0.0266
+    },
+    {
+     "x": 775000,
+     "p": 0.0251
+    },
+    {
+     "x": 800000,
+     "p": 0.0237
+    },
+    {
+     "x": 825000,
+     "p": 0.0224
+    },
+    {
+     "x": 850000,
+     "p": 0.0212
+    },
+    {
+     "x": 875000,
+     "p": 0.0202
+    },
+    {
+     "x": 900000,
+     "p": 0.0192
+    },
+    {
+     "x": 925000,
+     "p": 0.0182
+    },
+    {
+     "x": 950000,
+     "p": 0.0174
+    },
+    {
+     "x": 975000,
+     "p": 0.0166
+    },
+    {
+     "x": 1000000,
+     "p": 0.0158
+    }
+   ]
+  },
+  "payoff": {
+   "pd_base": 0.0376,
+   "young": 1.564,
+   "metro": 1.198,
+   "pd_frequency": 0.0705,
+   "ratio": 0.0824,
+   "bi_frequency": 0.00581,
+   "capped_severity": 15980.0,
+   "line": 92.84,
+   "load": 1.13,
+   "together": 93.97,
+   "check_frequency": 0.00581,
+   "check_line": 92.84
+  }
+ },
+ "ep14": {
+  "off_balance": {
+   "old_base": 300,
+   "old_young": 1.4,
+   "old_sports": 1.2,
+   "new_young": 1.626,
+   "new_sports": 1.438,
+   "old_total": 1233600.0,
+   "new_total_at_old_base": 1388962.56,
+   "new_base": 266.44,
+   "factor": 0.8881,
+   "hidden_rise": 0.1259,
+   "wrong_inverted": 337.78,
+   "cells": [
+    {
+     "cell": "older_standard",
+     "exposure": 2000,
+     "old_relativity": 1.0,
+     "new_relativity": 1.0,
+     "old_price": 300.0,
+     "old_income": 600000.0,
+     "new_at_old_base": 300.0,
+     "new_income_at_old_base": 600000.0,
+     "new_price": 266.44,
+     "new_income": 532880.0,
+     "change": -0.1119
+    },
+    {
+     "cell": "older_sports",
+     "exposure": 500,
+     "old_relativity": 1.2,
+     "new_relativity": 1.438,
+     "old_price": 360.0,
+     "old_income": 180000.0,
+     "new_at_old_base": 431.4,
+     "new_income_at_old_base": 215700.0,
+     "new_price": 383.14,
+     "new_income": 191570.0,
+     "change": 0.0643
+    },
+    {
+     "cell": "young_standard",
+     "exposure": 600,
+     "old_relativity": 1.4,
+     "new_relativity": 1.626,
+     "old_price": 420.0,
+     "old_income": 252000.0,
+     "new_at_old_base": 487.8,
+     "new_income_at_old_base": 292680.0,
+     "new_price": 433.23,
+     "new_income": 259938.0,
+     "change": 0.0315
+    },
+    {
+     "cell": "young_sports",
+     "exposure": 400,
+     "old_relativity": 1.68,
+     "new_relativity": 2.338188,
+     "old_price": 504.0,
+     "old_income": 201600.0,
+     "new_at_old_base": 701.46,
+     "new_income_at_old_base": 280584.0,
+     "new_price": 622.99,
+     "new_income": 249196.0,
+     "change": 0.2361
+    }
+   ],
+   "exposure": 3500,
+   "cheaper_exposure": 2000,
+   "cheaper_share": 0.5714,
+   "check_total": 1233584.0,
+   "check_gap": 16.0
+  },
+  "rate_change": {
+   "pct": 0.05,
+   "base": 279.76,
+   "target_total": 1295280.0,
+   "forgot_off_balance": 315.0,
+   "forgot_total_rise": 0.1822
+  },
+  "gross": {
+   "pure": 300.0,
+   "fixed": 30.0,
+   "variable": 0.2,
+   "profit": 0.05,
+   "plr": 0.75,
+   "top": 330.0,
+   "gross": 440.0,
+   "variable_amount": 88.0,
+   "profit_amount": 22.0,
+   "on_top": 412.5,
+   "on_top_variable": 82.5,
+   "on_top_profit": 20.62,
+   "on_top_need": 433.12,
+   "on_top_short": 20.62,
+   "fixed_after": 430.0,
+   "fixed_after_variable": 86.0,
+   "fixed_after_profit": 21.5,
+   "fixed_after_need": 437.5,
+   "slider": [
+    {
+     "v": 0.1,
+     "plr": 0.85,
+     "gross": 388.24
+    },
+    {
+     "v": 0.12,
+     "plr": 0.83,
+     "gross": 397.59
+    },
+    {
+     "v": 0.14,
+     "plr": 0.81,
+     "gross": 407.41
+    },
+    {
+     "v": 0.16,
+     "plr": 0.79,
+     "gross": 417.72
+    },
+    {
+     "v": 0.18,
+     "plr": 0.77,
+     "gross": 428.57
+    },
+    {
+     "v": 0.2,
+     "plr": 0.75,
+     "gross": 440.0
+    },
+    {
+     "v": 0.22,
+     "plr": 0.73,
+     "gross": 452.05
+    },
+    {
+     "v": 0.24,
+     "plr": 0.71,
+     "gross": 464.79
+    },
+    {
+     "v": 0.26,
+     "plr": 0.69,
+     "gross": 478.26
+    },
+    {
+     "v": 0.28,
+     "plr": 0.67,
+     "gross": 492.54
+    },
+    {
+     "v": 0.3,
+     "plr": 0.65,
+     "gross": 507.69
+    }
+   ],
+   "up_v": 0.22,
+   "up_plr": 0.73,
+   "up_gross": 452.05,
+   "up_points": 2,
+   "up_variable_pct": 0.1,
+   "up_gross_pct": 0.0274
+  },
+  "ncb": {
+   "india": [
+    0.0,
+    0.2,
+    0.25,
+    0.35,
+    0.45,
+    0.5
+   ],
+   "uae": [
+    0.0,
+    0.1,
+    0.15,
+    0.2
+   ],
+   "price": 1000.0,
+   "india_prices": [
+    1000.0,
+    800.0,
+    750.0,
+    650.0,
+    550.0,
+    500.0
+   ],
+   "uae_prices": [
+    1000.0,
+    900.0,
+    850.0,
+    800.0
+   ]
+  },
+  "double_count": {
+   "factor": 1.3,
+   "discount": 0.2,
+   "claimer": 1.3,
+   "claim_free": 0.8,
+   "ratio": 1.625,
+   "added": 1.5,
+   "only_ncb": 1.25,
+   "overcharge": 0.25
+  },
+  "rohan": {
+   "factor_keys": [
+    "driver_age=18-24",
+    "body=sports",
+    "location=metro",
+    "young_x_sports"
+   ],
+   "factors": [
+    1.807,
+    1.257,
+    1.225,
+    1.416
+   ],
+   "base": 0.062,
+   "steps": [
+    0.062,
+    0.11203,
+    0.14082,
+    0.1725,
+    0.24426
+   ],
+   "od_frequency": 0.2443,
+   "value": 24000,
+   "salvage": 0.2,
+   "p_total_loss": 0.0514,
+   "total_loss_cost": 19200.0,
+   "partial_share": 0.9486,
+   "partial_severity": 3796.0,
+   "tl_part": 986.88,
+   "partial_part": 3600.89,
+   "severity_sum": 4587.77,
+   "od_severity": 4588.0,
+   "od": 1120.85,
+   "pd_frequency": 0.0705,
+   "pd_severity": 2158.0,
+   "pd": 152.14,
+   "bi_ratio": 0.0824,
+   "bi_frequency": 0.00581,
+   "bi_severity": 15980.0,
+   "bi": 92.84,
+   "large": 1.13,
+   "pure": 1366.96,
+   "fixed": 60,
+   "variable": 0.2,
+   "profit": 0.05,
+   "plr": 0.75,
+   "top": 1426.96,
+   "gross": 1902.61,
+   "variable_amount": 380.52,
+   "profit_amount": 95.13,
+   "wrong_on_top": 1783.7,
+   "wrong_fixed_after": 1882.61,
+   "ncb_years": 0,
+   "ncb_discount": 0.0,
+   "technical": 1902.61,
+   "quote": 1200.0,
+   "gap": 702.61,
+   "quote_share": 0.6307
+  }
+ },
+ "ep15": {
+  "dislocation": {
+   "old_tariff": {
+    "base": 300,
+    "young": 1.4,
+    "sports": 1.2
+   },
+   "new_relativities": {
+    "young": 1.626,
+    "sports": 1.438
+   },
+   "new_base": 266.44,
+   "cells": [
+    {
+     "name": "Older, standard",
+     "a": 0,
+     "b": 0,
+     "exposure": 2000,
+     "old": 300.0,
+     "new": 266.44,
+     "ratio": 0.8881,
+     "change": -0.1119,
+     "change_pct": -11.2
+    },
+    {
+     "name": "Older, sports",
+     "a": 0,
+     "b": 1,
+     "exposure": 500,
+     "old": 360.0,
+     "new": 383.14,
+     "ratio": 1.0643,
+     "change": 0.0643,
+     "change_pct": 6.4
+    },
+    {
+     "name": "Young, standard",
+     "a": 1,
+     "b": 0,
+     "exposure": 600,
+     "old": 420.0,
+     "new": 433.23,
+     "ratio": 1.0315,
+     "change": 0.0315,
+     "change_pct": 3.2
+    },
+    {
+     "name": "Young, sports",
+     "a": 1,
+     "b": 1,
+     "exposure": 400,
+     "old": 504.0,
+     "new": 622.99,
+     "ratio": 1.2361,
+     "change": 0.2361,
+     "change_pct": 23.6
+    }
+   ],
+   "bins": [
+    {
+     "lo": -15,
+     "hi": -10,
+     "exposure": 2000
+    },
+    {
+     "lo": -10,
+     "hi": -5,
+     "exposure": 0
+    },
+    {
+     "lo": -5,
+     "hi": 0,
+     "exposure": 0
+    },
+    {
+     "lo": 0,
+     "hi": 5,
+     "exposure": 600
+    },
+    {
+     "lo": 5,
+     "hi": 10,
+     "exposure": 500
+    },
+    {
+     "lo": 10,
+     "hi": 15,
+     "exposure": 0
+    },
+    {
+     "lo": 15,
+     "hi": 20,
+     "exposure": 0
+    },
+    {
+     "lo": 20,
+     "hi": 25,
+     "exposure": 400
+    }
+   ],
+   "exposure": 3500,
+   "old_total": 1233600.0,
+   "new_total": 1233584.0,
+   "total_change_pct": -0.0,
+   "exposure_up": 1500,
+   "share_up": 0.4286,
+   "old_young_sports_factor": 1.68,
+   "new_young_sports_factor": 2.338
+  },
+  "capping": {
+   "customers": [
+    {
+     "label": "A",
+     "old": 620.0,
+     "new": 446.4,
+     "change_pct": -28.0
+    },
+    {
+     "label": "B",
+     "old": 410.0,
+     "new": 348.5,
+     "change_pct": -15.0
+    },
+    {
+     "label": "C",
+     "old": 530.0,
+     "new": 498.2,
+     "change_pct": -6.0
+    },
+    {
+     "label": "D",
+     "old": 350.0,
+     "new": 360.5,
+     "change_pct": 3.0
+    },
+    {
+     "label": "E",
+     "old": 450.0,
+     "new": 504.0,
+     "change_pct": 12.0
+    },
+    {
+     "label": "F",
+     "old": 380.0,
+     "new": 463.6,
+     "change_pct": 22.0
+    },
+    {
+     "label": "G",
+     "old": 500.0,
+     "new": 675.0,
+     "change_pct": 35.0
+    },
+    {
+     "label": "H",
+     "old": 560.0,
+     "new": 828.8,
+     "change_pct": 48.0
+    }
+   ],
+   "caps": [
+    {
+     "c": 0.05,
+     "charged": [
+      589.0,
+      389.5,
+      503.5,
+      360.5,
+      472.5,
+      399.0,
+      525.0,
+      588.0
+     ],
+     "given_up": 486.9,
+     "kept": 188.9,
+     "net": 298.0,
+     "capped": 7
+    },
+    {
+     "c": 0.1,
+     "charged": [
+      558.0,
+      369.0,
+      498.2,
+      360.5,
+      495.0,
+      418.0,
+      550.0,
+      616.0
+     ],
+     "given_up": 392.4,
+     "kept": 132.1,
+     "net": 260.3,
+     "capped": 6
+    },
+    {
+     "c": 0.15,
+     "charged": [
+      527.0,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      437.0,
+      575.0,
+      644.0
+     ],
+     "given_up": 311.4,
+     "kept": 80.6,
+     "net": 230.8,
+     "capped": 4
+    },
+    {
+     "c": 0.2,
+     "charged": [
+      496.0,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      456.0,
+      600.0,
+      672.0
+     ],
+     "given_up": 239.4,
+     "kept": 49.6,
+     "net": 189.8,
+     "capped": 4
+    },
+    {
+     "c": 0.25,
+     "charged": [
+      465.0,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      625.0,
+      700.0
+     ],
+     "given_up": 178.8,
+     "kept": 18.6,
+     "net": 160.2,
+     "capped": 3
+    },
+    {
+     "c": 0.3,
+     "charged": [
+      446.4,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      650.0,
+      728.0
+     ],
+     "given_up": 125.8,
+     "kept": 0.0,
+     "net": 125.8,
+     "capped": 2
+    },
+    {
+     "c": 0.35,
+     "charged": [
+      446.4,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      675.0,
+      756.0
+     ],
+     "given_up": 72.8,
+     "kept": 0.0,
+     "net": 72.8,
+     "capped": 1
+    },
+    {
+     "c": 0.4,
+     "charged": [
+      446.4,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      675.0,
+      784.0
+     ],
+     "given_up": 44.8,
+     "kept": 0.0,
+     "net": 44.8,
+     "capped": 1
+    },
+    {
+     "c": 0.45,
+     "charged": [
+      446.4,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      675.0,
+      812.0
+     ],
+     "given_up": 16.8,
+     "kept": 0.0,
+     "net": 16.8,
+     "capped": 1
+    },
+    {
+     "c": 0.5,
+     "charged": [
+      446.4,
+      348.5,
+      498.2,
+      360.5,
+      504.0,
+      463.6,
+      675.0,
+      828.8
+     ],
+     "given_up": 0.0,
+     "kept": 0.0,
+     "net": 0.0,
+     "capped": 0
+    }
+   ],
+   "budget": 100,
+   "answer": 0.35,
+   "total_old": 3800.0,
+   "total_new": 4125.0,
+   "worked": {
+    "label": "G",
+    "old": 500.0,
+    "new": 675.0,
+    "c": 0.1,
+    "low": 450.0,
+    "high": 550.0,
+    "inner": 550.0,
+    "charged": 550.0
+   }
+  },
+  "years": {
+   "old": 504.0,
+   "new": 622.99,
+   "c": 0.1,
+   "ratio": 1.2361,
+   "ln_ratio": 0.212,
+   "ln_step": 0.0953,
+   "quotient": 2.225,
+   "years": 3,
+   "path": [
+    504.0,
+    554.4,
+    609.84,
+    622.99
+   ],
+   "two_years": 609.84
+  },
+  "twist": {
+   "technical": 1902.61,
+   "gross": 1902.61,
+   "floor": 300.0,
+   "cap": 1200.0,
+   "cap_pct": 0.05,
+   "value": 24000,
+   "after_floor": 1902.61,
+   "charged": 1200.0,
+   "final_price": 1200.0,
+   "gap": 702.61,
+   "gap_share": 0.3693,
+   "book": 50,
+   "others": 49,
+   "per_other": 14.34
+  },
+  "fairness": {
+   "drivers": [
+    {
+     "woman": 1,
+     "young": 0,
+     "sports": 0,
+     "engine": 1.2,
+     "premium": 266.44
+    },
+    {
+     "woman": 1,
+     "young": 0,
+     "sports": 0,
+     "engine": 1.4,
+     "premium": 266.44
+    },
+    {
+     "woman": 1,
+     "young": 0,
+     "sports": 0,
+     "engine": 1.0,
+     "premium": 266.44
+    },
+    {
+     "woman": 1,
+     "young": 0,
+     "sports": 0,
+     "engine": 1.2,
+     "premium": 266.44
+    },
+    {
+     "woman": 1,
+     "young": 0,
+     "sports": 1,
+     "engine": 1.6,
+     "premium": 383.14
+    },
+    {
+     "woman": 1,
+     "young": 1,
+     "sports": 0,
+     "engine": 1.4,
+     "premium": 433.23
+    },
+    {
+     "woman": 0,
+     "young": 0,
+     "sports": 0,
+     "engine": 1.6,
+     "premium": 266.44
+    },
+    {
+     "woman": 0,
+     "young": 0,
+     "sports": 0,
+     "engine": 2.0,
+     "premium": 266.44
+    },
+    {
+     "woman": 0,
+     "young": 0,
+     "sports": 1,
+     "engine": 2.4,
+     "premium": 383.14
+    },
+    {
+     "woman": 0,
+     "young": 1,
+     "sports": 0,
+     "engine": 1.8,
+     "premium": 433.23
+    },
+    {
+     "woman": 0,
+     "young": 1,
+     "sports": 1,
+     "engine": 2.0,
+     "premium": 622.99
+    },
+    {
+     "woman": 0,
+     "young": 1,
+     "sports": 1,
+     "engine": 2.2,
+     "premium": 622.99
+    }
+   ],
+   "count": 12,
+   "women": 6,
+   "men": 6,
+   "avg_women": 313.69,
+   "avg_men": 432.54,
+   "sum_women": 1882.13,
+   "sum_men": 2595.23,
+   "ratio": 0.725,
+   "corr": {
+    "young": {
+     "sxy": -1.0,
+     "sxx": 2.6667,
+     "syy": 3.0,
+     "r": -0.35
+    },
+    "sports": {
+     "sxy": -1.0,
+     "sxx": 2.6667,
+     "syy": 3.0,
+     "r": -0.35
+    },
+    "engine": {
+     "sxy": -2.1,
+     "sxx": 2.09,
+     "syy": 3.0,
+     "r": -0.84
+    },
+    "premium": {
+     "sxy": -356.55,
+     "sxx": 200580.9927,
+     "syy": 3.0,
+     "r": -0.46
+    }
+   },
+   "engine_women": 1.3,
+   "engine_men": 2.0
+  },
+  "retention": {
+   "a": 2.0,
+   "b": -8.0,
+   "b_per_point": -0.08,
+   "points": [
+    {
+     "x": -0.2,
+     "pct": -20.0,
+     "eta": 3.6,
+     "e": 0.027,
+     "p": 0.974
+    },
+    {
+     "x": -0.1,
+     "pct": -10.0,
+     "eta": 2.8,
+     "e": 0.061,
+     "p": 0.943
+    },
+    {
+     "x": 0.0,
+     "pct": 0.0,
+     "eta": 2.0,
+     "e": 0.135,
+     "p": 0.881
+    },
+    {
+     "x": 0.1,
+     "pct": 10.0,
+     "eta": 1.2,
+     "e": 0.301,
+     "p": 0.769
+    },
+    {
+     "x": 0.2,
+     "pct": 20.0,
+     "eta": 0.4,
+     "e": 0.67,
+     "p": 0.599
+    },
+    {
+     "x": 0.3,
+     "pct": 30.0,
+     "eta": -0.4,
+     "e": 1.492,
+     "p": 0.401
+    },
+    {
+     "x": 0.4,
+     "pct": 40.0,
+     "eta": -1.2,
+     "e": 3.32,
+     "p": 0.231
+    }
+   ],
+   "p0": 0.881,
+   "p10": 0.769,
+   "relative_change": -0.1271,
+   "elasticity": -1.27,
+   "old": 500,
+   "revenue": [
+    {
+     "pct": -10.0,
+     "p": 0.943,
+     "price": 450.0,
+     "kept": 42435.0
+    },
+    {
+     "pct": -5.0,
+     "p": 0.917,
+     "price": 475.0,
+     "kept": 43558.0
+    },
+    {
+     "pct": 0.0,
+     "p": 0.881,
+     "price": 500.0,
+     "kept": 44050.0
+    },
+    {
+     "pct": 5.0,
+     "p": 0.832,
+     "price": 525.0,
+     "kept": 43680.0
+    },
+    {
+     "pct": 10.0,
+     "p": 0.769,
+     "price": 550.0,
+     "kept": 42295.0
+    },
+    {
+     "pct": 15.0,
+     "p": 0.69,
+     "price": 575.0,
+     "kept": 39675.0
+    },
+    {
+     "pct": 20.0,
+     "p": 0.599,
+     "price": 600.0,
+     "kept": 35940.0
+    },
+    {
+     "pct": 25.0,
+     "p": 0.5,
+     "price": 625.0,
+     "kept": 31250.0
+    },
+    {
+     "pct": 30.0,
+     "p": 0.401,
+     "price": 650.0,
+     "kept": 26065.0
+    }
+   ],
+   "renewers0": 88.1,
+   "renewers10": 76.9
+  },
+  "markets": {
+   "as_of": "2026-12",
+   "india": {
+    "detariffed_year": 2007,
+    "od_freedom_year": 2008,
+    "tp_since": "2022-23",
+    "iib_year": 2009,
+    "addon_date": "5 July 2022",
+    "addon_month": "July 2022"
+   },
+   "uae": {
+    "decision": 30,
+    "decision_year": 2016,
+    "in_force": "1 January 2017",
+    "wording_decision": 25,
+    "merger_year": 2020,
+    "decree": "Federal Decree-Law No. 25 of 2020",
+    "saloon_min_aed": 1300,
+    "saloon_max_pct": 0.05,
+    "suv_min_aed": 2000,
+    "suv_max_pct": 0.07,
+    "tp_min_aed": 750,
+    "tp_max_aed": 1300
+   }
   }
  }
 }
