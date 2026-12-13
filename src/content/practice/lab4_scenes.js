@@ -107,7 +107,7 @@ const lab4d1Ranks = ["1st", "2nd", "3rd", "4th"];
 
 function lab4d1Setup(ctx) {
   lab4d1State.group = ctx.el("g", {});
-  sceneText(ctx, ctx.root, "Lowest predicted frequency first", 360, 110, { anchor: "middle", cls: "scene-small" });
+  sceneText(ctx, ctx.root, "Lowest predicted frequency first", 390, 110, { anchor: "middle", cls: "scene-small" });
   lab4d1State.done = ctx.el("g", {});
   lab4Sorted.forEach((c, i) => {
     sceneText(ctx, lab4d1State.done, `${lab4d1Ranks[i]}: ${c.name} · ${lab4F4(c.pred)}`, 150, 190 + i * 100, { size: 30, tone: "model" });
@@ -124,8 +124,8 @@ export const lab4Decision1 = {
     {
       caption: "Your turn. Drag each cell into its place in the line-up, from the lowest predicted frequency to the highest.",
       run: async (ctx) => {
-        const targets = lab4Sorted.map((c, i) => ({ id: c.id, label: lab4d1Ranks[i], colour: "var(--tone-model)", x: 110, y: 140 + i * 100, width: 500, height: 76 }));
-        const items = lab4s1Mixed.map((c, j) => ({ id: c.id, label: `${c.name} · ${lab4F4(c.pred)}`, x: 1150, y: 178 + j * 100, width: 360, height: 62 }));
+        const targets = lab4Sorted.map((c, i) => ({ id: c.id, label: lab4d1Ranks[i], colour: "var(--tone-model)", x: 60, y: 140 + i * 100, width: 660, height: 76 }));
+        const items = lab4s1Mixed.map((c, j) => ({ id: c.id, label: `${c.name} · ${lab4F4(c.pred)}`, x: 1170, y: 178 + j * 100, width: 540, height: 62 }));
         const pairs = Object.fromEntries(lab4Sorted.map((c) => [c.id, c.id]));
         await ctx.ask({
           type: "drag", root: lab4d1State.group, items, targets, pairs, answer: pairs,

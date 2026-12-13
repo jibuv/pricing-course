@@ -43,8 +43,8 @@ export function ep17Room(ctx, floorY = 640) {
   ctx.el("rect", { x: 0, y: 0, width: 1600, height: floorY, style: "fill: rgba(255,226,206,0.035)" }, g);
   ctx.el("rect", { x: 0, y: floorY, width: 1600, height: 680 - floorY + 4, style: "fill: rgba(0,0,0,0.3)" }, g);
   ctx.el("line", { x1: 0, y1: floorY, x2: 1600, y2: floorY, style: `stroke: ${ep17Brass}; stroke-opacity: 0.45; stroke-width: 3` }, g);
-  for (let x = -400; x <= 2000; x += 120) {
-    ctx.el("line", { x1: x, y1: floorY, x2: 800 + (x - 800) * 1.5, y2: 684, style: "stroke: rgba(251,241,220,0.08); stroke-width: 2" }, g);
+  for (let x = 80; x <= 1520; x += 120) {
+    ctx.el("line", { x1: x, y1: floorY, x2: Math.min(1600, Math.max(0, 800 + (x - 800) * 1.1)), y2: 684, style: "stroke: rgba(251,241,220,0.08); stroke-width: 2" }, g);
   }
   return g;
 }

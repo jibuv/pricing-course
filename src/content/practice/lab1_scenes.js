@@ -121,7 +121,7 @@ function lab1d1Setup(ctx) {
 function lab1d1Ask(ctx) {
   const left = lab1ColX(4);
   const targets = lab1Cells.map((c, i) => ({
-    id: c.cell, label: "", colour: "var(--tone-claims)", x: left + 8, y: lab1Y + (i + 1) * lab1Rh - lab1Rh + 18, width: lab1Widths[4] - 4, height: lab1Rh - 8,
+    id: c.cell, label: "", colour: "var(--tone-claims)", x: left + 24, y: lab1Y + (i + 1) * lab1Rh - lab1Rh + 18, width: lab1Widths[4] - 20, height: lab1Rh - 8,
   }));
   const items = lab1d1Order.map((k, j) => ({ id: lab1Cells[k].cell, label: lab1F4(lab1Cells[k].frequency), x: 470 + j * 220, y: 620, width: 170, height: 60 }));
   const pairs = Object.fromEntries(lab1Cells.map((c) => [c.cell, c.cell]));

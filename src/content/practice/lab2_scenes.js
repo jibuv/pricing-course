@@ -171,7 +171,7 @@ export const lab2Decision1 = {
   setup: lab2d1Setup,
   beats: [
     {
-      caption: `Your turn. With both car factors at 1, the older row fits ${motorNum(lab2Os.exposure)} × f + ${lab2Osp.exposure} × f claims. Slide f until the scale balances at ${lab2Act.older}.`,
+      caption: `Your turn. With both car factors at 1, the older row fits ${motorNum(lab2Os.exposure)} × f + ${lab2Osp.exposure} × f claims. Move f until the scale balances at ${lab2Act.older}.`,
       run: async (ctx) => {
         lab2d1Show(0.07);
         await lab2d1Ask(ctx);
@@ -214,7 +214,7 @@ const lab2d2Hints = {
 
 function lab2d2Setup(ctx) {
   lab2d2State.board = lab2Board(ctx, [lab2F5(lab2Fo), lab2F5(lab2Fy), "1", "1"]);
-  lab2d2State.work = sceneText(ctx, ctx.root, "", 1290, 230, { anchor: "middle", size: 28, tone: "prompt" });
+  lab2d2State.work = sceneText(ctx, ctx.root, "", 1160, 470, { anchor: "middle", size: 28, tone: "prompt" });
   lab2d2State.group = ctx.el("g", {});
 }
 
@@ -282,8 +282,8 @@ function lab2s2Setup(ctx) {
   lab2s2State.check = ctx.el("g", {});
   sceneText(ctx, lab2s2State.check, "Fitted claims, by total", 1260, 120, { anchor: "middle", cls: "scene-small" });
   [...rows, ...cols].forEach(([name, a, b, act], i) => {
-    sceneText(ctx, lab2s2State.check, `${name}: ${motorNum(a.fitted, 1)} + ${motorNum(b.fitted, 1)} = ${motorNum(a.fitted + b.fitted, 1)}`, 1260, 190 + i * 62, { anchor: "middle", size: 28, tone: "model" });
-    sceneText(ctx, lab2s2State.check, `actual ${act}`, 1260, 220 + i * 62, { anchor: "middle", cls: "scene-small" });
+    sceneText(ctx, lab2s2State.check, `${name}: ${motorNum(a.fitted, 1)} + ${motorNum(b.fitted, 1)} = ${motorNum(a.fitted + b.fitted, 1)}`, 1260, 200 + i * 100, { anchor: "middle", size: 30, tone: "model" });
+    sceneText(ctx, lab2s2State.check, `actual ${act}`, 1260, 238 + i * 100, { anchor: "middle", cls: "scene-small" });
   });
   lab2s2State.check.style.opacity = "0";
 }

@@ -36,10 +36,10 @@ const lab5Lines = [
 /** Rohan's price tag on the right; the first `shown` lines are visible. */
 function lab5Tag(ctx, shown) {
   const x0 = 1010;
-  const y0 = 60;
+  const y0 = 84;
   const w = 540;
   const g = ctx.el("g", {});
-  ctx.el("path", { d: `M${x0 + 50} ${y0} L${x0 + w - 50} ${y0} L${x0 + w} ${y0 + 50} L${x0 + w} ${y0 + 590} L${x0} ${y0 + 590} L${x0} ${y0 + 50} Z`, style: "fill: var(--tone-paper); stroke: rgba(0,0,0,0.3); stroke-width: 3" }, g);
+  ctx.el("path", { d: `M${x0 + 50} ${y0} L${x0 + w - 50} ${y0} L${x0 + w} ${y0 + 50} L${x0 + w} ${y0 + 586} L${x0} ${y0 + 586} L${x0} ${y0 + 50} Z`, style: "fill: var(--tone-paper); stroke: rgba(0,0,0,0.3); stroke-width: 3" }, g);
   ctx.el("circle", { cx: x0 + w / 2, cy: y0 + 34, r: 12, style: "fill: #233A2E" }, g);
   const title = sceneText(ctx, g, "Rohan, 22 · one year's cover", x0 + w / 2, y0 + 90, { anchor: "middle", size: 26 });
   title.style.fill = "#46505a";
@@ -190,7 +190,7 @@ function lab5d2Show(y) {
 function lab5d2Setup(ctx) {
   lab5d2State.tag = lab5Tag(ctx, 6);
   sceneText(ctx, ctx.root, "No-claim bonus (illustration)", 500, 130, { anchor: "middle", size: 28, tone: "premium" });
-  lab5d2State.scale = lab5R.ncb_scale.map((d, k) => sceneText(ctx, ctx.root, `${k} yr: −${motorPct(d, 0)}`, 140 + (k % 3) * 260, 200 + Math.floor(k / 3) * 56, { size: 28 }));
+  lab5d2State.scale = lab5R.ncb_scale.map((d, k) => sceneText(ctx, ctx.root, `${k} yr: ${d ? `−${motorPct(d, 0)}` : "none"}`, 140 + (k % 3) * 260, 200 + Math.floor(k / 3) * 56, { size: 28 }));
   lab5d2State.readout = sceneText(ctx, ctx.root, "", 500, 420, { anchor: "middle", size: 28, tone: "prompt" });
   sceneText(ctx, ctx.root, `Rohan's profile: claim-free years ${lab5Years}`, 500, 340, { anchor: "middle", size: 26 });
   lab5d2State.group = ctx.el("g", {});
@@ -292,7 +292,6 @@ export const lab5Decision3 = {
         ],
       },
       run: async (ctx) => {
-        lab5d3State.group.replaceChildren();
         await sceneFadeIn(ctx, lab5d3State.tag.lines[7], 500);
       },
     },

@@ -35,15 +35,17 @@ function lab3Table(ctx, withTerms) {
 /* ------------------------------------------------------------ scene 1 */
 
 const lab3s1State = { table: null, formula: null };
-const lab3s1Ids = ["d", "eq", "two", "sum", "t1", "minus", "t2"];
+const lab3s1Ids = ["d", "eq", "two", "sum", "br"];
 
 function lab3s1Setup(ctx) {
   lab3s1State.table = lab3Table(ctx, false);
   lab3s1State.table.group.style.opacity = "0";
   lab3s1State.formula = formulaDraw(ctx, fRow([
     fText("deviance", { id: "d", tone: "prompt" }), fOp("=", { id: "eq" }), fNum("2", { id: "two" }), fOp("× Σ", { id: "sum" }),
-    fRow([fVar("y", { tone: "claims" }), fText(" ln"), fParen(fFrac(fVar("y", { tone: "claims" }), fVar("μ", { tone: "model" })))], { id: "t1" }),
-    fOp("−", { id: "minus" }), fParen(fRow([fVar("y", { tone: "claims" }), fOp("−"), fVar("μ", { tone: "model" })]), "(", { id: "t2" }),
+    fParen(fRow([
+      fRow([fVar("y", { tone: "claims" }), fText(" ln"), fParen(fFrac(fVar("y", { tone: "claims" }), fVar("μ", { tone: "model" })))]),
+      fOp("−"), fParen(fRow([fVar("y", { tone: "claims" }), fOp("−"), fVar("μ", { tone: "model" })])),
+    ]), "[", { id: "br" }),
   ]), { x: 800, y: 560, size: 40, align: "centre" });
   formulaHide(lab3s1State.formula, lab3s1Ids);
 }
@@ -241,7 +243,7 @@ export const lab3Decision2 = {
       run: (ctx) => ctx.wait(500),
     },
     {
-      caption: `Your turn. Slide to the smallest book in which the young-sports factor passes the test, beating ${motorDec(lab3Cut, 2)}.`,
+      caption: `Your turn. Move the handle to the smallest book in which the young-sports factor passes the test, beating ${motorDec(lab3Cut, 2)}.`,
       run: (ctx) => lab3d2Ask(ctx),
     },
     {
