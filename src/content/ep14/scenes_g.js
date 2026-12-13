@@ -12,8 +12,8 @@ import { ep14R, ep14Eur, ep14Pc, ep14Choose, ep14Tag } from "./ep14_world.js";
 import { ep14Row } from "./scenes_f.js";
 import { formulaBuild } from "../../interfaces/formula/formula_draw.js";
 
-const ep14Plr = motorDec(ep14R.plr, 2);
-const ep14Load = ep14Pc(ep14R.variable + ep14R.profit);
+const ep14gPlr = motorDec(ep14R.plr, 2);
+const ep14gLoad = ep14Pc(ep14R.variable + ep14R.profit);
 
 /* --------------------------------------------------------- decision 4 */
 
@@ -24,8 +24,8 @@ const ep14d4Options = [
   { id: "right", label: ep14Eur(ep14R.gross), x: 650, y: 440, width: 280, height: 90 },
 ];
 const ep14d4Hints = {
-  ontop: `That adds ${ep14Load} to ${ep14Eur(ep14R.top)}. Commission and profit are ${ep14Load} of the premium itself, so divide by ${ep14Plr} instead.`,
-  after: `That grosses up the claims but adds the ${ep14Eur(ep14R.fixed)} afterwards. Commission is paid on the whole premium, fixed part included: (PP + F) ÷ ${ep14Plr}.`,
+  ontop: `That adds ${ep14gLoad} to ${ep14Eur(ep14R.top)}. Commission and profit are ${ep14gLoad} of the premium itself, so divide by ${ep14gPlr} instead.`,
+  after: `That grosses up the claims but adds the ${ep14Eur(ep14R.fixed)} afterwards. Commission is paid on the whole premium, fixed part included: (PP + F) ÷ ${ep14gPlr}.`,
 };
 
 function ep14d4Setup(ctx) {
@@ -53,13 +53,13 @@ export const ep14Decision4 = {
       run: (ctx) => ep14Choose(ctx, ep14d4State.group, { prompt: "Rohan's gross premium?", options: ep14d4Options, answer: "right", hints: ep14d4Hints }),
     },
     {
-      caption: `G = (${motorNum(ep14R.pure, 2)} + ${motorNum(ep14R.fixed, 0)}) ÷ (1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)}) = ${motorNum(ep14R.top, 2)} ÷ ${ep14Plr} = ${ep14Eur(ep14R.gross)}. Three more lines on the tag.`,
+      caption: `G = (${motorNum(ep14R.pure, 2)} + ${motorNum(ep14R.fixed, 0)}) ÷ (1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)}) = ${motorNum(ep14R.top, 2)} ÷ ${ep14gPlr} = ${ep14Eur(ep14R.gross)}. Three more lines on the tag.`,
       more: {
         title: "Rohan's gross premium, step by step",
         text: [
           `On top: pure premium plus fixed expense, ${ep14Eur(ep14R.pure)} + ${ep14Eur(ep14R.fixed)} = ${ep14Eur(ep14R.top)}.`,
-          `Below: the permissible loss ratio, 1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)} = ${ep14Plr}.`,
-          `${motorNum(ep14R.top, 2)} ÷ ${ep14Plr} = ${ep14Eur(ep14R.gross)}. The wrong options: ${ep14Eur(ep14R.top)} × ${motorDec(1 + ep14R.variable + ep14R.profit, 2)} = ${ep14Eur(ep14R.wrong_on_top)} (percentages added on top), and ${motorNum(ep14R.pure, 2)} ÷ ${ep14Plr} + ${motorNum(ep14R.fixed, 0)} = ${ep14Eur(ep14R.wrong_fixed_after)} (fixed expense not grossed up).`,
+          `Below: the permissible loss ratio, 1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)} = ${ep14gPlr}.`,
+          `${motorNum(ep14R.top, 2)} ÷ ${ep14gPlr} = ${ep14Eur(ep14R.gross)}. The wrong options: ${ep14Eur(ep14R.top)} × ${motorDec(1 + ep14R.variable + ep14R.profit, 2)} = ${ep14Eur(ep14R.wrong_on_top)} (percentages added on top), and ${motorNum(ep14R.pure, 2)} ÷ ${ep14gPlr} + ${motorNum(ep14R.fixed, 0)} = ${ep14Eur(ep14R.wrong_fixed_after)} (fixed expense not grossed up).`,
         ],
       },
       run: async (ctx) => {
@@ -70,7 +70,7 @@ export const ep14Decision4 = {
         sceneText(ctx, left, "Gross premium", 490, 110, { anchor: "middle", size: 36, tone: "premium" });
         const rows = [
           ep14Row(ctx, left, [["G", "premium"], ["="], [`(${motorNum(ep14R.pure, 2)} + ${motorNum(ep14R.fixed, 0)})`, "cost"], ["÷"], [`(1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)})`]], 260, 34),
-          ep14Row(ctx, left, [["="], [motorNum(ep14R.top, 2), "cost"], ["÷"], [ep14Plr]], 360, 40),
+          ep14Row(ctx, left, [["="], [motorNum(ep14R.top, 2), "cost"], ["÷"], [ep14gPlr]], 360, 40),
           ep14Row(ctx, left, [["="], [ep14Eur(ep14R.gross), "premium"]], 470, 54),
         ];
         for (const r of rows) await formulaBuild(ctx, r.drawing, r.ids, { each: 180 });

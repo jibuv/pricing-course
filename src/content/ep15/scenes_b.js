@@ -197,7 +197,7 @@ export const ep15Decision2 = {
       run: (ctx) => ctx.wait(400),
     },
     {
-      caption: `Slide the cap c. Find the smallest cap that keeps the revenue given up within ${motorEur(ep15Cap.budget)}: the tightest protection finance can afford.`,
+      caption: `Move the cap c. Find the smallest cap that keeps the revenue given up within ${motorEur(ep15Cap.budget)}: the tightest protection finance can afford.`,
       run: async (ctx) => {
         ep15d2State.group.replaceChildren();
         await ctx.ask({

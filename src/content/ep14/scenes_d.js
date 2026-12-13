@@ -21,7 +21,7 @@ const ep14s5Ids = [
 ];
 const ep14V = motorDec(ep14G.variable, 2);
 const ep14P = motorDec(ep14G.profit, 2);
-const ep14Plr = motorDec(ep14G.plr, 2);
+const ep14dPlr = motorDec(ep14G.plr, 2);
 const ep14OneMinus = () => fParen(fRow([fNum("1"), fOp("−"), fVar("v"), fOp("−"), fVar("p")]));
 
 function ep14s5Formulas(ctx) {
@@ -37,7 +37,7 @@ function ep14s5Formulas(ctx) {
     at(500, fRow([fVar("G", { id: "e-g", tone: "premium" }), fOp("=", { id: "e-eq" }),
       fFrac(fText("PP + F"), fRow([fNum("1"), fOp("−"), fVar("v"), fOp("−"), fVar("p")]), { id: "e-frac" }), fOp("=", { id: "e-eq2" }),
       fFrac(fText(`${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)}`), fText(`1 − ${ep14V} − ${ep14P}`), { id: "e-num" }), fOp("=", { id: "e-eq3" }),
-      fFrac(fNum(motorDec(ep14G.top, 0)), fNum(ep14Plr), { id: "e-q" }), fOp("=", { id: "e-eq4" }),
+      fFrac(fNum(motorDec(ep14G.top, 0)), fNum(ep14dPlr), { id: "e-q" }), fOp("=", { id: "e-eq4" }),
       fNum(ep14Eur(ep14G.gross), { id: "e-ans", tone: "right" })])),
   ];
   rows.forEach((r, i) => formulaHide(r, ep14s5Ids[i]));
@@ -111,7 +111,7 @@ export const ep14Scene5 = {
         text: [
           "Subtract vG from both sides, then subtract pG from both sides. The right-hand side keeps only PP + F; the left becomes G − vG − pG.",
           "Every term on the left has a G in it. Taking out the common factor is the distributive law run backwards: G − vG − pG = G × 1 − G × v − G × p = G(1 − v − p).",
-          `With numbers: G − ${ep14V}G − ${ep14P}G = ${motorDec(ep14G.top, 0)}, so G × (1 − ${ep14V} − ${ep14P}) = ${motorDec(ep14G.top, 0)}, that is, ${ep14Plr}G = ${motorDec(ep14G.top, 0)}.`,
+          `With numbers: G − ${ep14V}G − ${ep14P}G = ${motorDec(ep14G.top, 0)}, so G × (1 − ${ep14V} − ${ep14P}) = ${motorDec(ep14G.top, 0)}, that is, ${ep14dPlr}G = ${motorDec(ep14G.top, 0)}.`,
         ],
       },
       run: async (ctx) => {
@@ -120,24 +120,24 @@ export const ep14Scene5 = {
       },
     },
     {
-      caption: `Divide both sides by (1 − v − p): G = (PP + F) ÷ (1 − v − p). Here (${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)}) ÷ (1 − ${ep14V} − ${ep14P}) = ${motorDec(ep14G.top, 0)} ÷ ${ep14Plr} = ${ep14Eur(ep14G.gross)}.`,
+      caption: `Divide both sides by (1 − v − p): G = (PP + F) ÷ (1 − v − p). Here (${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)}) ÷ (1 − ${ep14V} − ${ep14P}) = ${motorDec(ep14G.top, 0)} ÷ ${ep14dPlr} = ${ep14Eur(ep14G.gross)}.`,
       more: {
         title: "The last step",
         text: [
           "If G × (1 − v − p) = PP + F, dividing both sides by the same number keeps them equal: G = (PP + F) ÷ (1 − v − p).",
-          `${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)} = ${motorDec(ep14G.top, 0)} on top. 1 − ${ep14V} − ${ep14P} = ${ep14Plr} below. ${motorDec(ep14G.top, 0)} ÷ ${ep14Plr} = ${ep14Eur(ep14G.gross)}, the answer the check confirmed.`,
+          `${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)} = ${motorDec(ep14G.top, 0)} on top. 1 − ${ep14V} − ${ep14P} = ${ep14dPlr} below. ${motorDec(ep14G.top, 0)} ÷ ${ep14dPlr} = ${ep14Eur(ep14G.gross)}, the answer the check confirmed.`,
           "Note what is divided: the fixed expense sits on top with the claims, so it is grossed up too. Commission is paid on every euro of the price, including the part that covers fixed costs.",
         ],
       },
       run: (ctx) => formulaBuild(ctx, ep14s5State.rows[4], ep14s5Ids[4], { each: 250 }),
     },
     {
-      caption: `The bottom, 1 − v − p = ${ep14Plr}, is the permissible loss ratio: the share of each premium euro allowed for claims and fixed costs. Divide by it; never multiply by ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}.`,
+      caption: `The bottom, 1 − v − p = ${ep14dPlr}, is the permissible loss ratio: the share of each premium euro allowed for claims and fixed costs. Divide by it; never multiply by ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}.`,
       more: {
         title: "The permissible loss ratio",
         text: [
-          `Of every euro of gross premium, ${ep14V} goes on variable expense and ${ep14P} on profit. What is left, 1 − ${ep14V} − ${ep14P} = ${ep14Plr}, is all the price may spend on claims and fixed costs. That is the permissible loss ratio: the loss ratio the price is built to run at.`,
-          `Dividing by ${ep14Plr} is the same as multiplying by 1 ÷ ${ep14Plr} = ${motorDec(1 / ep14G.plr, 4)}, not by 1 + ${ep14V} + ${ep14P} = ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}. That gap is why adding the percentages on top falls short.`,
+          `Of every euro of gross premium, ${ep14V} goes on variable expense and ${ep14P} on profit. What is left, 1 − ${ep14V} − ${ep14P} = ${ep14dPlr}, is all the price may spend on claims and fixed costs. That is the permissible loss ratio: the loss ratio the price is built to run at.`,
+          `Dividing by ${ep14dPlr} is the same as multiplying by 1 ÷ ${ep14dPlr} = ${motorDec(1 / ep14G.plr, 4)}, not by 1 + ${ep14V} + ${ep14P} = ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}. That gap is why adding the percentages on top falls short.`,
           "Some insurers also turn the fixed expense into a percentage; then the permissible loss ratio is the share left for claims alone. Either way, gross premium = what must be covered ÷ the share left to cover it.",
         ],
       },
@@ -168,7 +168,7 @@ export const ep14Scene5 = {
         text: [
           `A percentage point is the plain difference between two percentages: ${ep14Pc(ep14G.up_v)} − ${ep14Pc(ep14G.variable)} = ${ep14G.up_points} percentage points.`,
           `A percentage change compares the new with the old: ${motorDec(ep14G.up_v, 2)} ÷ ${ep14V} − 1 = ${motorDec(ep14G.up_variable_pct, 2)}, a ${ep14Pc(ep14G.up_variable_pct)} rise in the commission rate.`,
-          `The permissible loss ratio falls ${ep14G.up_points} points, from ${ep14Plr} to ${motorDec(ep14G.up_plr, 2)}. The premium: ${motorDec(ep14G.top, 0)} ÷ ${motorDec(ep14G.up_plr, 2)} = ${ep14Eur(ep14G.up_gross)}, and ${ep14Eur(ep14G.up_gross)} ÷ ${ep14Eur(ep14G.gross)} − 1 = ${ep14Pc(ep14G.up_gross_pct, 2)}.`,
+          `The permissible loss ratio falls ${ep14G.up_points} points, from ${ep14dPlr} to ${motorDec(ep14G.up_plr, 2)}. The premium: ${motorDec(ep14G.top, 0)} ÷ ${motorDec(ep14G.up_plr, 2)} = ${ep14Eur(ep14G.up_gross)}, and ${ep14Eur(ep14G.up_gross)} ÷ ${ep14Eur(ep14G.gross)} − 1 = ${ep14Pc(ep14G.up_gross_pct, 2)}.`,
           `"Variable expense rose ${ep14G.up_points}%" could mean ${ep14Pc(ep14G.variable)} to ${ep14Pc(ep14G.up_v)} or ${ep14Pc(ep14G.variable)} to ${ep14Pc(ep14G.variable * (1 + ep14G.up_points / 100), 1)}. Always say points or per cent.`,
         ],
       },

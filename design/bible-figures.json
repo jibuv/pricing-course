@@ -10975,16 +10975,28 @@
   },
   "shapley": {
    "per": 1000,
-   "average": 103.1,
+   "cells": {
+    "older_standard": 78.0,
+    "older_sports": 112.2,
+    "young_standard": 126.8,
+    "young_sports": 182.4
+   },
+   "exposure": {
+    "older_standard": 2000,
+    "older_sports": 500,
+    "young_standard": 600,
+    "young_sports": 400
+   },
+   "average": 103.2,
    "age_only": 149.0,
-   "body_only": 143.3,
-   "both": 182.3,
-   "age_first": 45.9,
+   "body_only": 143.4,
+   "both": 182.4,
+   "age_first": 45.8,
    "age_second": 39.0,
    "body_first": 40.2,
-   "body_second": 33.3,
-   "age": 42.45,
-   "body": 36.75,
+   "body_second": 33.4,
+   "age": 42.4,
+   "body": 36.8,
    "sum": 79.2,
    "gap": 79.2
   },

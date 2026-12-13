@@ -68,3 +68,12 @@ test("cheat sheets have lines and at most six terms", () => {
     assert.ok(episode.sheet.terms.length >= 1 && episode.sheet.terms.length <= 6, episode.id);
   }
 });
+
+test("every finale after the first has five review questions from earlier episodes", () => {
+  for (const episode of coursePlayableEpisodes) {
+    const questions = episode.quiz.map((generate) => generate(rngCreate(7)));
+    const review = questions.filter((q) => q.fromEpisode < episode.number);
+    assert.equal(review.length, episode.number === 1 ? 0 : 5, `${episode.id} review count`);
+    assert.equal(new Set(questions.map((q) => q.id)).size, questions.length, `${episode.id} no repeats`);
+  }
+});

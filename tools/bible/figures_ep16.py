@@ -345,27 +345,30 @@ def lab_gini():
 # ------------------------------------------------------------------ Shapley values
 
 def shapley():
-    """Share a young sports driver's predicted frequency (Tiny Book model) between age and body."""
-    cells_ = tiny_book.cells()
-    model = tiny_book.model(cells_)
-    fitted = model["mu"]
-    per = 1000  # claims per 1,000 car-years
-    expo = [c["exposure"] for c in cells_]
-    idx = {(c["a"], c["b"]): i for i, c in enumerate(cells_)}
-    def avg(sel):
-        return _r(per * sum(fitted[i] for i in sel) / sum(expo[i] for i in sel), 1)
-    allc = list(range(len(cells_)))
-    v_none = avg(allc)
-    v_age = avg([idx[(1, 0)], idx[(1, 1)]])
-    v_body = avg([idx[(0, 1)], idx[(1, 1)]])
-    v_both = avg([idx[(1, 1)]])
+    """Share a young sports driver's predicted frequency (Tiny Book model) between age and body.
+
+    Each cell's prediction is the model's frequency as shown before (base × factors, 4 decimals),
+    here per 1,000 car-years; a coalition's value is the exposure-weighted average prediction
+    over the drivers matching what is known."""
+    fit = tiny_book.figures()["fit"]
+    raw = tiny_book.figures()["raw"]["cells"]
+    per = 1000
+    pred = {c["cell"]: _r(per * c["frequency_shown"], 1) for c in fit["cells"]}
+    expo = {c["cell"]: c["exposure"] for c in raw}
+
+    def avg(names):
+        return _r(sum(pred[n] * expo[n] for n in names) / sum(expo[n] for n in names), 1)
+    v_none = avg(list(pred))
+    v_age = avg(["young_standard", "young_sports"])
+    v_body = avg(["older_sports", "young_sports"])
+    v_both = pred["young_sports"]
     age_first, age_second = _r(v_age - v_none, 1), _r(v_both - v_body, 1)
     body_first, body_second = _r(v_body - v_none, 1), _r(v_both - v_age, 1)
     age = _r((age_first + age_second) / 2, 2)
     body = _r((body_first + body_second) / 2, 2)
-    return {"per": per, "average": v_none, "age_only": v_age, "body_only": v_body, "both": v_both,
-            "age_first": age_first, "age_second": age_second, "body_first": body_first, "body_second": body_second,
-            "age": age, "body": body, "sum": _r(age + body, 2), "gap": _r(v_both - v_none, 1)}
+    return {"per": per, "cells": pred, "exposure": expo, "average": v_none, "age_only": v_age, "body_only": v_body,
+            "both": v_both, "age_first": age_first, "age_second": age_second, "body_first": body_first,
+            "body_second": body_second, "age": age, "body": body, "sum": _r(age + body, 2), "gap": _r(v_both - v_none, 1)}
 
 
 # ------------------------------------------------------------------ telematics (illustration)

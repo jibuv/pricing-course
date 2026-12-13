@@ -14,8 +14,8 @@ if "ep%sEpisode" % nn not in s:
     s = re.sub(r'import \{ ep\d\dEpisode \} from "\.\./ep\d\d/episode\.js";\n', "", s)
     block = "".join('import { ep%sEpisode } from "../ep%s/episode.js";\n' % (n, n) for n in imports)
     s = s.replace('import { practiceEpisodes }', block + 'import { practiceEpisodes }', 1)
-    s = re.sub(r"export const coursePlayableEpisodes = \[.*?\];",
-               "export const coursePlayableEpisodes = [%s];" % ", ".join("ep%sEpisode" % n for n in imports), s)
+    s = re.sub(r"const courseOwnEpisodes = \[.*?\];",
+               "const courseOwnEpisodes = [%s];" % ", ".join("ep%sEpisode" % n for n in imports), s)
     open(cat, "w").write(s)
 eps = root + "/src/content/course/episodes.js"
 t = open(eps).read()

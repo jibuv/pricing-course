@@ -106,7 +106,7 @@ function ep16s5Setup(ctx) {
     const x = 250 + i * 275;
     const g = ep16MiniTree(ctx, ep16s5State.trees, x, 70, i === 0 ? "claims" : "model");
     sceneText(ctx, g, label, 0, 122, { anchor: "middle", cls: "scene-small" });
-    if (i > 0) sceneText(ctx, ep16s5State.trees, "+", x - 137, 120, { anchor: "middle", size: 48, tone: "prompt" });
+    if (i > 0) sceneText(ctx, g, "+", -137, 50, { anchor: "middle", size: 48, tone: "prompt" });
     g.style.opacity = "0";
   });
   ep16s5State.note = sceneText(ctx, ctx.root, "Tree 1: claims ÷ car-years · later trees: claims ÷ expected claims so far", 800, 270, { anchor: "middle", size: 28, tone: "prompt" });

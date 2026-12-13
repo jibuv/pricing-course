@@ -17,7 +17,7 @@ cp -r "$ROOT/src" "$ROOT/tests" "$ROOT/tools" "$ROOT/build" "$ROOT/design" "$ROO
 CAT="$WORK/src/content/course/catalogue.js"
 if ! grep -q "ep${NN}Episode" "$CAT"; then
   sed -i "s#^import { practiceEpisodes }#import { ep${NN}Episode } from \"../ep${NN}/episode.js\";\nimport { practiceEpisodes }#" "$CAT"
-  sed -i "s#export const coursePlayableEpisodes = \[\(.*\)\];#export const coursePlayableEpisodes = [\1, ep${NN}Episode];#" "$CAT"
+  sed -i "s#^const courseOwnEpisodes = \[\(.*\)\];#const courseOwnEpisodes = [\1, ep${NN}Episode];#" "$CAT"
   sed -i "s#\[, ep#[ep#" "$CAT"
   sed -i "s#export const courseBuiltIds = \[\(.*\)\];#export const courseBuiltIds = [\1, \"ep${NN}\"];#" "$WORK/src/content/course/episodes.js"
   sed -i "s#courseBuiltIds = \[, #courseBuiltIds = [#" "$WORK/src/content/course/episodes.js"
