@@ -105,7 +105,7 @@ export const ep13Scene7 = {
       run: (ctx) => formulaBuild(ctx, ep13s7State.formula, ep13s7Ids, { each: 280 }),
     },
     {
-      caption: "p = 1 is the Poisson; p = 2 is the Gamma. Every p between 1 and 2 is exactly a compound Poisson count of Gamma-sized claims: a lump at zero plus a skewed curve.",
+      caption: "p = 1 is the Poisson; p = 2 is the Gamma. Any p between them is a compound Poisson count of Gamma-sized claims: a lump at zero plus a skewed curve.",
       more: {
         title: "Between 1 and 2: a compound Poisson in disguise",
         text: [
@@ -157,7 +157,7 @@ function ep13d3Setup(ctx) {
     sceneText(ctx, ctx.root, "", 1340, 340, { anchor: "middle", tone: "premium" })];
   ep13d3State.best = sceneText(ctx, ctx.root, "", 1340, 420, { anchor: "middle", tone: "sun" });
   ep13d3State.extra = ctx.el("g", {});
-  sceneText(ctx, ep13d3State.extra, `Read as a compound Poisson at the book's average ${motorEur(ep13Pf.mean, 2)}:`, 1340, 470, { anchor: "middle", cls: "scene-small" });
+  sceneText(ctx, ep13d3State.extra, `As a compound Poisson, at μ = ${motorEur(ep13Pf.mean, 2)}:`, 1340, 470, { anchor: "middle", cls: "scene-small" });
   sceneText(ctx, ep13d3State.extra, `λ = ${motorDec(ep13Pf.lambda, 4)} · no claim ${motorPct(ep13Pf.zero, 2)}`, 1340, 510, { anchor: "middle", cls: "scene-small", tone: "claims" });
   sceneText(ctx, ep13d3State.extra, `data: ${motorPct(ep13Lump.zero_share, 2)}`, 1340, 550, { anchor: "middle", cls: "scene-small" });
   ep13d3State.extra.style.opacity = "0";
@@ -190,7 +190,7 @@ export const ep13Decision3 = {
   setup: ep13d3Setup,
   beats: [
     {
-      caption: "How is p chosen? By profile likelihood: fit the Tweedie model at each p, find its best φ, and note how likely the data are under that fit. Keep the p that does best.",
+      caption: "How is p chosen? By profile likelihood: fit the Tweedie model at each p with its best φ, note how likely the data are, and keep the p that does best.",
       more: {
         title: "Profile likelihood, as a recipe",
         text: [
@@ -209,6 +209,7 @@ export const ep13Decision3 = {
         ep13d3State.group.replaceChildren();
         let warned = false;
         const stops = ep13Pf.grid.map((r) => ({ value: r.p, label: motorDec(r.p, 1) }));
+        ep13d3Show(ctx, ep13Pf.grid[0].p);
         await ctx.ask({
           type: "slider", root: ep13d3State.group, prompt: "Variance power p", x1: ep13d3State.ax.sx(1.2), x2: ep13d3State.ax.sx(1.9), y: 620,
           min: 1.2, max: 1.9, step: 0.1, value: 1.2, stops, format: (v) => `p = ${motorDec(v, 1)}`,

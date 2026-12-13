@@ -26,15 +26,15 @@ const ep14OneMinus = () => fParen(fRow([fNum("1"), fOp("−"), fVar("v"), fOp("�
 
 function ep14s5Formulas(ctx) {
   const g = ctx.el("g", {});
-  const at = (y, tree) => formulaDraw(ctx, tree, { x: 800, y, size: 40, align: "centre", parent: g });
+  const at = (y, tree) => formulaDraw(ctx, tree, { x: 800, y, size: 48, align: "centre", parent: g });
   const rows = [
     at(100, fRow([fVar("G", { id: "a-g", tone: "premium" }), fOp("=", { id: "a-eq" }), fText("PP", { id: "a-pp", tone: "cost" }), fOp("+", { id: "a-p1" }),
       fVar("F", { id: "a-f", tone: "sky" }), fOp("+", { id: "a-p2" }), fRow([fVar("v"), fVar("G")], { id: "a-vg", tone: "rose" }), fOp("+", { id: "a-p3" }),
       fRow([fVar("p"), fVar("G")], { id: "a-pg", tone: "sun" })])),
-    at(170, fText(`G = ${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)} + ${ep14V}G + ${ep14P}G`, { id: "b-num", tone: "muted" })),
-    at(260, fRow([fText("G − vG − pG", { id: "c-lhs", tone: "premium" }), fOp("=", { id: "c-eq" }), fText("PP + F", { id: "c-rhs", tone: "cost" })])),
-    at(350, fRow([fRow([fVar("G"), ep14OneMinus()], { id: "d-lhs", tone: "premium" }), fOp("=", { id: "d-eq" }), fText("PP + F", { id: "d-rhs", tone: "cost" })])),
-    at(500, fRow([fVar("G", { id: "e-g", tone: "premium" }), fOp("=", { id: "e-eq" }),
+    at(185, fText(`G = ${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)} + ${ep14V}G + ${ep14P}G`, { id: "b-num", tone: "muted" })),
+    at(290, fRow([fText("G − vG − pG", { id: "c-lhs", tone: "premium" }), fOp("=", { id: "c-eq" }), fText("PP + F", { id: "c-rhs", tone: "cost" })])),
+    at(390, fRow([fRow([fVar("G"), ep14OneMinus()], { id: "d-lhs", tone: "premium" }), fOp("=", { id: "d-eq" }), fText("PP + F", { id: "d-rhs", tone: "cost" })])),
+    at(560, fRow([fVar("G", { id: "e-g", tone: "premium" }), fOp("=", { id: "e-eq" }),
       fFrac(fText("PP + F"), fRow([fNum("1"), fOp("−"), fVar("v"), fOp("−"), fVar("p")]), { id: "e-frac" }), fOp("=", { id: "e-eq2" }),
       fFrac(fText(`${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)}`), fText(`1 − ${ep14V} − ${ep14P}`), { id: "e-num" }), fOp("=", { id: "e-eq3" }),
       fFrac(fNum(motorDec(ep14G.top, 0)), fNum(ep14dPlr), { id: "e-q" }), fOp("=", { id: "e-eq4" }),
@@ -55,7 +55,8 @@ function ep14s5Draw(k) {
     ep14s5State.segs[i].setAttribute("width", String(Math.max(2, w - 4)));
     ep14s5State.labels[i].setAttribute("x", String(x + w / 2));
     ep14s5State.unders[i].setAttribute("x", String(x + w / 2));
-    ep14s5State.labels[i].textContent = i === 0 ? `claims + fixed: ${motorDec(share, 2)}` : `${motorDec(share, 2)}`;
+    ep14s5State.labels[i].textContent = i === 0 ? `claims + fixed: ${motorDec(share, 2)}` : i === 1 ? motorDec(share, 2) : "";
+    if (i === 2) ep14s5State.unders[i].textContent = `profit ${motorDec(share, 2)}`;
     x += w;
   });
   ep14s5State.gText.textContent = `G = €${motorDec(ep14G.top, 0)} ÷ ${motorDec(s.plr, 2)} = ${ep14Eur(s.gross)}`;
@@ -105,7 +106,7 @@ export const ep14Scene5 = {
       },
     },
     {
-      caption: "G is on both sides, so gather the G terms on the left: G − vG − pG = PP + F. Then take G out as a common factor: G(1 − v − p) = PP + F.",
+      caption: "G is on both sides. Gather the G terms: G − vG − pG = PP + F. Factor out G: G(1 − v − p) = PP + F.",
       more: {
         title: "Gathering and factorising",
         text: [
@@ -120,7 +121,7 @@ export const ep14Scene5 = {
       },
     },
     {
-      caption: `Divide both sides by (1 − v − p): G = (PP + F) ÷ (1 − v − p). Here (${motorDec(ep14G.pure, 0)} + ${motorDec(ep14G.fixed, 0)}) ÷ (1 − ${ep14V} − ${ep14P}) = ${motorDec(ep14G.top, 0)} ÷ ${ep14dPlr} = ${ep14Eur(ep14G.gross)}.`,
+      caption: `Divide both sides by (1 − v − p): G = (PP + F) ÷ (1 − v − p). Here ${motorDec(ep14G.top, 0)} ÷ ${ep14dPlr} = ${ep14Eur(ep14G.gross)}.`,
       more: {
         title: "The last step",
         text: [
@@ -132,7 +133,7 @@ export const ep14Scene5 = {
       run: (ctx) => formulaBuild(ctx, ep14s5State.rows[4], ep14s5Ids[4], { each: 250 }),
     },
     {
-      caption: `The bottom, 1 − v − p = ${ep14dPlr}, is the permissible loss ratio: the share of each premium euro allowed for claims and fixed costs. Divide by it; never multiply by ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}.`,
+      caption: `1 − v − p = ${ep14dPlr} is the permissible loss ratio: each premium euro's share left for claims and fixed costs. Divide by it; never multiply by ${motorDec(1 + ep14G.variable + ep14G.profit, 2)}.`,
       more: {
         title: "The permissible loss ratio",
         text: [
@@ -147,7 +148,7 @@ export const ep14Scene5 = {
       },
     },
     {
-      caption: `Commission rises: the variable expense goes from ${ep14Pc(ep14G.variable)} to ${ep14Pc(ep14G.up_v)}. Slide it there and watch the share left for claims shrink and the premium grow.`,
+      caption: `Commission rises: the variable expense goes from ${ep14Pc(ep14G.variable)} to ${ep14Pc(ep14G.up_v)}. Drag it there and watch the share left for claims shrink and the premium grow.`,
       run: async (ctx) => {
         ep14s5State.slider.replaceChildren();
         await ctx.ask({

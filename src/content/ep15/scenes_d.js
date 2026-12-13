@@ -42,11 +42,12 @@ function ep15d3Setup(ctx) {
   ctx.el("circle", { cx: axis.sx(ep15T.technical), cy: 352, r: 18, style: "fill: var(--tone-premium)" }, dot);
   sceneText(ctx, dot, `technical ${motorEur(ep15T.technical, 2)}`, axis.sx(ep15T.technical), 200, { anchor: "middle", cls: "scene-small", tone: "premium" });
   motorCar(ctx, dot, axis.sx(ep15T.technical), 300, { body: "sports", tone: "claims", scale: 0.35 });
+  dot.style.opacity = "0";
   ep15d3State.dot = dot;
   ep15d3State.formula = formulaDraw(ctx, fRow([
     fText("charged", { id: "f-ch", tone: "premium" }), fOp("=", { id: "f-eq" }), fText("min(", { id: "f-min" }), fText("max(", { id: "f-max" }),
-    fNum(motorNum(ep15T.technical, 2), { id: "f-t", tone: "premium" }), fText(", ", { id: "f-c1" }), fNum(motorNum(ep15T.floor), { id: "f-fl", tone: "sun" }),
-    fText("), ", { id: "f-c2" }), fNum(motorNum(ep15T.cap), { id: "f-cap", tone: "sun" }), fText(")", { id: "f-close" }),
+    fNum(motorNum(ep15T.technical, 2), { id: "f-t", tone: "premium" }), fText(",\u00a0", { id: "f-c1" }), fNum(motorNum(ep15T.floor), { id: "f-fl", tone: "sun" }),
+    fText("),\u00a0", { id: "f-c2" }), fNum(motorNum(ep15T.cap), { id: "f-cap", tone: "sun" }), fText(")", { id: "f-close" }),
     fOp("=", { id: "f-eq2" }), fNum(motorEur(ep15T.charged), { id: "f-ans", tone: "premium" }),
   ]), { x: 800, y: 560, size: 42, align: "centre" });
   formulaHide(ep15d3State.formula, ep15d3F);
@@ -137,18 +138,18 @@ function ep15s6Setup(ctx) {
   sceneText(ctx, crowd, `The other ${ep15T.others} customers in a book of ${ep15T.book}`, 1240, 150, { anchor: "middle", cls: "scene-small", tone: "exposure" });
   ep15s6State.coins = [];
   for (let i = 0; i < ep15T.others; i += 1) {
-    const x = 1030 + (i % 7) * 70;
-    const y = 200 + Math.floor(i / 7) * 62;
-    ctx.el("circle", { cx: x, cy: y, r: 20, style: "fill: var(--tone-exposure)" }, crowd);
+    const x = 1030 + (i % 7) * 66;
+    const y = 200 + Math.floor(i / 7) * 52;
+    ctx.el("circle", { cx: x, cy: y, r: 18, style: "fill: var(--tone-exposure)" }, crowd);
     const coin = motorCoin(ctx, crowd, x, y, 12, "cost");
     coin.style.opacity = "0";
     ep15s6State.coins.push({ coin, x, y });
   }
   crowd.style.opacity = "0";
   ep15s6State.crowd = crowd;
-  ep15s6State.label = sceneText(ctx, ctx.root, `${motorEur(ep15T.gap, 2)} ÷ ${ep15T.others} = ${motorEur(ep15T.per_other, 2)} more each`, 800, 560, { anchor: "middle", size: 40, tone: "cost" });
+  ep15s6State.label = sceneText(ctx, ctx.root, `${motorEur(ep15T.gap, 2)} ÷ ${ep15T.others} = ${motorEur(ep15T.per_other, 2)} more each`, 800, 600, { anchor: "middle", size: 40, tone: "cost" });
   ep15s6State.label.style.opacity = "0";
-  ep15s6State.def = sceneText(ctx, ctx.root, "Held down for some, paid by others: a cross-subsidy", 800, 640, { anchor: "middle", size: 34, tone: "sun" });
+  ep15s6State.def = sceneText(ctx, ctx.root, "Held down for some, paid by others: a cross-subsidy", 800, 660, { anchor: "middle", size: 34, tone: "sun" });
   ep15s6State.def.style.opacity = "0";
 }
 

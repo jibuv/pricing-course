@@ -163,7 +163,7 @@ export const ep13Scene5 = {
       run: (ctx) => sceneFadeIn(ctx, ep13s5State.bars, 600),
     },
     {
-      caption: "The year's cost S is the sum of his claims: S = X1 + X2 + … + XN, a random number of random amounts. That is a compound Poisson. With N = 0, S = 0.",
+      caption: "The year's cost is the sum of his claims, S = X1 + … + XN: a random number of random amounts, a compound Poisson. If N = 0, S = 0.",
       more: "A compound Poisson is a total made of a Poisson number of separate amounts, each drawn from the same claim-size distribution and independent of how many there are. The count says how many claims; each X says how much one claim costs. If N is 0 the sum has no terms, so S is exactly 0.",
       run: (ctx) => formulaBuild(ctx, ep13s5State.f1, ep13s5Ids1, { each: 200 }),
     },

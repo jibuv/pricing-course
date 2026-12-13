@@ -74,8 +74,8 @@ export function ep15Gate(ctx, parent, x, y) {
     ctx.el("rect", { x: x + dx, y: y - 300, width: 40, height: 300, rx: 6, style: "fill: var(--tone-model); opacity: 0.85" }, g);
     ctx.el("rect", { x: x + dx - 10, y: y - 320, width: 60, height: 26, rx: 6, style: "fill: var(--tone-model)" }, g);
   }
-  ctx.el("rect", { x: x - 200, y: y - 352, width: 400, height: 44, rx: 10, style: "fill: rgba(255,244,214,0.1); stroke: var(--tone-model); stroke-width: 3" }, g);
-  sceneText(ctx, g, "The Regulator's Gate", x, y - 322, { anchor: "middle", size: 26, tone: "model" });
+  ctx.el("rect", { x: x - 200, y: y - 400, width: 400, height: 50, rx: 10, style: "fill: rgba(255,244,214,0.1); stroke: var(--tone-model); stroke-width: 3" }, g);
+  sceneText(ctx, g, "The Regulator's Gate", x, y - 365, { anchor: "middle", size: 26, tone: "model" });
   const arm = ctx.el("g", {}, g);
   ctx.el("rect", { x: x - 130, y: y - 150, width: 260, height: 18, rx: 9, style: "fill: var(--tone-claims)" }, arm);
   for (let i = 0; i < 4; i += 1) ctx.el("rect", { x: x - 110 + i * 60, y: y - 150, width: 26, height: 18, style: "fill: var(--colour-paper)" }, arm);

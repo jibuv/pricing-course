@@ -113,7 +113,7 @@ export function ep17Guide(ctx, parent, x, y, opts = {}) {
  * the guide, and the placard (x 440 to 1570) with the exhibit's title.
  *
  * @param {{n: number, title: string, body?: string, tone?: string}} spec The exhibit.
- * @returns {{placard: Element, number: Element, title: Element, plinth: Object}} Handles.
+ * @returns {{placard: Element, number: Element, title: Element, sub: Element, plinth: Object}} Handles.
  */
 export function ep17Exhibit(ctx, spec) {
   ep17Room(ctx);
@@ -129,9 +129,10 @@ export function ep17Exhibit(ctx, spec) {
   ctx.el("rect", { x: 440, y: 24, width: 1130, height: 600, rx: 18, style: `fill: rgba(16,4,4,0.55); stroke: ${ep17Brass}; stroke-opacity: 0.8; stroke-width: 3` }, placard);
   const title = sceneText(ctx, placard, spec.title, 476, 80, { size: 34 });
   title.style.fill = ep17Brass;
-  sceneText(ctx, placard, `Exhibit ${spec.n} of ${ep17Count}`, 1540, 80, { anchor: "end", cls: "scene-small" }).style.opacity = "0.7";
+  const sub = sceneText(ctx, placard, `Exhibit ${spec.n} of ${ep17Count}`, 1540, 80, { anchor: "end", cls: "scene-small" });
+  sub.style.opacity = "0.7";
   ctx.el("line", { x1: 476, y1: 104, x2: 1534, y2: 104, style: `stroke: ${ep17Brass}; stroke-opacity: 0.35; stroke-width: 2` }, placard);
-  return { placard, number, title, plinth };
+  return { placard, number, title, sub, plinth };
 }
 
 /**

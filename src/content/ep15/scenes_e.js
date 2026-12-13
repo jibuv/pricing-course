@@ -19,19 +19,19 @@ const ep15Rs = (v) => `${v < 0 ? "−" : "+"}${motorDec(Math.abs(v), 2)}`;
 /** The twelve drivers in two rows; returns the group. */
 function ep15Drivers(ctx, parent) {
   const g = ctx.el("g", {}, parent);
-  sceneText(ctx, g, "Women", 250, 190, { anchor: "end", tone: "rose" });
-  sceneText(ctx, g, "Men", 250, 420, { anchor: "end", tone: "sky" });
+  sceneText(ctx, g, "Women", 230, 200, { anchor: "end", tone: "rose" });
+  sceneText(ctx, g, "Men", 230, 470, { anchor: "end", tone: "sky" });
   const women = ep15Fr.drivers.filter((d) => d.woman);
   const men = ep15Fr.drivers.filter((d) => !d.woman);
   [women, men].forEach((row, r) => row.forEach((d, i) => {
-    const x = 320 + i * 105;
-    const y = 220 + r * 230;
-    motorPerson(ctx, g, x, y, { tone: r ? "sky" : "rose", scale: 0.5 });
+    const x = 310 + i * 115;
+    const y = 250 + r * 270;
+    motorPerson(ctx, g, x, y, { tone: r ? "sky" : "rose", scale: 0.7 });
     sceneText(ctx, g, motorEur(d.premium), x, y + 34, { anchor: "middle", cls: "scene-small" });
     const tags = [d.young ? "Y" : "", d.sports ? "S" : ""].filter(Boolean).join("·");
     sceneText(ctx, g, tags || "–", x, y + 64, { anchor: "middle", cls: "scene-small", tone: "sun" });
   }));
-  sceneText(ctx, g, "Y = young driver · S = sports car", 600, 560, { anchor: "middle", cls: "scene-small", tone: "sun" });
+  sceneText(ctx, g, "Y = young driver · S = sports car", 600, 650, { anchor: "middle", cls: "scene-small", tone: "sun" });
   return g;
 }
 
@@ -43,14 +43,14 @@ function ep15s7Setup(ctx) {
   ep15s7State.drivers = ep15Drivers(ctx, ctx.root);
   ep15s7State.drivers.style.opacity = "0";
   ep15s7State.barsGroup = ctx.el("g", {});
-  sceneText(ctx, ep15s7State.barsGroup, "Average premium", 1000, 150, { cls: "scene-small" });
+  sceneText(ctx, ep15s7State.barsGroup, "Average premium", 1040, 160, { cls: "scene-small" });
   ep15s7State.bars = motorBars(ctx, ep15s7State.barsGroup, {
-    x: 1070, y: 210, width: 300, step: 80, max: 500,
+    x: 1140, y: 230, width: 240, step: 80, max: 500,
     rows: [{ label: "Women", value: ep15Fr.avg_women, text: motorEur(ep15Fr.avg_women, 2), tone: "rose" },
       { label: "Men", value: ep15Fr.avg_men, text: motorEur(ep15Fr.avg_men, 2), tone: "sky" }],
   });
-  ep15s7State.corr = motorCard(ctx, ctx.root, 960, 360, {
-    width: 600, title: "Correlation with gender (woman = 1)", tone: "sun", size: 26,
+  ep15s7State.corr = motorCard(ctx, ctx.root, 1000, 360, {
+    width: 570, title: "Correlation with gender (woman = 1)", tone: "sun", size: 26,
     lines: [`Young driver: ${ep15Rs(ep15R("young"))}`, `Sports car: ${ep15Rs(ep15R("sports"))}`, `Premium charged: ${ep15Rs(ep15R("premium"))}`],
   }).group;
   ep15s7State.corr.style.opacity = "0";
@@ -63,7 +63,7 @@ export const ep15Scene7 = {
   setup: ep15s7Setup,
   beats: [
     {
-      caption: `The second check is fairness. Some markets forbid pricing on gender, even where it predicts claims. Here are ${ep15Fr.count} invented drivers, priced on the new tariff, which never sees gender.`,
+      caption: `The second check is fairness. Some markets forbid pricing on gender. Here are ${ep15Fr.count} invented drivers, priced on the new tariff, which never sees gender.`,
       run: (ctx) => sceneFadeIn(ctx, ep15s7State.drivers, 600),
     },
     {

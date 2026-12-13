@@ -36,7 +36,7 @@ function ep12d4Setup(ctx) {
 
 export const ep12Decision4 = {
   id: "ep12-d4",
-  title: "Slide the cap",
+  title: "Move the cap",
   kind: "decision",
   setup: ep12d4Setup,
   beats: [
@@ -45,7 +45,7 @@ export const ep12Decision4 = {
       run: (ctx) => ctx.wait(400),
     },
     {
-      caption: `Slide the cap and watch the count. Find the highest cap that leaves at least ${ep12Large.steady_claims} claims above it.`,
+      caption: `Move the cap and watch the count. Find the highest cap that leaves at least ${ep12Large.steady_claims} claims above it.`,
       run: async (ctx) => {
         ep12d4State.group.replaceChildren();
         await ctx.ask({

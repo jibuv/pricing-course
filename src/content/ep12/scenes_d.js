@@ -112,22 +112,22 @@ export const ep12Scene5 = {
 
 /* --------------------------------------------------------- decision 3 */
 
-const ep12Ru = ep12Cred.rural;
+const ep12dRu = ep12Cred.rural;
 const ep12d3State = { group: null, answer: null };
 
 function ep12d3Setup(ctx) {
   motorCard(ctx, ctx.root, 330, 40, {
     width: 940, title: "Rural drivers, injury claims", tone: "claims", size: 30,
-    lines: [`Actual claims A: ${ep12Ru.n}`, `Expected by the borrowed model E: ${motorDec(ep12Ru.expected, 1)}  (A/E = ${motorDec(ep12Ru.ae, 2)})`,
-      `Property-damage rural relativity: ${ep12Rel(ep12Ru.pd_relativity)}`, `Full credibility: ${ep12Full} claims`],
+    lines: [`Actual claims A: ${ep12dRu.n}`, `Expected by the borrowed model E: ${motorDec(ep12dRu.expected, 1)}  (A/E = ${motorDec(ep12dRu.ae, 2)})`,
+      `Property-damage rural relativity: ${ep12Rel(ep12dRu.pd_relativity)}`, `Full credibility: ${ep12Full} claims`],
   });
   ep12d3State.answer = sceneText(ctx, ctx.root, "", 800, 440, { anchor: "middle", size: 34, tone: "right" });
   ep12d3State.group = ctx.el("g", {});
 }
 
 const ep12d3Hints = {
-  full: `That trusts the ${ep12Ru.n} claims completely (Z = 1), which needs ${ep12Full} claims. Here Z = √(${ep12Ru.n} ÷ ${ep12Full}).`,
-  linear: `That used Z = ${ep12Ru.n} ÷ ${ep12Full} = ${motorDec(ep12Ru.linear_z, 2)}. Credibility takes the square root: Z = √(${ep12Ru.n} ÷ ${ep12Full}).`,
+  full: `That trusts the ${ep12dRu.n} claims completely (Z = 1), which needs ${ep12Full} claims. Here Z = √(${ep12dRu.n} ÷ ${ep12Full}).`,
+  linear: `That used Z = ${ep12dRu.n} ÷ ${ep12Full} = ${motorDec(ep12dRu.linear_z, 2)}. Credibility takes the square root: Z = √(${ep12dRu.n} ÷ ${ep12Full}).`,
 };
 
 export const ep12Decision3 = {
@@ -137,30 +137,30 @@ export const ep12Decision3 = {
   setup: ep12d3Setup,
   beats: [
     {
-      caption: `Your call. Rural drivers: ${ep12Ru.n} injury claims, where the borrowed model expected ${motorDec(ep12Ru.expected, 1)} (that is ${motorDec(ep12Borrow.ratio, 4)} × ${ep12Ru.pd_claims} rural property-damage claims).`,
+      caption: `Your call. Rural drivers: ${ep12dRu.n} injury claims, where the borrowed model expected ${motorDec(ep12dRu.expected, 1)} (that is ${motorDec(ep12Borrow.ratio, 4)} × ${ep12dRu.pd_claims} rural property-damage claims).`,
       run: (ctx) => ctx.wait(400),
     },
     {
       caption: "Blend the rural relativity: property damage's relativity times the credibility adjustment. Which value is right?",
       run: (ctx) => ep12Choose(ctx, ep12d3State.group, {
         prompt: "Blended rural relativity",
-        options: ep12Tabs(["full", "right", "linear"], [ep12Rel(ep12Ru.full_trust), ep12Rel(ep12Ru.blended), ep12Rel(ep12Ru.linear_blended)]),
+        options: ep12Tabs(["full", "right", "linear"], [ep12Rel(ep12dRu.full_trust), ep12Rel(ep12dRu.blended), ep12Rel(ep12dRu.linear_blended)]),
         answer: "right", hints: ep12d3Hints,
       }),
     },
     {
-      caption: `Z = √(${ep12Ru.n} ÷ ${ep12Full}) = ${motorDec(ep12Ru.z, 2)}; adjustment ${motorDec(ep12Ru.adjustment, 2)}; ${ep12Rel(ep12Ru.pd_relativity)} × ${motorDec(ep12Ru.adjustment, 2)} = ${ep12Rel(ep12Ru.blended)}. Towards the true ${motorDec(ep12Ru.true, 2)}, cautiously: more claims would move it further.`,
+      caption: `Z = √(${ep12dRu.n} ÷ ${ep12Full}) = ${motorDec(ep12dRu.z, 2)}; adjustment ${motorDec(ep12dRu.adjustment, 2)}; ${ep12Rel(ep12dRu.pd_relativity)} × ${motorDec(ep12dRu.adjustment, 2)} = ${ep12Rel(ep12dRu.blended)}. Towards the true ${motorDec(ep12dRu.true, 2)}, cautiously: more claims would move it further.`,
       more: {
         title: "The rural blend, step by step",
         text: [
-          `A/E = ${ep12Ru.n} ÷ ${motorDec(ep12Ru.expected, 1)} = ${motorDec(ep12Ru.ae, 2)}. Z = √(${ep12Ru.n} ÷ ${ep12Full}) = √${motorDec(ep12Ru.inside_sqrt, 4)} = ${motorDec(ep12Ru.z, 2)}.`,
-          `Adjustment = ${motorDec(ep12Ru.z, 2)} × ${motorDec(ep12Ru.ae, 2)} + ${motorDec(1 - ep12Ru.z, 2)} = ${motorDec(ep12Ru.z * ep12Ru.ae + 1 - ep12Ru.z, 4)}, about ${motorDec(ep12Ru.adjustment, 2)}. Blended relativity = ${ep12Rel(ep12Ru.pd_relativity)} × ${motorDec(ep12Ru.adjustment, 2)} = ${ep12Rel(ep12Ru.blended)}.`,
-          `Full trust would give ${ep12Rel(ep12Ru.pd_relativity)} × ${motorDec(ep12Ru.ae, 2)} = ${ep12Rel(ep12Ru.full_trust)}, closer to the truth this time, but on another book the same ${ep12Ru.n} claims could as easily point the wrong way, as drivers 60+ did. Credibility trades a little bias for a lot less wobble.`,
+          `A/E = ${ep12dRu.n} ÷ ${motorDec(ep12dRu.expected, 1)} = ${motorDec(ep12dRu.ae, 2)}. Z = √(${ep12dRu.n} ÷ ${ep12Full}) = √${motorDec(ep12dRu.inside_sqrt, 4)} = ${motorDec(ep12dRu.z, 2)}.`,
+          `Adjustment = ${motorDec(ep12dRu.z, 2)} × ${motorDec(ep12dRu.ae, 2)} + ${motorDec(1 - ep12dRu.z, 2)} = ${motorDec(ep12dRu.z * ep12dRu.ae + 1 - ep12dRu.z, 4)}, about ${motorDec(ep12dRu.adjustment, 2)}. Blended relativity = ${ep12Rel(ep12dRu.pd_relativity)} × ${motorDec(ep12dRu.adjustment, 2)} = ${ep12Rel(ep12dRu.blended)}.`,
+          `Full trust would give ${ep12Rel(ep12dRu.pd_relativity)} × ${motorDec(ep12dRu.ae, 2)} = ${ep12Rel(ep12dRu.full_trust)}, closer to the truth this time, but on another book the same ${ep12dRu.n} claims could as easily point the wrong way, as drivers 60+ did. Credibility trades a little bias for a lot less wobble.`,
         ],
       },
       run: async (ctx) => {
         ep12d3State.group.replaceChildren();
-        ep12d3State.answer.textContent = `Blended rural relativity: ${ep12Rel(ep12Ru.blended)}`;
+        ep12d3State.answer.textContent = `Blended rural relativity: ${ep12Rel(ep12dRu.blended)}`;
         await sceneFadeIn(ctx, ep12d3State.answer, 500);
       },
     },

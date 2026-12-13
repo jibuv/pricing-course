@@ -94,7 +94,7 @@ const ep14RelText = (c, which) => {
 };
 
 function ep14s2Setup(ctx) {
-  ep14s2State.grid = motorGrid(ctx, ctx.root, { x: 30, y: 130, cell: [270, 140], gap: 16 });
+  ep14s2State.grid = motorGrid(ctx, ctx.root, { x: 20, y: 150, cell: [290, 150], gap: 20 });
   ep14s2State.texts = ep14Cells.map((c, i) => {
     const [a, b] = ep14Pos[i];
     return ep14s2State.grid.fill(a, b, [ep14Eur(c.old_price), ep14RelText(c, "old"), `${motorNum(c.exposure)} car-years`], "premium");
@@ -102,13 +102,13 @@ function ep14s2Setup(ctx) {
   for (const t of ep14s2State.texts) t[2].style.fill = "var(--tone-exposure)";
   sceneText(ctx, ctx.root, `Old tariff: base €${ep14Ob.old_base}, young × ${motorDec(ep14Ob.old_young, 2)}, sports × ${motorDec(ep14Ob.old_sports, 2)}`, 30, 50, { size: 28, tone: "premium" });
   ep14s2State.table = motorTable(ctx, ctx.root, {
-    x: 880, y: 150, widths: [380, 290], rowHeight: 62, size: 27,
+    x: 860, y: 170, widths: [390, 300], rowHeight: 70, size: 30,
     header: ["Car-years × price", "Income"],
     rows: [...ep14Cells.map((c) => [`${motorNum(c.exposure)} × ${ep14Eur(c.old_price)}`, ep14Eur(c.old_income)]), ["Total", ep14Eur(ep14Ob.old_total)]],
     tones: [null, "premium"],
   });
   ep14s2State.table.group.style.opacity = "0";
-  ep14s2State.rise = sceneText(ctx, ctx.root, "", 1170, 520, { anchor: "middle", size: 34, tone: "wrong" });
+  ep14s2State.rise = sceneText(ctx, ctx.root, "", 1200, 600, { anchor: "middle", size: 34, tone: "wrong" });
   ep14s2State.rise.style.opacity = "0";
 }
 

@@ -35,12 +35,12 @@ function ep13d2Setup(ctx) {
   ep13d2State.reveal.style.opacity = "0";
   ep13d2State.cells = [];
   for (let i = 0; i < 100; i += 1) {
-    const x = 1060 + (i % 10) * 40;
-    const y = 120 + Math.floor(i / 10) * 40;
-    const cell = ctx.el("rect", { x, y, width: 32, height: 32, rx: 6, style: "fill: rgba(251,241,220,0.25)" });
+    const x = 1075 + (i % 10) * 36;
+    const y = 110 + Math.floor(i / 10) * 36;
+    const cell = ctx.el("rect", { x, y, width: 30, height: 30, rx: 6, style: "fill: rgba(251,241,220,0.25)" });
     ep13d2State.cells.push(cell);
   }
-  sceneText(ctx, ctx.root, "100 full-year policies", 1250, 540 - 30, { anchor: "middle", cls: "scene-small" });
+  sceneText(ctx, ctx.root, "100 full-year policies", 1250, 500, { anchor: "middle", cls: "scene-small" });
   ep13d2State.group = ctx.el("g", {});
 }
 
@@ -178,7 +178,7 @@ export const ep13Scene6 = {
       },
     },
     {
-      caption: "So one policy's yearly cost is a mixture: a lump at exactly zero plus a continuous, skewed part. A Poisson gives only whole numbers; a Gamma can never be zero. Neither fits alone.",
+      caption: "One policy's yearly cost mixes a lump at exactly zero with a continuous, skewed part. A Poisson gives only whole numbers; a Gamma is never zero. Neither fits alone.",
       more: {
         title: "Why neither familiar model fits",
         text: [

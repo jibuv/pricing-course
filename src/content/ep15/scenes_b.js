@@ -46,12 +46,12 @@ function ep15s3Setup(ctx) {
   ep15s3State.totals.style.opacity = "0";
   ep15s3State.formula = formulaDraw(ctx, fRow([
     fText("charged", { id: "w-ch", tone: "premium" }), fOp("=", { id: "w-eq" }), fText("max(", { id: "w-max" }),
-    fText("old × (1 − c)", { id: "w-lo", tone: "sun" }), fText(", ", { id: "w-c1" }), fText("min(", { id: "w-min" }),
-    fText("old × (1 + c)", { id: "w-hi", tone: "sun" }), fText(", ", { id: "w-c2" }), fText("new", { id: "w-new", tone: "model" }), fText("))", { id: "w-close" }),
+    fText("old × (1 − c)", { id: "w-lo", tone: "sun" }), fText(",\u00a0", { id: "w-c1" }), fText("min(", { id: "w-min" }),
+    fText("old × (1 + c)", { id: "w-hi", tone: "sun" }), fText(",\u00a0", { id: "w-c2" }), fText("new", { id: "w-new", tone: "model" }), fText("))", { id: "w-close" }),
   ]), { x: 800, y: 130, size: 40, align: "centre" });
   ep15s3State.nums = formulaDraw(ctx, fRow([
-    fText("max(", { id: "n-max" }), fNum(motorNum(ep15W.low), { id: "n-lo", tone: "sun" }), fText(", ", { id: "n-c1" }), fText("min(", { id: "n-min" }),
-    fNum(motorNum(ep15W.high), { id: "n-hi", tone: "sun" }), fText(", ", { id: "n-c2" }), fNum(motorNum(ep15W.new), { id: "n-new", tone: "model" }), fText("))", { id: "n-close" }),
+    fText("max(", { id: "n-max" }), fNum(motorNum(ep15W.low), { id: "n-lo", tone: "sun" }), fText(",\u00a0", { id: "n-c1" }), fText("min(", { id: "n-min" }),
+    fNum(motorNum(ep15W.high), { id: "n-hi", tone: "sun" }), fText(",\u00a0", { id: "n-c2" }), fNum(motorNum(ep15W.new), { id: "n-new", tone: "model" }), fText("))", { id: "n-close" }),
     fOp("=", { id: "n-eq" }), fNum(motorEur(ep15W.charged), { id: "n-ans", tone: "premium" }),
   ]), { x: 800, y: 250, size: 40, align: "centre" });
   formulaHide(ep15s3State.formula, ep15s3W);
@@ -128,7 +128,6 @@ export const ep15Scene3 = {
         await sceneFadeIn(ctx, ep15s3State.axis, 300);
         await sceneFadeIn(ctx, ep15s3State.band, 300);
         await ctx.animate(ep15s3State.dot, [{ transform: "translateX(0px)" }, { transform: `translateX(${ep15s3State.target - ep15s3State.start}px)` }], { duration: 900, easing: "ease-in-out" });
-        ep15s3State.dot.setAttribute("cx", String(ep15s3State.target));
       },
     },
   ],
@@ -137,7 +136,7 @@ export const ep15Scene3 = {
 /* --------------------------------------------------------- decision 2 */
 
 const ep15d2State = { group: null, cols: [], readout: null, sub: null };
-const ep15d2Y = (v) => 490 - ((v - 300) / 550) * 315;
+const ep15d2Y = (v) => 460 - ((v - 300) / 550) * 290;
 const ep15d2X = (i) => 270 + i * 150;
 const ep15d2Stops = ep15Cap.caps.map((b) => ({ value: b.c, label: motorPct(b.c, 0) }));
 const ep15d2Row = (c) => ep15Cap.caps.find((b) => Math.abs(b.c - c) < 1e-9);
@@ -149,8 +148,8 @@ function ep15d2Draw(c) {
     const col = ep15d2State.cols[i];
     const lo = ep15d2Y(p.old * (1 + c));
     const hi = ep15d2Y(Math.max(300, p.old * (1 - c)));
-    col.band.setAttribute("y", String(Math.max(165, lo)));
-    col.band.setAttribute("height", String(Math.max(4, hi - Math.max(165, lo))));
+    col.band.setAttribute("y", String(Math.max(160, lo)));
+    col.band.setAttribute("height", String(Math.max(4, hi - Math.max(160, lo))));
     col.dot.setAttribute("cy", String(ep15d2Y(row.charged[i])));
     const capped = Math.abs(row.charged[i] - p.new) > 0.005;
     col.dot.style.fill = capped ? "var(--tone-sun)" : "var(--tone-premium)";
@@ -163,13 +162,13 @@ function ep15d2Setup(ctx) {
   ep15d2State.cols = ep15Cap.customers.map((p, i) => {
     const x = ep15d2X(i);
     const g = ctx.el("g", {});
-    ctx.el("line", { x1: x, y1: 165, x2: x, y2: 500, style: "stroke: rgba(251,241,220,0.12); stroke-width: 2" }, g);
+    ctx.el("line", { x1: x, y1: 160, x2: x, y2: 470, style: "stroke: rgba(251,241,220,0.12); stroke-width: 2" }, g);
     const band = ctx.el("rect", { x: x - 30, y: 200, width: 60, height: 40, rx: 8, style: "fill: var(--tone-sun); fill-opacity: 0.25" }, g);
     ctx.el("line", { x1: x - 36, y1: ep15d2Y(p.old), x2: x + 36, y2: ep15d2Y(p.old), style: "stroke: var(--tone-paper); stroke-width: 4" }, g);
     ctx.el("circle", { cx: x, cy: ep15d2Y(p.new), r: 13, style: "fill: none; stroke: var(--tone-model); stroke-width: 4" }, g);
     const dot = ctx.el("circle", { cx: x, cy: ep15d2Y(p.new), r: 9, style: "fill: var(--tone-premium)" }, g);
-    sceneText(ctx, g, p.label, x, 534, { anchor: "middle", size: 28 });
-    sceneText(ctx, g, ep15Signed(p.change_pct, 0), x, 566, { anchor: "middle", cls: "scene-small", tone: p.change_pct > 0 ? "claims" : "premium" });
+    sceneText(ctx, g, p.label, x, 504, { anchor: "middle", size: 28 });
+    sceneText(ctx, g, ep15Signed(p.change_pct, 0), x, 534, { anchor: "middle", cls: "scene-small", tone: p.change_pct > 0 ? "claims" : "premium" });
     return { band, dot };
   });
   sceneText(ctx, ctx.root, `line: old price · ring: new tariff · dot: charged · budget: at most ${motorEur(ep15Cap.budget)}`, 800, 128, { anchor: "middle", cls: "scene-small", tone: "sun" });
@@ -201,7 +200,7 @@ export const ep15Decision2 = {
       run: async (ctx) => {
         ep15d2State.group.replaceChildren();
         await ctx.ask({
-          type: "slider", root: ep15d2State.group, prompt: "Cap on the price change, c", x1: 300, x2: 1300, y: 630,
+          type: "slider", root: ep15d2State.group, prompt: "Cap on the price change, c", x1: 300, x2: 1300, y: 640,
           min: ep15Cap.caps[0].c, max: ep15Cap.caps[ep15Cap.caps.length - 1].c, step: 0.05, value: ep15Cap.caps[0].c, stops: ep15d2Stops,
           format: (v) => `c = ${motorPct(v, 0)}`,
           onChange: (v) => {

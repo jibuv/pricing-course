@@ -4,6 +4,7 @@
  * here too, so `#play=` and `#quiz=` reach them.
  */
 
+import { reviewMix } from "./review_mix.js";
 import { ep01Episode } from "../ep01/episode.js";
 import { ep02Episode } from "../ep02/episode.js";
 import { ep03Episode } from "../ep03/episode.js";
@@ -15,12 +16,13 @@ import { ep08Episode } from "../ep08/episode.js";
 import { ep09Episode } from "../ep09/episode.js";
 import { ep10Episode } from "../ep10/episode.js";
 import { ep11Episode } from "../ep11/episode.js";
-import { reviewMix } from "./review_mix.js";
+import { ep12Episode } from "../ep12/episode.js";
+import { ep15Episode } from "../ep15/episode.js";
 import { practiceEpisodes } from "../practice/practice.js";
 import { forumCaseFiles, forumCapstone } from "../forum/forum.js";
 
 /** The episodes in course order, as built (each with only its own questions). */
-const courseOwnEpisodes = [ep01Episode, ep02Episode, ep03Episode, ep04Episode, ep05Episode, ep06Episode, ep07Episode, ep08Episode, ep09Episode, ep10Episode, ep11Episode];
+const courseOwnEpisodes = [ep01Episode, ep02Episode, ep03Episode, ep04Episode, ep05Episode, ep06Episode, ep07Episode, ep08Episode, ep09Episode, ep10Episode, ep11Episode, ep12Episode, ep15Episode];
 
 /** The episodes in course order, each finale with review questions from earlier episodes. */
 export const coursePlayableEpisodes = reviewMix(courseOwnEpisodes);

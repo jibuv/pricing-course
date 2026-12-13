@@ -99,10 +99,11 @@ function ep14d2Setup(ctx) {
     const w = v * scale;
     ctx.el("rect", { x, y: 290, width: w - 4, height: 90, rx: 8, style: `fill: var(--tone-${tone})` }, ep14d2State.bar);
     sceneText(ctx, ep14d2State.bar, label, x + w / 2, 276, { anchor: "middle", cls: "scene-small" });
-    sceneText(ctx, ep14d2State.bar, ep14Eur(v), x + w / 2, 348, { anchor: "middle", size: w > 120 ? 30 : 20 }).style.fill = "#14232B";
+    if (w > 120) sceneText(ctx, ep14d2State.bar, ep14Eur(v), x + w / 2, 348, { anchor: "middle", size: 30 }).style.fill = "#14232B";
+    else sceneText(ctx, ep14d2State.bar, ep14Eur(v), x + w / 2, 414, { anchor: "middle", size: 24, tone });
     x += w;
   }
-  sceneText(ctx, ep14d2State.bar, `${ep14Eur(ep14G.pure)} + ${ep14Eur(ep14G.fixed)} + ${ep14Eur(ep14G.variable_amount)} + ${ep14Eur(ep14G.profit_amount)} = ${ep14Eur(ep14G.gross)}`, 800, 450, { anchor: "middle", size: 38, tone: "right" });
+  sceneText(ctx, ep14d2State.bar, `${ep14Eur(ep14G.pure)} + ${ep14Eur(ep14G.fixed)} + ${ep14Eur(ep14G.variable_amount)} + ${ep14Eur(ep14G.profit_amount)} = ${ep14Eur(ep14G.gross)}`, 800, 480, { anchor: "middle", size: 38, tone: "right" });
   ep14d2State.bar.style.opacity = "0";
 }
 

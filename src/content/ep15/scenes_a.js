@@ -79,7 +79,7 @@ const ep15s2N = ["n-frac", "n-m", "n-one", "n-eq", "n-ans"];
 
 /** The old-price lines of the Tiny Motor Book grid. */
 function ep15s2Grid(ctx, parent, x, y) {
-  const grid = motorGrid(ctx, parent, { x, y, cell: [260, 120], gap: 14 });
+  const grid = motorGrid(ctx, parent, { x, y, cell: [300, 140], gap: 14 });
   const olds = [];
   for (const a of [0, 1]) {
     for (const b of [0, 1]) {
@@ -91,7 +91,7 @@ function ep15s2Grid(ctx, parent, x, y) {
 }
 
 function ep15s2Setup(ctx) {
-  const g = ep15s2Grid(ctx, ctx.root, 80, 90);
+  const g = ep15s2Grid(ctx, ctx.root, 60, 110);
   ep15s2State.grid = g.grid.group;
   ep15s2State.oldCard = motorCard(ctx, ctx.root, 900, 60, {
     width: 600, title: "Old tariff", tone: "premium", size: 26,
@@ -104,12 +104,12 @@ function ep15s2Setup(ctx) {
   ep15s2State.formula = formulaDraw(ctx, fRow([
     fText("change", { id: "w-ch", tone: "sun" }), fOp("=", { id: "w-eq" }),
     fFrac(fText("new", { tone: "model" }), fText("old", { tone: "premium" }), { id: "w-frac" }), fOp("−", { id: "w-m" }), fNum("1", { id: "w-one" }),
-  ]), { x: 560, y: 520, size: 40, align: "centre" });
+  ]), { x: 500, y: 600, size: 40, align: "centre" });
   const c = ep15Cell(0, 0);
   ep15s2State.nums = formulaDraw(ctx, fRow([
     fFrac(fNum(motorDec(c.new, 2), { tone: "model" }), fNum(motorDec(c.old, 0), { tone: "premium" }), { id: "n-frac" }), fOp("−", { id: "n-m" }), fNum("1", { id: "n-one" }),
     fOp("=", { id: "n-eq" }), fNum(ep15Chg(c.change), { id: "n-ans", tone: "sun" }),
-  ]), { x: 1160, y: 520, size: 40, align: "centre" });
+  ]), { x: 1150, y: 600, size: 40, align: "centre" });
   formulaHide(ep15s2State.formula, ep15s2W);
   formulaHide(ep15s2State.nums, ep15s2N);
   for (const n of [ep15s2State.grid, ep15s2State.oldCard, ep15s2State.newCard]) n.style.opacity = "0";
@@ -181,7 +181,7 @@ const ep15d1Hints = {
 };
 
 function ep15d1Setup(ctx) {
-  const g = ep15s2Grid(ctx, ctx.root, 80, 90);
+  const g = ep15s2Grid(ctx, ctx.root, 60, 110);
   ep15d1State.grid = g.grid;
   motorCard(ctx, ctx.root, 900, 60, {
     width: 600, title: "Old → new", tone: "model", size: 26,
@@ -192,7 +192,7 @@ function ep15d1Setup(ctx) {
   for (const a of [0, 1]) {
     for (const b of [0, 1]) {
       const c = ep15Cell(a, b);
-      const t = sceneText(ctx, g.grid.boxes[a][b], `new ${motorEur(c.new, 2)} · ${ep15Chg(c.change)}`, 130, 108, { anchor: "middle", cls: "scene-small", tone: c.change > 0 ? "claims" : "premium" });
+      const t = sceneText(ctx, g.grid.boxes[a][b], `new ${motorEur(c.new, 2)} · ${ep15Chg(c.change)}`, 150, 122, { anchor: "middle", cls: "scene-small", tone: c.change > 0 ? "claims" : "premium" });
       t.style.opacity = "0";
       ep15d1State.changes.push(t);
     }

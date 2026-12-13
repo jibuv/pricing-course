@@ -8,7 +8,7 @@ import { sceneText, sceneFadeIn, sceneFadeOut } from "../shared/scene_draw.js";
 import { motorNum, motorDec, motorPct } from "../shared/motor_format.js";
 import { fRow, fText, fOp, fNum, fFrac } from "../../domain/formula/formula_nodes.js";
 import { formulaDraw, formulaBuild, formulaHide } from "../../interfaces/formula/formula_draw.js";
-import { ep14F, ep14Ob, ep14Eur, ep14Choose, ep14CellNames } from "./ep14_world.js";
+import { ep14F, ep14Ob, ep14Eur, ep14Choose, ep14CellNames, ep14Set } from "./ep14_world.js";
 
 const ep14Rc = ep14F.rate_change;
 
@@ -87,30 +87,30 @@ export const ep14Decision1 = {
 /* ------------------------------------------------------------ scene 3 */
 
 const ep14s3State = { rows: [], share: null, rate: null };
-const ep14s3Mid = 860;
+const ep14s3Mid = 820;
 const ep14s3Scale = 1700;
 
 function ep14s3Setup(ctx) {
-  ctx.el("line", { x1: ep14s3Mid, y1: 70, x2: ep14s3Mid, y2: 430, style: "stroke: rgba(251,241,220,0.5); stroke-width: 3" });
+  ctx.el("line", { x1: ep14s3Mid, y1: 80, x2: ep14s3Mid, y2: 480, style: "stroke: rgba(251,241,220,0.5); stroke-width: 3" });
   sceneText(ctx, ctx.root, "cheaper", ep14s3Mid - 20, 56, { anchor: "end", cls: "scene-small", tone: "right" });
   sceneText(ctx, ctx.root, "dearer", ep14s3Mid + 20, 56, { cls: "scene-small", tone: "wrong" });
   ep14s3State.rows = ep14Ob.cells.map((c, i) => {
-    const y = 120 + i * 92;
+    const y = 140 + i * 100;
     const g = ctx.el("g", {});
     const h = 14 + (c.exposure / 2000) * 46;
     const w = Math.abs(c.change) * ep14s3Scale;
     const up = c.change > 0;
-    sceneText(ctx, g, ep14CellNames[c.cell], 590, y + 2, { anchor: "end", size: 28 });
-    sceneText(ctx, g, `${ep14Eur(c.old_price)} → ${ep14Eur(c.new_price)}`, 590, y + 32, { anchor: "end", cls: "scene-small", tone: "premium" });
+    sceneText(ctx, g, ep14CellNames[c.cell], 570, y + 2, { anchor: "end", size: 28 });
+    sceneText(ctx, g, `${ep14Eur(c.old_price)} → ${ep14Eur(c.new_price)}`, 570, y + 32, { anchor: "end", cls: "scene-small", tone: "premium" });
     const bar = ctx.el("rect", { x: up ? ep14s3Mid : ep14s3Mid - w, y: y - h / 2, width: w, height: h, rx: 6, style: `fill: var(--tone-${up ? "wrong" : "right"})` }, g);
     sceneText(ctx, g, `${up ? "+" : "−"}${motorPct(Math.abs(c.change), 2)}`, up ? ep14s3Mid + w + 16 : ep14s3Mid + 16, y + 10, { size: 28, tone: up ? "wrong" : "right" });
-    sceneText(ctx, g, `${motorNum(c.exposure)} car-years`, 1380, y + 10, { cls: "scene-small", tone: "exposure" });
+    sceneText(ctx, g, `${motorNum(c.exposure)} car-years`, 1400, y + 10, { cls: "scene-small", tone: "exposure" });
     g.style.opacity = "0";
     return { g, bar };
   });
-  ep14s3State.share = sceneText(ctx, ctx.root, `Cheaper: ${motorNum(ep14Ob.cheaper_exposure)} of ${motorNum(ep14Ob.exposure)} car-years (${motorPct(ep14Ob.cheaper_share, 0)}) · total income still about ${ep14Eur(ep14Ob.old_total)}`, 800, 500, { anchor: "middle", size: 28, tone: "exposure" });
+  ep14s3State.share = sceneText(ctx, ctx.root, `Cheaper: ${motorNum(ep14Ob.cheaper_exposure)} of ${motorNum(ep14Ob.exposure)} car-years (${motorPct(ep14Ob.cheaper_share, 0)}) · total income still about ${ep14Eur(ep14Ob.old_total)}`, 800, 540, { anchor: "middle", size: 28, tone: "exposure" });
   ep14s3State.share.style.opacity = "0";
-  ep14s3State.rate = sceneText(ctx, ctx.root, `Rate level +${motorPct(ep14Rc.pct, 0)}: new base ${ep14Eur(ep14Ob.new_base)} × ${motorDec(1 + ep14Rc.pct, 2)} = ${ep14Eur(ep14Rc.base)}`, 800, 600, { anchor: "middle", size: 38, tone: "premium" });
+  ep14s3State.rate = sceneText(ctx, ctx.root, `Rate level +${motorPct(ep14Rc.pct, 0)}: new base ${ep14Eur(ep14Ob.new_base)} × ${motorDec(1 + ep14Rc.pct, 2)} = ${ep14Eur(ep14Rc.base)}`, 800, 620, { anchor: "middle", size: 38, tone: "premium" });
   ep14s3State.rate.style.opacity = "0";
 }
 
@@ -160,7 +160,7 @@ export const ep14Scene3 = {
         ],
       },
       run: async (ctx) => {
-        for (const row of ep14s3State.rows) row.g.style.opacity = "0.45";
+        for (const row of ep14s3State.rows) ep14Set(row.g, 0.45);
         await sceneFadeOut(ctx, ep14s3State.share, 200);
         await sceneFadeIn(ctx, ep14s3State.rate, 600);
       },

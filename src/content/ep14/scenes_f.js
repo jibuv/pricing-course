@@ -9,7 +9,7 @@ import { motorCar, motorCard } from "../shared/motor_objects.js";
 import { motorNum, motorDec } from "../shared/motor_format.js";
 import { fRow, fText, fOp } from "../../domain/formula/formula_nodes.js";
 import { formulaDraw, formulaBuild, formulaHide } from "../../interfaces/formula/formula_draw.js";
-import { ep14R, ep14Rohan, ep14Eur, ep14Pc, ep14Tag } from "./ep14_world.js";
+import { ep14R, ep14Rohan, ep14Eur, ep14Pc, ep14Tag, ep14Set } from "./ep14_world.js";
 
 const ep14Ops = new Set(["×", "+", "=", "÷", "−"]);
 
@@ -22,7 +22,7 @@ export function ep14Row(ctx, parent, tokens, y, size = 34) {
   const key = `r${Math.round(y)}`;
   const ids = tokens.map((_, j) => `${key}-${j}`);
   const tree = fRow(tokens.map(([text, tone], j) => (ep14Ops.has(text) ? fOp(text, { id: ids[j] }) : fText(text, { id: ids[j], tone }))));
-  const drawing = formulaDraw(ctx, tree, { x: 490, y, size, align: "centre", parent });
+  const drawing = formulaDraw(ctx, tree, { x: 470, y, size, align: "centre", parent });
   formulaHide(drawing, ids);
   return { drawing, ids };
 }
@@ -31,8 +31,8 @@ export function ep14Row(ctx, parent, tokens, y, size = 34) {
 function ep14s7Panel(ctx, title, source) {
   const left = ep14s7State.left;
   left.replaceChildren();
-  sceneText(ctx, left, title, 490, 110, { anchor: "middle", size: 36, tone: "cost" });
-  sceneText(ctx, left, source, 490, 154, { anchor: "middle", cls: "scene-small", tone: "muted" });
+  sceneText(ctx, left, title, 470, 110, { anchor: "middle", size: 36, tone: "cost" });
+  sceneText(ctx, left, source, 470, 154, { anchor: "middle", cls: "scene-small", tone: "muted" });
   return left;
 }
 
@@ -49,12 +49,12 @@ function ep14s7Setup(ctx) {
   ep14s7State.tag = ep14Tag(ctx, ctx.root, 0);
   ep14s7State.left = ctx.el("g", {});
   ep14s7State.intro = ctx.el("g", {});
-  motorCard(ctx, ep14s7State.intro, 60, 70, {
-    width: 860, title: "Rohan's profile", tone: "prompt", size: 26,
+  motorCard(ctx, ep14s7State.intro, 50, 70, {
+    width: 840, title: "Rohan's profile", tone: "prompt", size: 26,
     lines: ["Driver aged 22 · sports car · metro area", `Car four years old, worth ${ep14Eu(ep14R.value)}`, `${ep14R.ncb_years} claim-free years · one year of cover`],
   });
-  motorCar(ctx, ep14s7State.intro, 490, 560, { body: "sports", tone: "claims", scale: 1.3 });
-  ep14s7State.intro.style.opacity = "0";
+  motorCar(ctx, ep14s7State.intro, 470, 520, { body: "sports", tone: "claims", scale: 1.3 });
+  ep14Set(ep14s7State.intro, 0);
 }
 
 export const ep14Scene7 = {
@@ -78,7 +78,7 @@ export const ep14Scene7 = {
         ],
       },
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Own damage: how often", "Frequency Street · the Tuning Shop");
         await ep14s7Work(ctx, [
           ep14Row(ctx, left, [["frequency", "claims"], ["="], ["base", "model"], ["×"], ["age", "model"], ["×"], ["body", "model"], ["×"], ["place", "model"], ["×"], ["young·sports", "model"]], 260, 30),
@@ -98,11 +98,11 @@ export const ep14Scene7 = {
         ],
       },
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Own damage: how much", "The Severity Garage · the Salvage Yard");
         await ep14s7Work(ctx, [
-          ep14Row(ctx, left, [["total loss", "cost"], [motorDec(ep14R.p_total_loss, 4)], ["×"], [ep14Eu(ep14R.total_loss_cost)], ["="], [ep14Eur(ep14R.tl_part), "cost"]], 260),
-          ep14Row(ctx, left, [["repair", "cost"], [motorDec(ep14R.partial_share, 4)], ["×"], [ep14Eu(ep14R.partial_severity)], ["="], [ep14Eur(ep14R.partial_part), "cost"]], 350),
+          ep14Row(ctx, left, [["total loss: ", "cost"], [motorDec(ep14R.p_total_loss, 4)], ["×"], [ep14Eu(ep14R.total_loss_cost)], ["="], [ep14Eur(ep14R.tl_part), "cost"]], 260),
+          ep14Row(ctx, left, [["repair: ", "cost"], [motorDec(ep14R.partial_share, 4)], ["×"], [ep14Eu(ep14R.partial_severity)], ["="], [ep14Eur(ep14R.partial_part), "cost"]], 350),
           ep14Row(ctx, left, [["severity", "cost"], ["="], [ep14Eur(ep14R.tl_part)], ["+"], [ep14Eur(ep14R.partial_part)], ["="], [ep14Eu(ep14R.od_severity), "cost"]], 450),
         ]);
       },
@@ -111,7 +111,7 @@ export const ep14Scene7 = {
       caption: `Frequency × severity: ${motorDec(ep14R.od_frequency, 4)} × ${ep14Eu(ep14R.od_severity)} = ${ep14Eur(ep14R.od)}. The first line goes on the tag: own damage.`,
       more: `${motorDec(ep14R.od_frequency, 4)} expected claims a year, each costing ${ep14Eu(ep14R.od_severity)} on average: ${motorDec(ep14R.od_frequency, 4)} × ${motorNum(ep14R.od_severity)} = ${motorDec(ep14R.od_frequency * ep14R.od_severity, 4)}, which rounds to ${ep14Eur(ep14R.od)}. That is the expected own-damage cost of insuring Rohan's car for a year: frequency × severity, the rule from the Quote Desk, justified at the Mixing Room by E[S] = E[N] × E[X].`,
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Own damage: the line", "The Mixing Room: E[S] = E[N] × E[X]");
         await ep14s7Work(ctx, [ep14Row(ctx, left, [[motorDec(ep14R.od_frequency, 4), "claims"], ["×"], [ep14Eu(ep14R.od_severity), "cost"], ["="], [ep14Eur(ep14R.od), "cost"]], 330, 44)]);
         await sceneFadeIn(ctx, ep14s7State.tag.lines[0], 500);
@@ -128,7 +128,7 @@ export const ep14Scene7 = {
         ],
       },
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Third-party property", "Splitting the claim by peril");
         await ep14s7Work(ctx, [ep14Row(ctx, left, [[motorDec(ep14R.pd_frequency, 4), "claims"], ["×"], [ep14Eu(ep14R.pd_severity), "cost"], ["="], [ep14Eur(ep14R.pd), "cost"]], 330, 44)]);
         await sceneFadeIn(ctx, ep14s7State.tag.lines[1], 500);
@@ -145,10 +145,10 @@ export const ep14Scene7 = {
         ],
       },
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Third-party injury", "The Desert Crossing");
         await ep14s7Work(ctx, [
-          ep14Row(ctx, left, [["frequency", "claims"], [motorDec(ep14R.pd_frequency, 4)], ["×"], [motorDec(ep14R.bi_ratio, 4)], ["="], [motorDec(ep14R.bi_frequency, 5), "claims"]], 270),
+          ep14Row(ctx, left, [["frequency: ", "claims"], [motorDec(ep14R.pd_frequency, 4)], ["×"], [motorDec(ep14R.bi_ratio, 4)], ["="], [motorDec(ep14R.bi_frequency, 5), "claims"]], 270),
           ep14Row(ctx, left, [[motorDec(ep14R.bi_frequency, 5), "claims"], ["×"], [ep14Eu(ep14R.bi_severity), "cost"], ["="], [ep14Eur(ep14R.bi), "cost"]], 370, 40),
           ep14Row(ctx, left, [["large-loss load", "cost"], ["="], [ep14Eur(ep14R.large), "cost"]], 470),
         ]);
@@ -160,7 +160,7 @@ export const ep14Scene7 = {
       caption: `Add the four lines: Rohan's pure premium is ${ep14Eur(ep14R.pure)}. That is what his year of cover is expected to cost in claims, and nothing more.`,
       more: `${ep14Eur(ep14R.od)} + ${ep14Eur(ep14R.pd)} + ${ep14Eur(ep14R.bi)} + ${ep14Eur(ep14R.large)} = ${ep14Eur(ep14R.pure)}. Own damage is ${ep14Pc(ep14R.od / ep14R.pure, 0)} of it: a young driver in a sports car crashes often, and his own car is costly to repair. This is the figure the Quote Desk called the pure premium, or loss cost. It pays claims only: no staff, no commission, no profit yet.`,
       run: async (ctx) => {
-        ep14s7State.intro.style.opacity = "0";
+        ep14Set(ep14s7State.intro, 0);
         const left = ep14s7Panel(ctx, "Pure premium", "The sum of the expected costs");
         await ep14s7Work(ctx, [
           ep14Row(ctx, left, [[ep14Eur(ep14R.od)], ["+"], [ep14Eur(ep14R.pd)], ["+"], [ep14Eur(ep14R.bi)], ["+"], [ep14Eur(ep14R.large)]], 300, 34),

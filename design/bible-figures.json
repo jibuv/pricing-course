@@ -11189,6 +11189,8 @@
    "loss_ratio": 1.157
   },
   "odds": {
+   "beta": 0.9,
+   "one_minus_p0": 0.917,
    "p0": 0.083,
    "odds0": 0.0905,
    "odds_ratio": 2.46,

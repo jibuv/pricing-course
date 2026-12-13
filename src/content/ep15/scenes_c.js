@@ -26,7 +26,7 @@ function ep15s4Setup(ctx) {
     yticks: [500, 550, 600, 650].map((v) => ({ v, t: motorEur(v) })), ylabel: "young sports drivers' price",
   });
   ctx.el("line", { x1: ax.sx(0), y1: ax.sy(ep15Y.new), x2: ax.sx(3.4), y2: ax.sy(ep15Y.new), style: "stroke: var(--tone-model); stroke-width: 3; stroke-dasharray: 12 8" });
-  sceneText(ctx, ctx.root, `target ${motorEur(ep15Y.new, 2)}`, ax.sx(3.4), ax.sy(ep15Y.new) - 14, { anchor: "end", cls: "scene-small", tone: "model" });
+  sceneText(ctx, ctx.root, `target ${motorEur(ep15Y.new, 2)}`, ax.sx(0.1), ax.sy(ep15Y.new) - 14, { anchor: "start", cls: "scene-small", tone: "model" });
   ep15s4State.steps = ep15Y.path.map((v, i) => {
     const g = ctx.el("g", {});
     if (i > 0) motorPolyline(ctx, g, [[ax.sx(i - 1), ax.sy(ep15Y.path[i - 1])], [ax.sx(i), ax.sy(ep15Y.path[i - 1])], [ax.sx(i), ax.sy(v)]], "premium", 5);
@@ -178,7 +178,7 @@ export const ep15Scene5 = {
       },
     },
     {
-      caption: `Third-party premiums are still set centrally: since ${ep15In.tp_since} by the Ministry of Road Transport and Highways, with IRDAI. Industry data from the IIB, set up in ${ep15In.iib_year}, feeds that pricing.`,
+      caption: `Third party is still priced centrally: since ${ep15In.tp_since} by the Ministry of Road Transport and Highways, with IRDAI, using industry data from the IIB (set up ${ep15In.iib_year}).`,
       more: {
         title: "Third party in India",
         text: [

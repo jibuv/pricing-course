@@ -8,7 +8,7 @@
 import { sceneText, sceneFadeIn } from "../shared/scene_draw.js";
 import { motorCard, motorPerson } from "../shared/motor_objects.js";
 import { motorDec } from "../shared/motor_format.js";
-import { ep14F, ep14Eur, ep14Pc, ep14Choose } from "./ep14_world.js";
+import { ep14F, ep14Eur, ep14Pc, ep14Choose, ep14Set } from "./ep14_world.js";
 
 const ep14N = ep14F.ncb;
 const ep14Dc = ep14F.double_count;
@@ -47,7 +47,7 @@ function ep14s6Setup(ctx) {
 }
 
 function ep14s6Show(k) {
-  ep14s6State.india.forEach((g, i) => { g.style.opacity = i === k ? "1" : "0.35"; });
+  ep14s6State.india.forEach((g, i) => ep14Set(g, i === k ? 1 : 0.35));
   ep14s6State.pick.textContent = `${k} claim-free year${k === 1 ? "" : "s"}: ${ep14Eur(ep14N.price).replace(".00", "")} × (1 − ${motorDec(ep14N.india[k], 2)}) = ${ep14Eur(ep14N.india_prices[k])}`;
 }
 
@@ -72,7 +72,7 @@ export const ep14Scene6 = {
       },
     },
     {
-      caption: `Slide through the claim-free years to five. A driver with a ${ep14Eur(ep14N.price).replace(".00", "")} gross premium pays ${ep14Eur(ep14N.india_prices[1]).replace(".00", "")} after one year, down to ${ep14Eur(ep14N.india_prices[5]).replace(".00", "")} after five.`,
+      caption: `Drag through the claim-free years to five. A driver with a ${ep14Eur(ep14N.price).replace(".00", "")} gross premium pays ${ep14Eur(ep14N.india_prices[1]).replace(".00", "")} after one year, down to ${ep14Eur(ep14N.india_prices[5]).replace(".00", "")} after five.`,
       run: async (ctx) => {
         ep14s6State.slider.replaceChildren();
         ep14s6Show(0);
@@ -96,7 +96,7 @@ export const ep14Scene6 = {
         ],
       },
       run: async (ctx) => {
-        ep14s6State.india.forEach((g) => { g.style.opacity = "1"; });
+        ep14s6State.india.forEach((g) => ep14Set(g, 1));
         ep14s6State.pick.textContent = "";
         await sceneFadeIn(ctx, ep14s6State.uae, 600);
       },

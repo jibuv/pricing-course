@@ -187,7 +187,7 @@ def odds():
     import figures_ep08
     t = figures_ep08.logistic_trap()
     wrong = _r(t["p0"] * t["odds_ratio"], 3)
-    return {"p0": t["p0"], "odds0": t["odds0"], "odds_ratio": t["odds_ratio"], "odds1": t["odds1"], "p1": t["p1"],
+    return {"beta": t["beta"], "one_minus_p0": t["one_minus_p0"], "p0": t["p0"], "odds0": t["odds0"], "odds_ratio": t["odds_ratio"], "odds1": t["odds1"], "p1": t["p1"],
             "prob_ratio": t["prob_ratio"], "wrong": wrong, "over": _r(wrong / t["p1"] - 1, 3),
             "half_wrong": t["half"]["wrong"], "half_right": t["half"]["p_new"]}
 

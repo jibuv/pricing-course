@@ -19,9 +19,9 @@ const ep14gLoad = ep14Pc(ep14R.variable + ep14R.profit);
 
 const ep14d4State = { group: null, left: null, tag: null, card: null };
 const ep14d4Options = [
-  { id: "ontop", label: ep14Eur(ep14R.wrong_on_top), x: 50, y: 440, width: 280, height: 90 },
-  { id: "after", label: ep14Eur(ep14R.wrong_fixed_after), x: 350, y: 440, width: 280, height: 90 },
-  { id: "right", label: ep14Eur(ep14R.gross), x: 650, y: 440, width: 280, height: 90 },
+  { id: "ontop", label: ep14Eur(ep14R.wrong_on_top), x: 40, y: 440, width: 270, height: 90 },
+  { id: "after", label: ep14Eur(ep14R.wrong_fixed_after), x: 330, y: 440, width: 270, height: 90 },
+  { id: "right", label: ep14Eur(ep14R.gross), x: 620, y: 440, width: 270, height: 90 },
 ];
 const ep14d4Hints = {
   ontop: `That adds ${ep14gLoad} to ${ep14Eur(ep14R.top)}. Commission and profit are ${ep14gLoad} of the premium itself, so divide by ${ep14gPlr} instead.`,
@@ -30,8 +30,8 @@ const ep14d4Hints = {
 
 function ep14d4Setup(ctx) {
   ep14d4State.tag = ep14Tag(ctx, ctx.root, 5);
-  ep14d4State.card = motorCard(ctx, ctx.root, 60, 70, {
-    width: 870, title: "Rohan's loadings", tone: "premium", size: 27,
+  ep14d4State.card = motorCard(ctx, ctx.root, 40, 70, {
+    width: 850, title: "Rohan's loadings", tone: "premium", size: 27,
     lines: [`Pure premium ${ep14Eur(ep14R.pure)}`, `Fixed expense ${ep14Eur(ep14R.fixed)} per policy`, `Variable expense ${ep14Pc(ep14R.variable)}, profit ${ep14Pc(ep14R.profit)}, both of the premium`],
   }).group;
   ep14d4State.group = ctx.el("g", {});
@@ -67,7 +67,7 @@ export const ep14Decision4 = {
         ep14d4State.card.style.opacity = "0";
         const left = ep14d4State.left;
         left.replaceChildren();
-        sceneText(ctx, left, "Gross premium", 490, 110, { anchor: "middle", size: 36, tone: "premium" });
+        sceneText(ctx, left, "Gross premium", 470, 110, { anchor: "middle", size: 36, tone: "premium" });
         const rows = [
           ep14Row(ctx, left, [["G", "premium"], ["="], [`(${motorNum(ep14R.pure, 2)} + ${motorNum(ep14R.fixed, 0)})`, "cost"], ["÷"], [`(1 − ${motorDec(ep14R.variable, 2)} − ${motorDec(ep14R.profit, 2)})`]], 260, 34),
           ep14Row(ctx, left, [["="], [motorNum(ep14R.top, 2), "cost"], ["÷"], [ep14gPlr]], 360, 40),
@@ -91,8 +91,8 @@ const ep14s8Parts = [
 function ep14s8Setup(ctx) {
   ep14s8State.tag = ep14Tag(ctx, ctx.root, 8);
   ep14s8State.split = ctx.el("g", {});
-  sceneText(ctx, ep14s8State.split, `Where Rohan's ${ep14Eur(ep14R.gross)} goes`, 490, 110, { anchor: "middle", size: 34, tone: "premium" });
-  const scale = 860 / ep14R.gross;
+  sceneText(ctx, ep14s8State.split, `Where Rohan's ${ep14Eur(ep14R.gross)} goes`, 470, 110, { anchor: "middle", size: 34, tone: "premium" });
+  const scale = 840 / ep14R.gross;
   let x = 60;
   ep14s8Parts.forEach(([label, v, tone], i) => {
     const w = v * scale;
@@ -101,7 +101,7 @@ function ep14s8Setup(ctx) {
     sceneText(ctx, ep14s8State.split, label, 120, y, { size: 30, tone });
     sceneText(ctx, ep14s8State.split, ep14Eur(v), 600, y, { anchor: "end", size: 30 });
     const why = ["the pure premium", "per policy", `${ep14Pc(ep14R.variable)} of ${ep14Eur(ep14R.gross)}`, `${ep14Pc(ep14R.profit)} of ${ep14Eur(ep14R.gross)}`][i];
-    sceneText(ctx, ep14s8State.split, why, 630, y, { cls: "scene-small", tone: "muted" });
+    sceneText(ctx, ep14s8State.split, why, 620, y, { cls: "scene-small", tone: "muted" });
     x += w;
   });
   ep14s8State.split.style.opacity = "0";
