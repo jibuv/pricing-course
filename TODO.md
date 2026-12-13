@@ -29,11 +29,11 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 ### 1. Decisions and plan
 - [x] Unpack kit; build and tests pass (179 JS, 4 Python).
 - [x] Record owner decisions in COURSE-DESIGN.md Part 2; carry chat plan to `design/plan-from-chat.md`.
-- [ ] Owner approves SYLLABUS.md and this TODO.md.
-- [ ] Initialise a local git repository for the project.
+- [x] Owner approves SYLLABUS.md and this TODO.md.
+- [x] Initialise a local git repository for the project.
 
 ### 2. Course bible
-- [ ] `tools/bible/glm_fit.py`: stdlib Poisson, Gamma and logistic fits (IRLS) + Bailey; unit tests.
+- [x] `tools/bible/glm_fit.py`: stdlib Poisson, Gamma and logistic fits (IRLS) + Bailey; unit tests.
 - [ ] `tools/bible/tiny_book.py`: Tiny Motor Book and every figure from it; reconcile tests.
 - [ ] `tools/bible/small_book.py`: seeded claim-level simulation (5 factors, 4 perils); tests that fits recover the truth.
 - [ ] Wire both into `make_figures.py`; regenerate `figures.js`.
