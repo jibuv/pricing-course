@@ -1,0 +1,186 @@
+/* quiz_formats.css — the working areas: the figure entry laid over the stage,
+   option tabs, the ordering column, the table table, the lines of working and
+   the level chart. Sizes are stage units; the HTML entry sizes itself from the
+   stage's drawn width in its own inline styles. */
+
+/* ---------------------------------------------------------- figure entry */
+
+.quiz-entry {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  border-bottom: 4px solid var(--colour-amber);
+  border-radius: 0;
+  color: var(--colour-paper);
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding: 0 8px;
+  caret-color: var(--colour-amber);
+}
+
+.quiz-entry:focus-visible {
+  outline: 3px solid var(--colour-signal-white);
+  outline-offset: 4px;
+}
+
+.quiz-entry-cell {
+  border-bottom-width: 3px;
+  color: var(--colour-ink);
+  caret-color: var(--colour-ink);
+}
+
+.quiz-entry-locked {
+  border-bottom-color: rgba(251, 241, 220, 0.4);
+}
+
+.quiz-entry-cell.quiz-entry-locked {
+  border-bottom-color: rgba(20, 35, 43, 0.35);
+}
+
+.quiz-entry-right {
+  border-bottom-color: var(--colour-lime-gold);
+}
+
+.quiz-entry-wrong {
+  border-bottom-color: var(--colour-ember);
+}
+
+/* ------------------------------------------------------------- options */
+
+.quiz-option .quiz-tab-label {
+  font-size: 26px;
+}
+
+.quiz-option-marker {
+  fill: none;
+  stroke: var(--colour-ink);
+  stroke-width: 2.5;
+}
+
+.quiz-option-selected .quiz-tab-plate {
+  stroke: var(--colour-amber);
+  stroke-width: 5;
+}
+
+.quiz-option-selected .quiz-option-marker {
+  fill: var(--colour-amber);
+}
+
+.quiz-option-right .quiz-tab-plate {
+  stroke: var(--colour-lime-gold);
+  stroke-width: 6;
+}
+
+.quiz-option-wrong .quiz-tab-plate {
+  stroke: var(--colour-ember);
+  stroke-width: 5;
+}
+
+.quiz-option-faded {
+  opacity: 0.55;
+}
+
+/* -------------------------------------------------------------- ordering */
+
+.quiz-order-row {
+  transition: transform 180ms ease-out;
+}
+
+.quiz-order-held .quiz-tab-plate {
+  stroke: var(--colour-amber);
+  stroke-width: 5;
+}
+
+.quiz-order-position {
+  font-family: var(--font-figure);
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--colour-ink);
+  pointer-events: none;
+}
+
+.quiz-order-right-heading {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.quiz-order-right {
+  font-family: var(--font-caption);
+  font-size: 24px;
+}
+
+/* ------------------------------------------------------------ the table */
+
+.quiz-table-paper {
+  fill: var(--colour-paper);
+  stroke: #C9B992;
+  stroke-width: 2;
+}
+
+.quiz-table-rule {
+  stroke: rgba(20, 35, 43, 0.25);
+  stroke-width: 1.5;
+}
+
+.quiz-table-label {
+  font-family: var(--font-caption);
+  font-size: 30px;
+  fill: var(--colour-ink);
+}
+
+.quiz-table-value {
+  font-family: var(--font-figure);
+  font-size: 40px;
+  font-weight: 600;
+  fill: var(--colour-ink);
+}
+
+.quiz-table-right {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------ lines of working */
+
+.quiz-spot-row {
+  cursor: pointer;
+}
+
+.quiz-spot-plate {
+  fill: rgba(251, 241, 220, 0.1);
+  stroke: rgba(251, 241, 220, 0.35);
+  stroke-width: 1.5;
+}
+
+.quiz-spot-letter {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--colour-amber);
+}
+
+.quiz-spot-text {
+  font-family: var(--font-caption);
+  font-size: 27px;
+  fill: var(--colour-paper);
+}
+
+.quiz-spot-selected .quiz-spot-plate {
+  stroke: var(--colour-amber);
+  stroke-width: 4;
+}
+
+.quiz-spot-right .quiz-spot-plate {
+  stroke: var(--colour-lime-gold);
+  stroke-width: 5;
+}
+
+.quiz-spot-wrong .quiz-spot-plate {
+  stroke: var(--colour-ember);
+  stroke-width: 4;
+}
+
+/* The level chart's own styles live in quiz_chart.css. */

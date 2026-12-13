@@ -1,0 +1,13 @@
+/* scene.css — classes shared by every episode's scenes (content/shared/scene_draw.js). */
+
+.scene-label { font-family: var(--font-figure); font-size: 26px; fill: var(--colour-paper); font-variant-numeric: tabular-nums; }
+.scene-small { font-family: var(--font-figure); font-size: 22px; fill: var(--colour-paper); font-variant-numeric: tabular-nums; }
+.scene-big { font-family: var(--font-figure); font-size: 72px; fill: var(--colour-paper); font-variant-numeric: tabular-nums; }
+.scene-title { font-family: var(--font-caption); font-size: 56px; fill: var(--tone-prompt); }
+.scene-token { font-family: var(--font-token); font-size: 34px; fill: var(--tone-prompt); }
+.scene-pill-plate { fill: rgba(255, 244, 214, 0.08); stroke-width: 3; }
+.scene-pill-text { font-family: var(--font-token); }
+.scene-pill-dim > * { opacity: 0.45; }
+.scene-prob-track { fill: rgba(255, 255, 255, 0.07); }
+.scene-line { stroke: rgba(251, 241, 220, 0.45); stroke-width: 3; fill: none; }
+.scene-note { font-family: var(--font-figure); font-size: 20px; fill: var(--colour-paper); opacity: 0.75; }

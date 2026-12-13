@@ -1,0 +1,125 @@
+/* sheet.css — the cheat sheet: one sheet of paper on the deep water,
+   slightly tilted. The eight lines run down the left in the label font,
+   colour-keyed with the episode's meanings; the glossary down the right.
+   Print keeps just the sheet: white paper, black text, no stage bars. */
+
+.sheet-shadow {
+  fill: #04191D;
+  opacity: 0.4;
+}
+
+.sheet-paper {
+  fill: var(--colour-paper);
+  stroke: #C9B992;
+  stroke-width: 2;
+}
+
+.sheet-heading {
+  font-family: var(--font-caption);
+  font-size: 40px;
+  font-weight: 700;
+  fill: var(--colour-ink);
+}
+
+.sheet-rule {
+  stroke: rgba(20, 35, 43, 0.4);
+  stroke-width: 2;
+}
+
+.sheet-fold {
+  stroke: rgba(20, 35, 43, 0.18);
+  stroke-width: 1.5;
+}
+
+.sheet-line {
+  font-family: var(--font-figure);
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--colour-ink);
+}
+
+.sheet-note {
+  font-family: var(--font-figure);
+  font-size: 22px;
+  font-weight: 400;
+  fill: var(--colour-ink);
+  opacity: 0.8;
+}
+
+.sheet-term {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--colour-ink);
+}
+
+.sheet-definition {
+  font-family: var(--font-figure);
+  font-size: 22px;
+  fill: var(--colour-ink);
+}
+
+/* The episode's meanings, darkened where the paper needs the contrast:
+   teal, ember, plum, lime gold and amber, as the cheat-sheet lines use them. */
+.sheet-tone-teal { fill: #157070; }
+.sheet-tone-ember { fill: #C13A20; }
+.sheet-tone-plum { fill: #7A4390; }
+.sheet-tone-lime { fill: #77801F; }
+.sheet-tone-amber { fill: #A66A10; }
+
+/* ------------------------------------------------------------------ print */
+
+@media print {
+  html,
+  body,
+  #app {
+    background: #FFFFFF !important;
+    overflow: visible;
+  }
+
+  #app > svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .stage-backdrop,
+  .stage-layer-shelf,
+  .stage-layers,
+  .freeze-frame,
+  .sheet-shadow,
+  .quiz-tab {
+    display: none !important;
+  }
+
+  .sheet-screen > rect {
+    fill: #FFFFFF !important;
+  }
+
+  .sheet-tilt {
+    transform: none;
+  }
+
+  .sheet-paper {
+    fill: #FFFFFF;
+    stroke: #000000;
+  }
+
+  .sheet-heading,
+  .sheet-line,
+  .sheet-note,
+  .sheet-term,
+  .sheet-definition,
+  .sheet-tone-teal,
+  .sheet-tone-ember,
+  .sheet-tone-plum,
+  .sheet-tone-lime,
+  .sheet-tone-amber {
+    fill: #000000 !important;
+    opacity: 1;
+  }
+
+  .sheet-rule,
+  .sheet-fold {
+    stroke: #000000;
+  }
+}

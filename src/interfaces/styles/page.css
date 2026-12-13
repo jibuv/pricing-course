@@ -1,0 +1,95 @@
+/* page.css — the HTML reading pages laid over the stage (glossary, guides, hubs, results). */
+
+.page-layer {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--colour-deep-water, #14213d);
+  color: var(--colour-paper, #fbf1dc);
+  z-index: 20;
+}
+
+.page-layer[data-world="lab"] { --colour-deep-water: #233A2E; }
+.page-layer[data-world="forum"] { --colour-deep-water: #3A2340; }
+.page-layer[data-world="index"] { --colour-deep-water: #1E2B44; }
+.page-layer[data-world="results"] { --colour-deep-water: #22303C; }
+
+.page-body {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 32px 96px;
+  font-family: var(--font-figure, system-ui, sans-serif);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.page-back { color: #7FE7FF; text-decoration: none; font-size: 17px; }
+.page-back:hover, .page-back:focus-visible { text-decoration: underline; }
+.page-kicker { margin: 28px 0 0; color: #FFC23D; letter-spacing: 0.06em; font-size: 16px; text-transform: uppercase; }
+.page-title { margin: 6px 0 24px; font-family: var(--font-caption, Georgia, serif); font-weight: 400; font-size: 46px; line-height: 1.15; }
+.page-body h2 { font-family: var(--font-caption, Georgia, serif); font-weight: 400; font-size: 30px; margin: 40px 0 12px; }
+.page-body a { color: #7FE7FF; }
+.page-muted { opacity: 0.7; font-size: 16px; }
+
+.page-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 0; list-style: none; }
+.page-card {
+  display: block; padding: 20px 22px; border-radius: 16px; text-decoration: none;
+  background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.14);
+}
+.page-card:hover, .page-card:focus-visible { border-color: #FFC23D; background: rgba(255, 255, 255, 0.1); outline: none; }
+.page-card-kicker { display: block; color: #FFC23D; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+.page-card-title { display: block; font-size: 22px; margin: 4px 0 6px; color: #FBF1DC; }
+.page-card-blurb { display: block; font-size: 16px; opacity: 0.8; }
+.page-card-mark { display: block; margin-top: 10px; font-size: 14px; color: #3DDBB5; }
+
+.page-steps { padding-left: 1.4em; }
+.page-steps li { margin: 8px 0; }
+.page-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; white-space: pre-wrap;
+  background: rgba(0, 0, 0, 0.35); padding: 14px 18px; border-radius: 10px; overflow-x: auto;
+}
+.page-expect { border-left: 4px solid #3DDBB5; padding: 6px 16px; background: rgba(61, 219, 181, 0.08); }
+.page-note { border-left: 4px solid #FFC23D; padding: 6px 16px; background: rgba(255, 194, 61, 0.08); }
+
+.glossary-search {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 22px; padding: 12px 16px; margin: 6px 0 4px;
+  border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.25); color: inherit;
+}
+.glossary-search:focus { outline: none; border-color: #FFC23D; }
+.glossary-list { margin: 18px 0 0; }
+.glossary-term { font-size: 22px; color: #FFC23D; margin-top: 22px; }
+.glossary-aliases { font-size: 16px; color: #FBF1DC; opacity: 0.7; }
+.glossary-definition { margin: 4px 0 0; }
+.glossary-episode { display: block; font-size: 16px; margin-top: 2px; }
+
+.results-review { padding: 18px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); }
+.results-button {
+  display: inline-block; margin-top: 4px; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+  background: #FFC23D; color: #1B1B1B !important; font-weight: 600;
+}
+.results-button:focus-visible { outline: 3px solid #FBF1DC; outline-offset: 3px; }
+.results-weak { padding-left: 1.2em; }
+.results-weak li { margin: 6px 0; }
+.results-weak-name { color: #FFC23D; }
+.results-weak-count { opacity: 0.8; }
+.results-table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.results-table th { text-align: left; font-weight: 500; opacity: 0.7; padding: 6px 8px; }
+.results-table td { padding: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.results-label { opacity: 0.7; white-space: nowrap; }
+.results-best { white-space: nowrap; }
+.results-bar { display: inline-block; width: 120px; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); vertical-align: middle; overflow: hidden; }
+.results-bar-fill { display: block; height: 100%; background: #FFC23D; }
+.results-pass { background: #3DDBB5; }
+
+/* The spaced-review sitting draws on the stage, in its own slate world. */
+[data-world="results"] {
+  --colour-deep-water: #22303C;
+  --colour-teal: #7FE7FF;
+  --colour-amber: #FFC23D;
+  --colour-ember: #FF4F6D;
+  --colour-plum: #FF8FB1;
+  --colour-lime-gold: #C8F25A;
+}
+
+/* Cards are links, but read as cards: beat `.page-body a`. */
+.page-body a.page-card { color: inherit; }

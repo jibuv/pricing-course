@@ -1,0 +1,66 @@
+/* player.css — the caption layer: subtitles over the stage, lower third, left
+   aligned, two lines at most, on a soft dark gradient that fades out upwards.
+   Captions are HTML over the SVG, so they are sized from the stage's own drawn
+   width rather than the window: on a tall screen the stage is letterboxed, and
+   a caption in the black bar is a caption nobody reads.
+   The text sits above the film controls' bar (56 stage units at the bottom),
+   so the bottom padding is 92 units: the caption never sits on the ticks. */
+
+.caption {
+  /* The stage's drawn box, centred in the window, in CSS units. */
+  --stage-drawn-width: min(100vw, 177.7778vh);
+  --stage-drawn-height: min(100vh, 56.25vw);
+  --caption-unit: calc(var(--stage-drawn-width) / 1600);
+
+  position: absolute;
+  left: calc((100vw - var(--stage-drawn-width)) / 2);
+  right: calc((100vw - var(--stage-drawn-width)) / 2);
+  bottom: calc((100vh - var(--stage-drawn-height)) / 2);
+  width: var(--stage-drawn-width);
+  padding: calc(20 * var(--caption-unit)) calc(80 * var(--caption-unit))
+    calc(92 * var(--caption-unit));
+  background: linear-gradient(
+    to top,
+    rgba(6, 16, 20, 0.88) 0%,
+    rgba(6, 16, 20, 0.58) 46%,
+    rgba(6, 16, 20, 0) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* One caption, two lines at most. */
+.caption-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  max-width: calc(1240 * var(--caption-unit));
+  font-family: var(--font-caption);
+  font-size: calc(34 * var(--caption-unit));
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--colour-paper);
+  text-shadow: 0 2px 14px rgba(6, 16, 20, 0.8);
+}
+
+/* The short cross-fade between one caption and the next. */
+.caption-hidden {
+  opacity: 0;
+}
+
+.caption-in {
+  opacity: 1;
+}
+
+/* A hint replaces the caption for a few seconds: same place, warmer voice. */
+.caption-hint .caption-line {
+  color: var(--colour-amber);
+}
+
+/* While the film is paused the picture cools, so the pause is felt. */
+#app[data-paused="true"] > svg {
+  filter: saturate(0.72) brightness(0.94);
+}

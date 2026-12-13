@@ -1,0 +1,162 @@
+/* quiz.css — the finale on the stage: opening card, question frame, pips,
+   prompt and feedback, and the paper tabs every choice is taken through.
+   Sizes are stage units on the 1600 x 900 drawing. Token colours are set here,
+   in CSS, never as SVG presentation attributes. */
+
+.quiz-kicker {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: var(--colour-paper);
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------ opening card */
+
+.quiz-opening-heading {
+  font-family: var(--font-caption);
+  font-size: 96px;
+  fill: var(--colour-paper);
+}
+
+.quiz-opening-line {
+  font-family: var(--font-caption);
+  font-size: 32px;
+  font-style: italic;
+  fill: var(--colour-paper);
+  opacity: 0.85;
+}
+
+/* -------------------------------------------------------------- paper tabs */
+
+.quiz-tab {
+  cursor: pointer;
+}
+
+.quiz-tab[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.quiz-tab-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.quiz-tab-shadow {
+  fill: #04191D;
+  opacity: 0.35;
+}
+
+.quiz-tab-plate {
+  fill: var(--colour-paper);
+  stroke: #C9B992;
+  stroke-width: 2;
+  transition: stroke 160ms ease;
+}
+
+.quiz-tab:hover .quiz-tab-plate,
+.quiz-tab:focus-visible .quiz-tab-plate {
+  stroke: var(--colour-signal-white);
+  stroke-width: 4;
+}
+
+.quiz-tab[aria-disabled="true"]:hover .quiz-tab-plate {
+  stroke: #C9B992;
+  stroke-width: 2;
+}
+
+.quiz-tab-label {
+  font-family: var(--font-caption);
+  font-size: 30px;
+  fill: var(--colour-ink);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------- question frame */
+
+.quiz-pip {
+  fill: none;
+  stroke: var(--colour-paper);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+.quiz-pip-current {
+  fill: var(--colour-signal-white);
+  stroke: var(--colour-signal-white);
+  opacity: 1;
+}
+
+.quiz-pip-right {
+  fill: var(--colour-lime-gold);
+  stroke: var(--colour-lime-gold);
+  opacity: 1;
+}
+
+.quiz-pip-wrong {
+  fill: var(--colour-ember);
+  stroke: var(--colour-ember);
+  opacity: 1;
+}
+
+.quiz-concept {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  fill: var(--colour-amber);
+}
+
+.quiz-prompt {
+  font-family: var(--font-caption);
+  font-size: 36px;
+  fill: var(--colour-paper);
+}
+
+.quiz-feedback {
+  font-family: var(--font-caption);
+  font-size: 26px;
+  fill: var(--colour-paper);
+}
+
+.quiz-area-label {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  fill: var(--colour-paper);
+  opacity: 0.8;
+}
+
+/* The corrections shown only after locking in: hidden until the frame is
+   marked locked, then lime gold. */
+.quiz-after-lock {
+  fill: var(--colour-lime-gold);
+  visibility: hidden;
+}
+
+.quiz-frame-locked .quiz-after-lock {
+  visibility: visible;
+}
+
+.quiz-unit {
+  font-family: var(--font-figure);
+  font-size: 48px;
+  fill: var(--colour-paper);
+}
+
+.quiz-right-figure {
+  font-family: var(--font-figure);
+  font-size: 44px;
+  font-weight: 600;
+}
+.quiz-source text {
+  font-family: var(--font-figure);
+  font-size: 22px;
+  fill: var(--colour-teal);
+  text-decoration: underline;
+}
+
+.quiz-source:focus-visible text {
+  outline: 3px solid var(--colour-amber);
+}

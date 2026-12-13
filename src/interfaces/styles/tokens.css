@@ -1,0 +1,35 @@
+/* tokens.css — colour and type tokens for the whole course.
+   The course frame lives on :root; each episode's colour world lives on its
+   own [data-world="..."] rule. The demo episode's world is "demo". A course
+   adds one rule per world, with the same token names. */
+
+:root {
+  /* Course frame */
+  --colour-ink: #14232B;           /* bars above and below the stage, shelf shadows */
+  --colour-paper: #FBF1DC;         /* caption text on dark, paper objects */
+  --colour-signal-white: #FFFDF7;  /* freeze-frame line, focus rings */
+
+  /* Type: system fonts only */
+  --font-caption: Georgia, "Times New Roman", serif;
+  --font-figure: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale on the 1600-unit stage */
+  --type-caption: 40px;
+  --type-label: 26px;
+  --type-figure-large: 72px;
+  --type-episode-title: 96px;
+
+  /* Stage geometry */
+  --stage-width: 1600px;
+  --stage-height: 900px;
+}
+
+/* Demo colour world: deep water, warm amber and teal. */
+[data-world="demo"] {
+  --colour-deep-water: #0E4A52;  /* stage background */
+  --colour-teal: #1F9A9A;        /* the first quantity in a sentence */
+  --colour-amber: #F4A63A;       /* the square, glow, highlights */
+  --colour-ember: #E0492C;       /* a warning or a wrong answer */
+  --colour-plum: #8A4FA0;        /* a third colour for a third quantity */
+  --colour-lime-gold: #C8D85A;   /* a correct answer */
+}

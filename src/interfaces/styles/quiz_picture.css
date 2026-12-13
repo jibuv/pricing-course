@@ -1,0 +1,12 @@
+/* quiz_picture.css — the optional picture beside a quiz question. */
+
+.quiz-pic-panel { fill: rgba(251, 241, 220, 0.06); stroke: rgba(251, 241, 220, 0.16); stroke-width: 2; }
+.quiz-pic-title { font-family: var(--font-figure); font-size: 22px; font-weight: 600; fill: var(--colour-amber); letter-spacing: 0.03em; }
+.quiz-pic-label { font-family: var(--font-figure); font-size: 21px; fill: var(--colour-paper); opacity: 0.85; }
+.quiz-pic-value { font-family: var(--font-figure); font-size: 22px; fill: var(--colour-paper); }
+.quiz-pic-head { font-family: var(--font-figure); font-size: 20px; font-weight: 600; fill: var(--colour-amber); }
+.quiz-pic-cell-value { font-family: var(--font-figure); font-size: 22px; font-weight: 600; fill: #14213D; }
+.quiz-pic-track { fill: rgba(251, 241, 220, 0.1); }
+.quiz-pic-axis, .quiz-pic-rule { stroke: rgba(251, 241, 220, 0.6); stroke-width: 3; }
+.quiz-pic-tick { stroke: var(--tone-blade); stroke-width: 2; }
+.quiz-pic-mark { stroke: #14213D; stroke-width: 2; }

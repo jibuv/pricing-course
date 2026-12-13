@@ -1,0 +1,52 @@
+/* shelf_progress.css — what progress leaves on the shelf: the amber ribbon
+   bookmark, the ember "Passed" stamp on a spine, the export and import controls
+   on the plank, and the bad-import line. Sizes are stage units. */
+
+.shelf-ribbon {
+  fill: var(--colour-amber);
+  stroke: #14232B;
+  stroke-width: 1.5;
+}
+
+.shelf-stamp-ring {
+  fill: rgba(20, 35, 43, 0.35);
+  stroke: var(--colour-ember);
+  stroke-width: 4;
+}
+
+.shelf-stamp-word {
+  font-family: var(--font-caption);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--colour-ember);
+}
+
+.shelf-stamp-score {
+  font-family: var(--font-figure);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-paper);
+}
+
+/* The two small text controls at the far right of the plank. */
+.shelf-action {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  font-weight: 500;
+  fill: var(--colour-paper);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.shelf-action:hover,
+.shelf-action:focus-visible {
+  opacity: 1;
+}
+
+.shelf-action-error {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  fill: var(--colour-ember);
+}

@@ -1,0 +1,285 @@
+/* chrome.css — the film controls: HTML over the stage, sized from the stage's
+   drawn width so they sit on the picture at any window size. The bar lies
+   along the bottom edge under the caption; nothing sits at the top. */
+.chrome {
+  --stage-drawn-width: min(100vw, 177.7778vh);
+  --stage-drawn-height: min(100vh, 56.25vw);
+  --chrome-unit: calc(var(--stage-drawn-width) / 1600);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-figure);
+  color: var(--colour-paper);
+}
+
+/* --------------------------------------------------------------- the bar */
+.chrome-bar {
+  position: absolute;
+  left: calc((100vw - var(--stage-drawn-width)) / 2);
+  width: var(--stage-drawn-width);
+  bottom: calc((100vh - var(--stage-drawn-height)) / 2);
+  height: calc(56 * var(--chrome-unit));
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--chrome-unit));
+  padding: 0 calc(40 * var(--chrome-unit));
+  background: linear-gradient(to top, rgba(6, 16, 20, 0.75), rgba(6, 16, 20, 0));
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 400ms ease;
+}
+
+.chrome-hidden {
+  opacity: 0;
+}
+
+.chrome-bar.chrome-hidden {
+  pointer-events: none;
+}
+
+/* Paused, focused or acting: the controls stay whatever the timer says. */
+#app[data-paused="true"] .chrome-bar,
+#app[data-interacting="true"] .chrome-bar,
+.chrome-bar:focus-within,
+.chrome-bar:hover,
+.chrome-stepping .chrome-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------- ticks */
+.chrome-ticks {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--chrome-unit));
+  flex: 1;
+  height: 100%;
+}
+
+.chrome-tick {
+  position: relative;
+  width: calc(34 * var(--chrome-unit));
+  height: calc(4 * var(--chrome-unit));
+  border-radius: 2px;
+  background: var(--colour-paper);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.chrome-tick:hover,
+.chrome-tick:focus-visible {
+  opacity: 0.8;
+}
+
+.chrome-tick-current {
+  width: calc(56 * var(--chrome-unit));
+  opacity: 1;
+}
+
+/* Decision points are small diamonds. */
+.chrome-tick-decision {
+  width: calc(12 * var(--chrome-unit));
+  height: calc(12 * var(--chrome-unit));
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.chrome-tick-decision.chrome-tick-current {
+  width: calc(16 * var(--chrome-unit));
+  height: calc(16 * var(--chrome-unit));
+}
+
+/* The scene title on hover or focus, above the tick. */
+.chrome-tick::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(22 * var(--chrome-unit));
+  white-space: nowrap;
+  font-size: calc(20 * var(--chrome-unit));
+  padding: calc(4 * var(--chrome-unit)) calc(10 * var(--chrome-unit));
+  background: rgba(6, 16, 20, 0.9);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+.chrome-tick-decision::after {
+  transform: rotate(-45deg);
+  transform-origin: left bottom;
+}
+
+.chrome-tick:hover::after,
+.chrome-tick:focus-visible::after {
+  opacity: 1;
+}
+
+/* -------------------------------------------------------------- buttons */
+
+.chrome-buttons {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--chrome-unit));
+}
+
+.chrome-button {
+  position: relative;
+  width: calc(44 * var(--chrome-unit));
+  height: calc(44 * var(--chrome-unit));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--colour-paper);
+  transition: background 160ms ease;
+}
+
+.chrome-button:hover,
+.chrome-button:focus-visible {
+  background: rgba(251, 241, 220, 0.14);
+}
+
+.chrome-icon {
+  width: calc(24 * var(--chrome-unit));
+  height: calc(24 * var(--chrome-unit));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chrome-button-on {
+  color: var(--colour-amber);
+}
+
+.chrome-tip {
+  position: absolute;
+  bottom: calc(52 * var(--chrome-unit));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: calc(20 * var(--chrome-unit));
+  padding: calc(4 * var(--chrome-unit)) calc(10 * var(--chrome-unit));
+  background: rgba(6, 16, 20, 0.9);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.chrome-button:hover .chrome-tip,
+.chrome-button:focus-visible .chrome-tip {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ where we are */
+.chrome-where {
+  display: flex;
+  align-items: baseline;
+  gap: calc(12 * var(--chrome-unit));
+  max-width: calc(380 * var(--chrome-unit));
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.chrome-page {
+  font-size: calc(20 * var(--chrome-unit));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: calc(3 * var(--chrome-unit)) calc(10 * var(--chrome-unit));
+  border-radius: 999px;
+  background: rgba(251, 241, 220, 0.14);
+}
+
+.chrome-scene {
+  font-family: var(--font-caption);
+  font-size: calc(20 * var(--chrome-unit));
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* In step mode the film waits for the learner: the play button means nothing there. */
+.chrome-stepping .chrome-pause { display: none; }
+
+/* A finished page waiting for →: the next button glows. */
+.chrome-next-waiting {
+  background: var(--colour-amber);
+  color: #14110a;
+  animation: chrome-nudge 1.6s ease-in-out infinite;
+}
+.chrome-next-waiting:hover, .chrome-next-waiting:focus-visible { background: var(--colour-amber); }
+
+@keyframes chrome-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(calc(4 * var(--chrome-unit))); }
+}
+
+#app[data-reduced-motion="true"] .chrome-next-waiting { animation: none; }
+
+/* --------------------------------------------------------------- More info */
+.chrome-info-button:disabled { opacity: 0.3; cursor: default; }
+.chrome-info-available { color: var(--colour-teal); }
+
+.chrome-info {
+  position: absolute;
+  right: calc((100vw - var(--stage-drawn-width)) / 2 + 32 * var(--chrome-unit));
+  top: calc((100vh - var(--stage-drawn-height)) / 2 + 32 * var(--chrome-unit));
+  width: calc(540 * var(--chrome-unit));
+  max-height: calc(720 * var(--chrome-unit));
+  display: flex;
+  flex-direction: column;
+  padding: calc(28 * var(--chrome-unit)) calc(32 * var(--chrome-unit));
+  border-radius: calc(20 * var(--chrome-unit));
+  background: rgba(10, 18, 26, 0.95);
+  border: 2px solid rgba(127, 231, 255, 0.5);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.chrome-info-hidden { display: none; }
+
+.chrome-info-title {
+  margin: 0 0 calc(12 * var(--chrome-unit));
+  font-family: var(--font-caption);
+  font-weight: 400;
+  font-size: calc(32 * var(--chrome-unit));
+  color: var(--colour-amber);
+}
+
+.chrome-info-body {
+  overflow-y: auto;
+  font-size: calc(21 * var(--chrome-unit));
+  line-height: 1.55;
+}
+
+.chrome-info-body p { margin: 0 0 calc(14 * var(--chrome-unit)); white-space: pre-line; }
+
+.chrome-info-left {
+  right: auto;
+  left: calc((100vw - var(--stage-drawn-width)) / 2 + 32 * var(--chrome-unit));
+}
+
+.chrome-info-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(10 * var(--chrome-unit));
+}
+
+.chrome-info-close, .chrome-info-swap {
+  margin-top: calc(10 * var(--chrome-unit));
+  font: inherit;
+  font-size: calc(18 * var(--chrome-unit));
+  padding: calc(8 * var(--chrome-unit)) calc(18 * var(--chrome-unit));
+  border-radius: 999px;
+  border: 1px solid rgba(251, 241, 220, 0.4);
+  background: transparent;
+  color: var(--colour-paper);
+  cursor: pointer;
+}
+
+.chrome-info-close:hover, .chrome-info-close:focus-visible, .chrome-info-swap:hover, .chrome-info-swap:focus-visible { background: rgba(251, 241, 220, 0.14); outline: none; }

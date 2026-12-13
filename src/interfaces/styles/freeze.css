@@ -1,0 +1,173 @@
+/* freeze.css — the decision-point look: the picture stops, a signal white
+   frame line draws itself just inside the stage edge, a "Your call" tag sits
+   top right, and whatever the scene marks `freeze-backdrop` cools and dims so
+   the learner's controls stand out in full colour. */
+
+/* The frame is HTML over the stage, sized from its drawn box, so the line is
+   exactly 6 stage units on any window. */
+.freeze-frame {
+  --stage-drawn-width: min(100vw, 177.7778vh);
+  --stage-drawn-height: min(100vh, 56.25vw);
+  --freeze-unit: calc(var(--stage-drawn-width) / 1600);
+  position: absolute;
+  left: calc((100vw - var(--stage-drawn-width)) / 2 + 8 * var(--freeze-unit));
+  top: calc((100vh - var(--stage-drawn-height)) / 2 + 8 * var(--freeze-unit));
+  width: calc(var(--stage-drawn-width) - 16 * var(--freeze-unit));
+  height: calc(var(--stage-drawn-height) - 16 * var(--freeze-unit));
+  border: calc(6 * var(--freeze-unit)) solid var(--colour-signal-white);
+  pointer-events: none;
+  opacity: 0;
+  display: none;
+}
+
+#app[data-freeze="true"] .freeze-frame {
+  display: block;
+  opacity: 1;
+  /* `backwards` holds the first keyframe only while it runs: once drawn, the
+     line stays a plain border with no clip left on it. */
+  animation: freeze-draw 500ms ease-out backwards;
+}
+
+/* The line draws itself clockwise from the top-left corner. Each keyframe is
+   one polygon that walks out along the top, down the right, back along the
+   bottom and up the left, then returns along the inner edge; the corner
+   points between keep the polygon simple so the shapes can interpolate. */
+@keyframes freeze-draw {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+  25% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 100% 0, 100% 0, 100% 0, 100% 0, 100% 0, 100% 0, 6px 6px, 0 6px);
+  }
+  50% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, calc(100% - 6px) 100%, calc(100% - 6px) 6px, 6px 6px, 0 6px);
+  }
+  75% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 0 100%, 0 100%, 0 calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 6px, 6px 6px);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 6px 6px, 6px 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 6px, 6px 6px);
+  }
+}
+
+.freeze-tag {
+  position: absolute;
+  right: calc(28 * var(--freeze-unit));
+  top: calc(24 * var(--freeze-unit));
+  font-family: var(--font-figure);
+  font-size: calc(26 * var(--freeze-unit));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--colour-ink);
+  background: var(--colour-signal-white);
+  padding: calc(6 * var(--freeze-unit)) calc(16 * var(--freeze-unit));
+  border-radius: calc(6 * var(--freeze-unit));
+}
+
+/* The scene's own backdrop, cooled. */
+#app[data-freeze="true"] .freeze-backdrop {
+  filter: saturate(0.45) brightness(0.8);
+  transition: filter 400ms ease;
+}
+
+/* Reduced motion: the frame is simply there. */
+#app[data-reduced-motion="true"] .freeze-frame {
+  animation: none;
+}
+
+/* ------------------------------------------------------------ end card */
+
+.end-card-heading {
+  font-family: var(--font-caption);
+  font-size: 64px;
+  fill: var(--colour-paper);
+}
+
+.end-card-title {
+  font-family: var(--font-caption);
+  font-size: 40px;
+  font-style: italic;
+  fill: var(--colour-paper);
+  opacity: 0.85;
+}
+
+.end-card-tab {
+  cursor: pointer;
+}
+
+.end-card-lift,
+.widget-choice-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.end-card-tab-shadow,
+.widget-choice-shadow {
+  fill: #04191D;
+  opacity: 0.35;
+}
+
+.end-card-tab-plate,
+.widget-choice-plate {
+  fill: var(--colour-paper);
+  stroke: #C9B992;
+  stroke-width: 2;
+  transition: stroke 160ms ease;
+}
+
+.end-card-tab:hover .end-card-tab-plate,
+.end-card-tab:focus-visible .end-card-tab-plate {
+  stroke: var(--colour-signal-white);
+  stroke-width: 4;
+}
+
+.end-card-tab-label,
+.widget-choice-label {
+  font-family: var(--font-caption);
+  font-size: 34px;
+  fill: var(--colour-ink);
+}
+
+/* --------------------------------------------------------- placeholder */
+
+.placeholder-kicker {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  fill: var(--colour-paper);
+  opacity: 0.75;
+}
+
+.placeholder-heading {
+  font-family: var(--font-caption);
+  font-size: 64px;
+  fill: var(--colour-paper);
+}
+
+.placeholder-line {
+  font-family: var(--font-caption);
+  font-size: 32px;
+  fill: var(--colour-paper);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------- the bench */
+
+.bench-heading {
+  font-family: var(--font-caption);
+  font-size: 44px;
+  fill: var(--colour-paper);
+}
+
+.bench-label {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 600;
+  fill: var(--colour-paper);
+}
+
+.bench-value {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-amber);
+}

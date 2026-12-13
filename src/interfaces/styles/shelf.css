@@ -1,0 +1,99 @@
+/* shelf.css — the shelf: the room, the headings, the hover line and
+   every part of an episode's spine. Sizes are stage units on the 1600 x 900
+   drawing, so `font-size: 56px` means 56 of those units.
+   Colours that come from a token are set here, in CSS, never as an SVG
+   presentation attribute: `fill="var(--…)"` is not resolved by every browser. */
+
+/* The dim records room: ink, lit from the upper left by the lamp the
+   shelf draws as a gradient. */
+.shelf-wall {
+  fill: var(--colour-ink);
+}
+
+/* Top left: the small label, then the two lines of the cold open. */
+.shelf-kicker {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: var(--colour-paper);
+  opacity: 0.7;
+}
+
+.shelf-heading {
+  font-family: var(--font-caption);
+  font-size: 56px;
+  font-weight: 400;
+  fill: var(--colour-paper);
+}
+
+/* The line that names a file on hover or focus, above the row. */
+.shelf-hover {
+  font-family: var(--font-caption);
+  font-size: 34px;
+  font-weight: 400;
+  fill: var(--colour-paper);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* The row of files: nothing of its own to paint. */
+.shelf-row {
+  fill: none;
+}
+
+/* One spine. Sealed spines sit at 45% so episode 1 is the only one that reads as
+   ready; the available file is at full colour under the lamp. */
+.shelf-file {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.shelf-file[data-available="true"] {
+  cursor: pointer;
+  opacity: 1;
+  filter: drop-shadow(0 0 18px rgba(244, 166, 58, 0.28));
+}
+
+/* The soft shadow a file casts on the plank. */
+.shelf-file-shadow {
+  fill: #0B171D;
+  opacity: 0.5;
+}
+
+/* The lamp's sheen down the left edge of the board. */
+.shelf-file-sheen {
+  fill: #FFFDF7;
+  opacity: 0.07;
+}
+
+/* The group that rises on hover: it never carries a fill of its own. */
+.shelf-file-lift {
+  fill: none;
+  transition: transform 200ms ease-out;
+}
+
+/* The episode number on the paper plate. */
+.shelf-file-number {
+  font-family: var(--font-figure);
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--colour-ink);
+}
+
+/* The title running up the spine. Its size is set per file, in stage units, so
+   that it fits between the seal and the finger hole. */
+.shelf-file-title {
+  font-family: var(--font-caption);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* The paper strip across a sealed file, just under the number plate. */
+.shelf-file-seal {
+  font-family: var(--font-figure);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: var(--colour-ink);
+}

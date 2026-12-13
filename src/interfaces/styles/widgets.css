@@ -1,0 +1,96 @@
+/* widgets.css — the drag-to-slot pieces: the dashed slot the learner aims at
+   and the paper token the learner carries. Both take their own colour
+   from the scene, through the `style` attribute, because tokens as SVG
+   presentation attributes are not resolved by every browser. */
+
+/* ------------------------------------------------------------ the slot */
+
+.drag-slot {
+  fill: none;
+  cursor: default;
+}
+
+.drag-slot-plate {
+  stroke-width: 3;
+  stroke-dasharray: 14 10;
+  stroke-linejoin: round;
+  transition: stroke-width 200ms ease;
+}
+
+.drag-slot-label {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 500;
+  fill: var(--colour-paper);
+}
+
+/* Once something belongs here the outline is solid and the slot is tinted. */
+.drag-slot-filled .drag-slot-plate {
+  stroke-dasharray: none;
+  stroke-width: 4;
+}
+
+.drag-slot-filled .drag-slot-label {
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------- the token */
+
+.drag-token {
+  fill: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-token-lift {
+  fill: none;
+}
+
+.drag-token-shadow {
+  fill: #04191D;
+  opacity: 0.4;
+}
+
+.drag-token-pill {
+  fill: var(--colour-paper);
+  stroke: #C9B992;
+  stroke-width: 2;
+}
+
+.drag-token-label {
+  font-family: var(--font-figure);
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-ink);
+}
+
+/* Carried: lifted off the picture and ready to drop. */
+.drag-token-held .drag-token-pill,
+.drag-token-dragging .drag-token-pill {
+  stroke: var(--colour-signal-white);
+  stroke-width: 3;
+}
+
+.drag-token-dragging {
+  cursor: grabbing;
+}
+
+.drag-token-dragging .drag-token-shadow {
+  opacity: 0.55;
+}
+
+/* Placed: it now belongs to its slot and can no longer be picked up. */
+.drag-token-settled {
+  cursor: default;
+}
+
+.drag-token-settled .drag-token-shadow {
+  opacity: 0.18;
+}
+
+.drag-token-settled .drag-token-pill {
+  fill: #FFF8E6;
+  stroke: var(--colour-lime-gold);
+  stroke-width: 3;
+}

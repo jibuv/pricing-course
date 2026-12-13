@@ -1,0 +1,208 @@
+/* widgets_range.css — the slider, dial, marker and choice widgets. Sizes are
+   stage units on the 1600 x 900 drawing. Colours come from tokens here or
+   through the `style` attribute, never as SVG presentation attributes. */
+
+/* --------------------------------------------------------- shared parts */
+.widget-track {
+  stroke: var(--colour-paper);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.widget-stop-tick {
+  stroke: var(--colour-paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.widget-stop-reached {
+  stroke: var(--colour-amber);
+  opacity: 1;
+}
+
+.widget-stop-label {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  fill: var(--colour-paper);
+  opacity: 0.85;
+}
+
+.widget-focus-ring {
+  fill: none;
+  stroke: var(--colour-signal-white);
+  stroke-width: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.widget-focus-on {
+  opacity: 1;
+}
+
+.widget-dragging {
+  cursor: grabbing;
+}
+
+/* ------------------------------------------------------------- slider */
+.widget-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.widget-handle-disc {
+  fill: var(--colour-amber);
+  stroke: var(--colour-ink);
+  stroke-width: 3;
+}
+
+.widget-handle-dot {
+  fill: var(--colour-ink);
+}
+
+.widget-bubble-plate {
+  fill: var(--colour-paper);
+}
+
+.widget-bubble-text {
+  font-family: var(--font-figure);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-ink);
+}
+
+/* --------------------------------------------------------------- dial */
+
+.widget-dial-face {
+  cursor: grab;
+  touch-action: none;
+}
+
+.widget-dial-plate {
+  fill: var(--colour-ink);
+  fill-opacity: 0.55;
+  stroke: var(--colour-paper);
+  stroke-width: 2;
+  stroke-opacity: 0.4;
+}
+
+.widget-dial-arc {
+  fill: none;
+  stroke: var(--colour-teal);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.widget-dial-tick {
+  stroke: var(--colour-paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.widget-dial-pointer {
+  stroke: var(--colour-amber);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.widget-dial-knob {
+  fill: var(--colour-amber);
+  stroke: var(--colour-ink);
+  stroke-width: 3;
+}
+
+.widget-dial-hub {
+  fill: var(--colour-paper);
+}
+
+.widget-dial-value {
+  font-family: var(--font-figure);
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-paper);
+}
+
+/* ------------------------------------------------------------- marker */
+
+.widget-marker-pin {
+  cursor: grab;
+  touch-action: none;
+}
+
+.widget-marker-body {
+  fill: var(--colour-amber);
+  stroke: var(--colour-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.widget-marker-dot {
+  fill: var(--colour-ink);
+}
+
+.widget-set-pill {
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.widget-set-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.widget-set-plate {
+  fill: var(--colour-signal-white);
+}
+
+.widget-set-pill:focus-visible .widget-set-plate {
+  stroke: var(--colour-amber);
+  stroke-width: 4;
+}
+
+.widget-set-done .widget-set-plate {
+  fill: var(--colour-lime-gold);
+}
+
+.widget-set-text {
+  font-family: var(--font-figure);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--colour-ink);
+}
+
+/* ------------------------------------------------------------- choice */
+
+.widget-choice-tab {
+  cursor: pointer;
+}
+
+.widget-choice-hover .widget-choice-plate,
+.widget-choice-tab:focus-visible .widget-choice-plate {
+  stroke: var(--colour-signal-white);
+  stroke-width: 4;
+}
+
+.widget-choice-chosen .widget-choice-plate {
+  fill: #FFF8E6;
+  stroke: var(--colour-amber);
+  stroke-width: 4;
+}
+
+.widget-choice-other {
+  opacity: 0.45;
+  transition: opacity 300ms ease;
+}
+
+/* The editable vector (vector.js). */
+.widget-vector-bar { cursor: ns-resize; outline: none; }
+.widget-vector-track { fill: rgba(255, 255, 255, 0.07); stroke: rgba(251, 241, 220, 0.25); stroke-width: 2; }
+.widget-vector-zero { stroke: rgba(251, 241, 220, 0.6); stroke-width: 3; }
+.widget-vector-value { font-family: var(--font-figure); font-size: 26px; fill: var(--colour-paper); font-variant-numeric: tabular-nums; }
+.widget-vector-label { font-family: var(--font-figure); font-size: 24px; }
+.widget-vector-done { cursor: pointer; }

@@ -1,0 +1,34 @@
+/* formula.css — formulas on the stage. Tones are custom properties set per
+   colour world (`--tone-NAME`); the course-wide data colours are set here. */
+
+:root {
+  --font-formula: "Cambria Math", Cambria, "STIX Two Math", "STIX Two Text", "Times New Roman", serif;
+  --font-token: Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Courier New", monospace;
+  --tone-animal: #FF7A59;
+  --tone-place: #3DDBB5;
+  --tone-action: #FFC23D;
+  --tone-grammar: #B79CFF;
+  --tone-prompt: #FFF4D6;
+  --tone-right: #C8F25A;
+  --tone-wrong: #FF4F6D;
+  --tone-paper: #FBF1DC;
+  --tone-muted: rgba(251, 241, 220, 0.55);
+  --tone-sky: #7FC8FF;
+  --tone-rose: #FF8FB1;
+  --tone-sun: #FFC23D;
+  --tone-blade: #7FE7FF;
+}
+
+.formula-glyph {
+  font-family: var(--font-formula);
+  fill: var(--colour-paper);
+}
+
+.formula-italic { font-style: italic; }
+
+.formula-stroke {
+  fill: none;
+  stroke: var(--colour-paper);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

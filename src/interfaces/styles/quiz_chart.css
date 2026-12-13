@@ -1,0 +1,45 @@
+/* quiz_chart.css — the level chart of the finale's chart format: the stepped
+   amber area, its gridlines and labelled scale, and the white dashed line at
+   the month asked about. Sizes are stage units. */
+
+.quiz-chart-grid {
+  stroke: rgba(251, 241, 220, 0.25);
+  stroke-width: 1.5;
+}
+
+.quiz-chart-axis {
+  stroke: var(--colour-paper);
+  stroke-width: 2.5;
+}
+
+.quiz-chart-scale,
+.quiz-chart-month {
+  font-family: var(--font-figure);
+  font-size: 22px;
+  fill: var(--colour-paper);
+  opacity: 0.85;
+}
+
+.quiz-chart-area {
+  fill: var(--colour-amber);
+  fill-opacity: 0.3;
+}
+
+.quiz-chart-line {
+  fill: none;
+  stroke: var(--colour-amber);
+  stroke-width: 4;
+}
+
+.quiz-chart-ask {
+  stroke: var(--colour-signal-white);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+.quiz-chart-ask-label {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  font-weight: 600;
+  fill: var(--colour-signal-white);
+}

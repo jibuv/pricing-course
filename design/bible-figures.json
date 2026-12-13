@@ -1,0 +1,20 @@
+{
+ "as_of": "YYYY-MM",
+ "example": {
+  "squares": [
+   {
+    "side": 2,
+    "area": 4
+   },
+   {
+    "side": 3,
+    "area": 9
+   },
+   {
+    "side": 4,
+    "area": 16
+   }
+  ],
+  "total_area": 29
+ }
+}

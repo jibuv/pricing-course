@@ -1,0 +1,42 @@
+/* map.css — the journey map (home screen). */
+
+.map { --map-main: #FFF4D6; --map-engine: #FFB547; --map-outer: #3DDBB5; --map-factory: #FF7A59; --map-critics: #B79CFF; --map-repair: #8FB3C9; }
+.map-sky { fill: #101A3D; }
+.map-heading { font-family: var(--font-caption); font-size: 56px; fill: var(--colour-paper); }
+.map-subheading { font-family: var(--font-figure); font-size: 24px; fill: var(--colour-paper); opacity: 0.7; }
+.map-hover { font-family: var(--font-figure); font-size: 22px; fill: var(--colour-paper); opacity: 0.85; }
+.map-track { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 0; }
+.map-track-main { stroke: var(--map-main); }
+.map-track-engine { stroke: var(--map-engine); }
+.map-track-outer { stroke: var(--map-outer); }
+.map-track-factory { stroke: var(--map-factory); }
+.map-track-critics { stroke: var(--map-critics); }
+.map-track-repair { stroke: var(--map-repair); }
+.map-station { outline: none; }
+.map-station[role="button"] { cursor: pointer; }
+.map-glow { fill: var(--map-main); opacity: 0; transition: opacity 200ms; }
+.map-ring { fill: #101A3D; stroke: var(--map-main); stroke-width: 5; }
+.map-line-engine .map-ring { stroke: var(--map-engine); }
+.map-line-outer .map-ring { stroke: var(--map-outer); }
+.map-line-factory .map-ring { stroke: var(--map-factory); }
+.map-line-critics .map-ring { stroke: var(--map-critics); }
+.map-line-repair .map-ring { stroke: var(--map-repair); }
+.map-studied .map-ring, .map-quizPassed .map-ring { fill: var(--map-main); }
+.map-studied .map-number, .map-quizPassed .map-number { fill: #101A3D; }
+.map-number { font-family: var(--font-figure); font-size: 22px; font-weight: 700; fill: var(--colour-paper); }
+.map-name { font-family: var(--font-figure); font-size: 24px; font-weight: 600; fill: var(--colour-paper); }
+.map-title { font-family: var(--font-figure); font-size: 18px; fill: var(--colour-paper); opacity: 0.7; }
+.map-closed .map-label, .map-closed .map-number { opacity: 0.4; }
+.map-closed .map-ring { stroke-opacity: 0.45; }
+.map-station[role="button"]:hover .map-glow, .map-station[role="button"]:focus-visible .map-glow { opacity: 0.25; }
+.map-station[role="button"]:focus-visible .map-ring { stroke: var(--colour-signal-white); stroke-width: 7; }
+.map-star { fill: #C8F25A; }
+.map-token rect { fill: #FFF4D6; filter: drop-shadow(0 0 10px #FFF4D6); }
+.map-legend-text { font-family: var(--font-figure); font-size: 18px; fill: var(--colour-paper); opacity: 0.75; }
+.map-legend .map-track { stroke-width: 6; }
+
+.map-sign { cursor: pointer; }
+.map-sign-plate { fill: rgba(251, 241, 220, 0.08); stroke: rgba(251, 241, 220, 0.45); stroke-width: 2; }
+.map-sign-label { font-family: var(--font-figure); font-size: 19px; font-weight: 600; fill: var(--colour-paper); }
+.map-sign:hover .map-sign-plate, .map-sign:focus-visible .map-sign-plate { stroke: var(--colour-amber); fill: rgba(255, 194, 61, 0.14); }
+.map-sign:focus { outline: none; }

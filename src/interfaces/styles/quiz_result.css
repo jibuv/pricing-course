@@ -1,0 +1,70 @@
+/* quiz_result.css — the result card: the score large, the verdict in lime gold
+   or ember, the missed concepts, and the "Passed" stamp that thumps onto the
+   card. */
+
+.quiz-result-score {
+  font-family: var(--font-figure);
+  font-size: 110px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--colour-paper);
+}
+
+.quiz-result-verdict-pass {
+  font-family: var(--font-caption);
+  font-size: 56px;
+  font-weight: 700;
+  fill: var(--colour-lime-gold);
+}
+
+.quiz-result-verdict-fail {
+  font-family: var(--font-caption);
+  font-size: 56px;
+  font-weight: 700;
+  fill: var(--colour-ember);
+}
+
+.quiz-result-line {
+  font-family: var(--font-caption);
+  font-size: 28px;
+  font-style: italic;
+  fill: var(--colour-paper);
+  opacity: 0.8;
+}
+
+.quiz-result-missed {
+  font-family: var(--font-figure);
+  font-size: 24px;
+  fill: var(--colour-paper);
+  opacity: 0.9;
+}
+
+/* The stamp: a lime gold ring, faintly inked inside, the word in lime gold. */
+.quiz-stamp {
+  fill: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.quiz-stamp-ring {
+  fill: none;
+  stroke: var(--colour-lime-gold);
+  stroke-width: 7;
+  opacity: 0.92;
+}
+
+.quiz-stamp-inner {
+  fill: var(--colour-lime-gold);
+  fill-opacity: 0.08;
+  stroke: var(--colour-lime-gold);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.quiz-stamp-word {
+  font-family: var(--font-caption);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: var(--colour-lime-gold);
+}
