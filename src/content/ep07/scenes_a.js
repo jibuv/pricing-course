@@ -120,7 +120,7 @@ function ep07s2Setup(ctx) {
     fFrac(fSup(fVar("σ"), fNum("2")), fVar("n"), { id: "v-frac", tone: "cost" }),
   ]), { x: 800, y: 250, size: 48, align: "centre" });
   ep07s2State.numbers = formulaDraw(ctx, fRow([
-    fText("spread", { id: "s-a" }), fOp("=", { id: "s-eq" }), fFrac(fVar("σ"), fSqrt(fVar("n")), { id: "s-frac" }), fOp(":", { id: "s-c" }),
+    fText("spread", { id: "s-a" }), fOp("=", { id: "s-eq" }), fFrac(fVar("σ"), fSqrt(fVar("n")), { id: "s-frac" }), fText("; for n = 16:", { id: "s-c" }),
     fFrac(fNum(motorEur(ep07Wob.sd_single)), fSqrt(fNum("16")), { id: "s-num" }), fOp("=", { id: "s-eq2" }),
     fNum(motorEur(ep07Wob.groups[2].theory), { id: "s-res", tone: "cost" }),
   ]), { x: 800, y: 420, size: 44, align: "centre" });

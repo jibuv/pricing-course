@@ -50,7 +50,7 @@ function ep12s5Setup(ctx) {
   ]), { x: 800, y: 110, size: 44, align: "centre" });
   ep12s5State.f2 = formulaDraw(ctx, fRow([
     fText("Z =", { id: "d-z", tone: "prompt" }), fSqrt(fFrac(fNum(String(ep12W.n)), fNum(ep12Full)), { id: "d-zv", tone: "prompt" }),
-    fText(`= ${motorDec(ep12W.z, 2)};`, { id: "d-x" }),
+    fRow([fText(`= ${motorDec(ep12W.z, 2)}`), fOp("→")], { id: "d-x" }),
     fText(`${motorDec(ep12W.z, 2)} × ${motorDec(ep12W.ae, 2)}`, { id: "d-ae", tone: "claims" }), fOp("+", { id: "d-plus" }),
     fText(motorDec(1 - ep12W.z, 2), { id: "d-1z", tone: "model" }), fOp("=", { id: "d-eq" }),
     fNum(motorDec(ep12W.adjustment, 2), { id: "d-ans", tone: "right" }),

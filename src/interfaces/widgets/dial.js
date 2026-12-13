@@ -58,7 +58,7 @@ export function dialAsk(interaction, deps) {
     svgEl("line", { class: "widget-dial-pointer", x1: cx, y1: cy - r * 0.42, x2: cx, y2: cy - r + 6 }, needle);
     svgEl("circle", { class: "widget-dial-knob", cx, cy: cy - r + 6, r: 14 }, needle);
     svgEl("circle", { class: "widget-dial-hub", cx, cy, r: 9 }, face);
-    const readout = svgText("", { class: "widget-dial-value", x: cx, y: cy + r * 0.55, "text-anchor": "middle" }, face);
+    const readout = svgText("", { class: "widget-dial-value", x: cx, y: cy + r + 52, "text-anchor": "middle" }, face);  // below the dial, clear of the needle at any value
 
     const place = (value) => {
       const bearing = widgetValueToAngle(value, interaction.min, interaction.max);
