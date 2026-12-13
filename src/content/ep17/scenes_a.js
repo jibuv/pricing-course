@@ -18,21 +18,21 @@ const ep17Join = bibleFigures.ep02.join.book;
 const ep17s1State = { plinths: [], spots: [], guide: null, banner: null, steps: null };
 const ep17s1Bodies = ["sedan", "hatchback", "suv", "sports", "sedan", "hatchback", "sports", "suv", "sedan", "hatchback", "sports"];
 const ep17s1Tones = ["claims", "sky", "model", "cost", "premium", "claims", "sky", "model", "cost", "premium", "claims"];
-const ep17s1X = (i) => 110 + i * 138;
+const ep17s1X = (i) => 104 + i * 139;
 
 function ep17s1Setup(ctx) {
   ep17Room(ctx, 600);
   ep17s1State.spots = [];
   ep17s1State.plinths = [];
   for (let i = 0; i < ep17Count; i += 1) {
-    const spot = ep17Spot(ctx, ctx.root, ep17s1X(i), 470, 70);
+    const spot = ep17Spot(ctx, ctx.root, ep17s1X(i), 400, 74);
     spot.style.opacity = "0";
     ep17s1State.spots.push(spot);
   }
   for (let i = 0; i < ep17Count; i += 1) {
     const g = ctx.el("g", {});
-    const p = ep17Plinth(ctx, g, ep17s1X(i), 600, { width: 92, height: 110, n: i + 1, size: 16 });
-    ep17Wreck(ctx, g, ep17s1X(i), p.top + 1, { body: ep17s1Bodies[i], tone: ep17s1Tones[i], scale: 0.36, tilt: i % 2 ? 7 : -7 });
+    const p = ep17Plinth(ctx, g, ep17s1X(i), 600, { width: 100, height: 180, n: i + 1, size: 17 });
+    ep17Wreck(ctx, g, ep17s1X(i), p.top + 1, { body: ep17s1Bodies[i], tone: ep17s1Tones[i], scale: 0.44, tilt: i % 2 ? 7 : -7 });
     g.style.opacity = "0";
     ep17s1State.plinths.push(g);
   }
@@ -47,11 +47,11 @@ function ep17s1Setup(ctx) {
   ep17s1State.guide.style.opacity = "0";
   const steps = ctx.el("g", {});
   [["1", "A tempting result", "claims"], ["2", "Your diagnosis", "prompt"], ["3", "The cause, in numbers", "right"]].forEach(([n, text, tone], i) => {
-    const x = 170 + i * 450;
-    ctx.el("rect", { x, y: 182, width: 360, height: 76, rx: 38, style: `fill: rgba(16,4,4,0.6); stroke: var(--tone-${tone}); stroke-width: 3` }, steps);
+    const x = 90 + i * 490;
+    ctx.el("rect", { x, y: 182, width: 420, height: 76, rx: 38, style: `fill: rgba(16,4,4,0.6); stroke: var(--tone-${tone}); stroke-width: 3` }, steps);
     sceneText(ctx, steps, n, x + 40, 232, { anchor: "middle", size: 34, tone });
     sceneText(ctx, steps, text, x + 70, 230, { size: 28 });
-    if (i < 2) motorArrow(ctx, steps, x + 372, 220, x + 440, 220, "muted");
+    if (i < 2) motorArrow(ctx, steps, x + 428, 220, x + 482, 220, "muted");
   });
   steps.style.opacity = "0";
   ep17s1State.steps = steps;
@@ -136,7 +136,7 @@ function ep17d1Setup(ctx) {
   sceneText(ctx, ep17d1State.reveal, `Left after the join: ${motorNum(ep17Join.claimant_exposure, 1)}`, x0 + full * ep17Join.claimant_exposure / ep17Join.exposure + 20, 428, { cls: "scene-small" });
   sceneText(ctx, ep17d1State.reveal, `Right: ${motorNum(ep17Join.claims)} ÷ ${motorNum(ep17Join.exposure, 1)} = ${motorDec(ep17Join.frequency_right, 4)}`, x0, 520, { size: 40, tone: "right" });
   ep17d1State.reveal.style.opacity = "0";
-  ep17d1State.stamp = ep17Stamp(ctx, ctx.root, 1290, 200, "CAUSE: ZERO-CLAIM ROWS LOST");
+  ep17d1State.stamp = ep17Stamp(ctx, ctx.root, 1260, 586, "CAUSE: ZERO-CLAIM ROWS LOST");
 }
 
 export const ep17Decision1 = {

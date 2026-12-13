@@ -21,11 +21,12 @@ import { ep13Episode } from "../ep13/episode.js";
 import { ep14Episode } from "../ep14/episode.js";
 import { ep15Episode } from "../ep15/episode.js";
 import { ep16Episode } from "../ep16/episode.js";
+import { ep17Episode } from "../ep17/episode.js";
 import { practiceEpisodes } from "../practice/practice.js";
 import { forumCaseFiles, forumCapstone } from "../forum/forum.js";
 
 /** The episodes in course order, as built (each with only its own questions). */
-const courseOwnEpisodes = [ep01Episode, ep02Episode, ep03Episode, ep04Episode, ep05Episode, ep06Episode, ep07Episode, ep08Episode, ep09Episode, ep10Episode, ep11Episode, ep12Episode, ep13Episode, ep14Episode, ep15Episode, ep16Episode];
+const courseOwnEpisodes = [ep01Episode, ep02Episode, ep03Episode, ep04Episode, ep05Episode, ep06Episode, ep07Episode, ep08Episode, ep09Episode, ep10Episode, ep11Episode, ep12Episode, ep13Episode, ep14Episode, ep15Episode, ep16Episode, ep17Episode];
 
 /** The episodes in course order, each finale with review questions from earlier episodes. */
 export const coursePlayableEpisodes = reviewMix(courseOwnEpisodes);

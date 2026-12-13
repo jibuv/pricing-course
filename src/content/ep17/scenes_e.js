@@ -26,8 +26,8 @@ const ep17d5Hints = {
   body: "The body type is known the moment the customer names the car.",
   vage: "The registration date is on the papers before the policy starts.",
 };
-const ep17d5Gx = 820;
-const ep17d5S = 700;
+const ep17d5Gx = 860;
+const ep17d5S = 680;
 
 function ep17d5Bar(ctx, parent, y, label, value, tone) {
   sceneText(ctx, parent, label, ep17d5Gx - 16, y + 26, { anchor: "end", cls: "scene-small" });
@@ -38,17 +38,17 @@ function ep17d5Bar(ctx, parent, y, label, value, tone) {
 function ep17d5Setup(ctx) {
   ep17Exhibit(ctx, { n: 9, title: "The model that knew the future", body: "sports", tone: "rose", tilt: -5 });
   ep17d5State.bars = ctx.el("g", {});
-  sceneText(ctx, ep17d5State.bars, "Gini", ep17d5Gx, 150, { cls: "scene-small" });
-  ep17d5Bar(ctx, ep17d5State.bars, 166, "This model, training", ep17Lk.train_gini, "model");
-  ep17d5Bar(ctx, ep17d5State.bars, 212, "This model, test", ep17Lk.test_gini, "model");
-  ep17d5Bar(ctx, ep17d5State.bars, 258, "Honest model, test", ep17Lk.honest_test_gini, "muted");
+  sceneText(ctx, ep17d5State.bars, "Gini", ep17d5Gx, 160, { cls: "scene-small" });
+  ep17d5Bar(ctx, ep17d5State.bars, 180, "This model, training", ep17Lk.train_gini, "model");
+  ep17d5Bar(ctx, ep17d5State.bars, 240, "This model, test", ep17Lk.test_gini, "model");
+  ep17d5Bar(ctx, ep17d5State.bars, 300, "Honest model, test", ep17Lk.honest_test_gini, "muted");
   ep17d5State.quote = ctx.el("g", {});
-  ep17d5Bar(ctx, ep17d5State.quote, 304, "This model, at quote time", ep17Lk.quote_gini, "wrong");
-  sceneText(ctx, ep17d5State.quote, `Test policies: ${ep17Lk.test_actual} claims happened; at quote time it predicts ${motorDec(ep17Lk.test_at_quote, 1)}`, 1005, 410, { anchor: "middle", size: 30, tone: "wrong" });
-  sceneText(ctx, ep17d5State.quote, `Drivers 18–24: ${motorDec(ep17Lk.young_leaky, 3)} in this model, ${motorDec(ep17Lk.young_honest, 3)} in the honest one`, 1005, 466, { anchor: "middle", size: 30 });
+  ep17d5Bar(ctx, ep17d5State.quote, 360, "This model, at quote time", ep17Lk.quote_gini, "wrong");
+  sceneText(ctx, ep17d5State.quote, `Test policies: ${ep17Lk.test_actual} claims happened; at quote time it predicts ${motorDec(ep17Lk.test_at_quote, 1)}`, 1005, 466, { anchor: "middle", size: 30, tone: "wrong" });
+  sceneText(ctx, ep17d5State.quote, `Drivers 18–24: ${motorDec(ep17Lk.young_leaky, 3)} in this model, ${motorDec(ep17Lk.young_honest, 3)} in the honest one`, 1005, 520, { anchor: "middle", size: 30 });
   ep17d5State.quote.style.opacity = "0";
   ep17d5State.group = ctx.el("g", {});
-  ep17d5State.stamp = ep17Stamp(ctx, ctx.root, 1005, 560, "CAUSE: LEAKAGE");
+  ep17d5State.stamp = ep17Stamp(ctx, ctx.root, 1005, 588, "CAUSE: LEAKAGE");
 }
 
 export const ep17Decision5 = {
@@ -65,10 +65,10 @@ export const ep17Decision5 = {
     {
       caption: "Your call. Four of its variables are on the plaque. Which one could nobody know when the customer asks for a quote?",
       run: async (ctx) => {
-        ep17d5State.bars.style.opacity = "0";
-        await ep17Choose(ctx, ep17d5State.group, { options: ep17LineOptions(ep17d5Vars, { x: 476, y: 200, step: 84, height: 66 }), answer: "shop", hints: ep17d5Hints });
+        ep17d5State.bars.setAttribute("visibility", "hidden");
+        await ep17Choose(ctx, ep17d5State.group, { options: ep17LineOptions(ep17d5Vars, { x: 476, y: 220, step: 90, height: 70 }), answer: "shop", hints: ep17d5Hints });
         ep17d5State.group.replaceChildren();
-        ep17d5State.bars.style.opacity = "1";
+        ep17d5State.bars.setAttribute("visibility", "visible");
       },
     },
     {

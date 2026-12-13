@@ -42,9 +42,9 @@ function ep17d4Setup(ctx) {
   sceneText(ctx, ep17d4State.tags, `Pays ${motorEur(ep17Ncb.claimer_price)}`, 1375, 360, { anchor: "middle", size: 38, tone: "premium" });
   ep17d4State.tags.style.opacity = "0";
   ep17d4State.group = ctx.el("g", {});
-  ep17d4State.reveal = sceneText(ctx, ctx.root, `${motorEur(ep17Ncb.claimer_price)} ÷ ${motorEur(ep17Ncb.claim_free_price)} = ${motorDec(ep17Ncb.factor, 1)} ÷ ${motorDec(ep17Ncb.claim_free, 1)} = ${motorDec(ep17Ncb.ratio, 3)}, against ${motorDec(ep17Ncb.factor, 1)} in the data`, 1005, 560, { anchor: "middle", size: 32, tone: "wrong" });
+  ep17d4State.reveal = sceneText(ctx, ctx.root, `${motorEur(ep17Ncb.claimer_price)} ÷ ${motorEur(ep17Ncb.claim_free_price)} = ${motorDec(ep17Ncb.factor, 1)} ÷ ${motorDec(ep17Ncb.claim_free, 1)} = ${motorDec(ep17Ncb.ratio, 3)}, against ${motorDec(ep17Ncb.factor, 1)} in the data`, 1005, 520, { anchor: "middle", size: 32, tone: "wrong" });
   ep17d4State.reveal.style.opacity = "0";
-  ep17d4State.stamp = ep17Stamp(ctx, ctx.root, 1005, 470, "CAUSE: PAST CLAIMS COUNTED TWICE");
+  ep17d4State.stamp = ep17Stamp(ctx, ctx.root, 1005, 588, "CAUSE: PAST CLAIMS COUNTED TWICE");
 }
 
 export const ep17Decision4 = {
@@ -91,8 +91,8 @@ export const ep17Decision4 = {
 /* ------------------------------------------------------------ scene 4 */
 
 const ep17s4State = { table: null, test: null, stamp: null, bars: [] };
-const ep17s4Gx = 1060;
-const ep17s4Scale = 1500;
+const ep17s4Gx = 1290;
+const ep17s4Scale = 800;
 
 function ep17s4Bar(ctx, y, value, tone, label) {
   const g = ctx.el("g", {});
@@ -105,7 +105,7 @@ function ep17s4Bar(ctx, y, value, tone, label) {
 function ep17s4Setup(ctx) {
   ep17Exhibit(ctx, { n: 8, title: "A model that learned the noise", body: "suv", tone: "claims", tilt: 5 });
   ep17s4State.table = motorTable(ctx, ctx.root, {
-    x: 480, y: 190, widths: [330, 170, 200], rowHeight: 56, size: 26,
+    x: 480, y: 190, widths: [260, 150, 220], rowHeight: 56, size: 26,
     header: ["Model", "Parameters", "Training deviance"],
     rows: [["Frequency Street", String(ep17Ov.new.params), motorNum(ep17Ov.new.train_deviance, 1)],
       ["+ policy digit", String(ep17Ov.overfit.params), motorNum(ep17Ov.overfit.train_deviance, 1)]],
@@ -118,7 +118,7 @@ function ep17s4Setup(ctx) {
   ];
   ep17s4State.test = ctx.el("g", {});
   motorTable(ctx, ep17s4State.test, {
-    x: 480, y: 400, widths: [330, 170, 200], rowHeight: 56, size: 26,
+    x: 480, y: 400, widths: [260, 150, 220], rowHeight: 56, size: 26,
     header: ["Model", "", "Test deviance"],
     rows: [["Frequency Street", "", motorNum(ep17Ov.new.test_deviance, 1)], ["+ policy digit", "", motorNum(ep17Ov.overfit.test_deviance, 1)]],
     tones: [null, null, "wrong"],

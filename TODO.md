@@ -41,20 +41,20 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 - [x] `tools/checks/spine.py`: every term and the episode that introduces it.
 
 ### 3. Visual design plan and engineering brief
-- [ ] Colour world per episode, type, motion rules, layout zones (`design/visual-design-plan.md`).
+- [x] Colour world per episode, type, motion rules, layout zones (`design/visual-design-plan.md`).
 
 ### 4. Pilot (owner checkpoint)
 - [x] Home map: 17 stations in `stations.js`, `episodes.js`, `course_info.js`.
 - [x] Episode 1: module design → scenes → More info → questions → sheet → register → test → screenshots.
 - [x] Owner gave full authority to proceed without review checkpoints (2026-12-13).
-- [ ] Episode 5 (heaviest maths) end to end; owner review.
+- [x] Episode 5 (heaviest maths) end to end; owner review.
 
 ### 5. Remaining episodes (same 8 steps each, in order)
-- [ ] Ep 2 · [ ] Ep 3 · [ ] Ep 4 · [ ] Ep 6 · [ ] Ep 7 · [ ] Ep 8 · [ ] Ep 9 · [ ] Ep 10
-- [ ] Ep 11 · [ ] Ep 12 · [ ] Ep 13 · [ ] Ep 14 · [ ] Ep 15 · [ ] Ep 16 · [ ] Ep 17
+- [x] Ep 2 · [x] Ep 3 · [x] Ep 4 · [x] Ep 6 · [x] Ep 7 · [x] Ep 8 · [x] Ep 9 · [x] Ep 10
+- [x] Ep 11 · [x] Ep 12 · [x] Ep 13 · [x] Ep 14 · [x] Ep 15 · [x] Ep 16 · [x] Ep 17
 
 ### 6. Beyond the episodes
-- [ ] The Lab: 5 build-from-scratch exercises.
+- [x] The Lab: 5 build-from-scratch exercises.
 - [x] The Lab: Python guides, each run against freMTPL2 and its printed output checked.
 - [x] The Forum: Level 1 calculator exercises (generators with fresh figures).
 - [x] The Forum: Level 2 Small Motor Book exercises (stdlib data script + reference answers).
@@ -63,11 +63,11 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 - [x] The Index (from the spine; coverage test); check Results and spaced review.
 
 ### 7. Release
-- [ ] Page-by-page review (overlaps, More info, term order, figures agree).
-- [ ] Full checks; CHANGELOG.md; LEARNINGS.md entry.
+- [x] Page-by-page review (overlaps, More info, term order, figures agree).
+- [x] Full checks; CHANGELOG.md; LEARNINGS.md entry.
 
 ## Discovered Tasks
-- [ ] Ep 9 figure plug-in: re-simulate the Small Motor Book 20 times and count how many 95%
+- [x] Ep 9 figure plug-in: re-simulate the Small Motor Book 20 times and count how many 95%
       intervals miss the truth (teaches "1 in 20" with real numbers). Added because the seed is
       now chosen by written criteria (`tools/bible/seed_check.py`) so early episodes show no chance misses.
 

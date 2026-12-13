@@ -1,6 +1,6 @@
 /**
  * scenes_b.js — episode 17, scene 2 and decision 2: Exhibit 2, exposure put in
- * the model as an ordinary variable (the learner slides the months insured and
+ * the model as an ordinary variable (the learner drags the months insured and
  * watches the crashed model part from the truth), and Exhibit 3, one-way
  * relativities multiplied together on the Tiny Motor Book.
  */
@@ -49,7 +49,7 @@ function ep17s2Setup(ctx) {
     fText("expected claims", { id: "x-lhs", tone: "claims" }), fOp("=", { id: "x-eq" }),
     fSup(fText("e"), fRow([fSub(fVar("β"), fNum("0")), fOp("+"), fText("…")]), { id: "x-e", tone: "model" }),
     fRow([fOp("×"), fSup(fText("e"), fRow([fNum(motorDec(ep17Exp.gamma, 3)), fOp("×"), fText("exposure")]))], { id: "x-g", tone: "wrong" }),
-  ]), { x: 1005, y: 180, size: 40, align: "centre" });
+  ]), { x: 1005, y: 190, size: 50, align: "centre" });
   formulaHide(ep17s2State.formula, ep17s2Ids);
   const bars = ctx.el("g", {});
   sceneText(ctx, bars, "Share of a full year's claims", 476, 280, { cls: "scene-small" });
@@ -59,7 +59,7 @@ function ep17s2Setup(ctx) {
   ep17s2State.crashed = ctx.el("rect", { x: ep17s2X, y: 378, width: 10, height: 38, rx: 8, style: "fill: var(--tone-wrong)" }, bars);
   ep17s2State.rightText = sceneText(ctx, bars, "", 0, 336, { tone: "right" });
   ep17s2State.crashedText = sceneText(ctx, bars, "", 0, 406, { tone: "wrong" });
-  ep17s2State.sum = sceneText(ctx, bars, "", 1005, 466, { anchor: "middle", cls: "scene-small" });
+  ep17s2State.sum = sceneText(ctx, bars, "", 1005, 462, { anchor: "middle", cls: "scene-small" });
   bars.style.opacity = "0";
   ep17s2State.bars = bars;
   ep17s2State.group = ctx.el("g", {});
@@ -100,13 +100,13 @@ export const ep17Scene2 = {
       run: (ctx) => sceneFadeIn(ctx, ep17s2State.bars, 500),
     },
     {
-      caption: `Now drag the months insured from 12 down to 1 and watch the bars. Long policies are charged too little: six months gets ${motorDec(ep17Car(6).model, 3)} of a year, not ${motorDec(ep17Car(6).share, 1)}.`,
+      caption: `Now drag the months insured from 12 down to 1 and watch the bars. Short policies are overcharged, middle ones undercharged: six months gets ${motorDec(ep17Car(6).model, 3)} of a year, not ${motorDec(ep17Car(6).share, 1)}.`,
       more: `The crashed curve, e^(${motorDec(ep17Exp.gamma, 3)} × (exposure − 1)), never reaches zero: even a car insured for a day would expect e^−${motorDec(ep17Exp.gamma, 3)} = ${motorDec(Math.exp(-ep17Exp.gamma), 3)} of a year's claims. To fit the full-year cars and the very short ones at once, it bends: too high for short policies, too low in the middle. Six months: ${motorDec(ep17Car(6).model, 3)} ÷ ${motorDec(ep17Car(6).share, 1)} = ${motorDec(ep17Car(6).times, 2)}, about ${motorPct(1 - ep17Car(6).times, 0)} too little. Nine months: ${motorDec(ep17Car(9).model, 3)} instead of ${motorDec(ep17Car(9).share, 2)}.`,
       run: async (ctx) => {
         ep17s2State.group.replaceChildren();
         ep17s2Draw(12);
         await ctx.ask({
-          type: "slider", root: ep17s2State.group, x1: 640, x2: 1400, y: 540, min: 1, max: 12, step: 1, value: 12,
+          type: "slider", root: ep17s2State.group, x1: 640, x2: 1400, y: 566, min: 1, max: 12, step: 1, value: 12,
           stops: [1, 3, 6, 9, 12].map((v) => ({ value: v, label: String(v) })), format: (v) => `${v} mo`,
           onChange: (v) => ep17s2Draw(v), until: (v) => v === 1, answer: 1,
         });

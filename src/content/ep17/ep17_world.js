@@ -129,8 +129,8 @@ export function ep17Exhibit(ctx, spec) {
   ctx.el("rect", { x: 440, y: 24, width: 1130, height: 600, rx: 18, style: `fill: rgba(16,4,4,0.55); stroke: ${ep17Brass}; stroke-opacity: 0.8; stroke-width: 3` }, placard);
   const title = sceneText(ctx, placard, spec.title, 476, 80, { size: 34 });
   title.style.fill = ep17Brass;
-  const sub = sceneText(ctx, placard, `Exhibit ${spec.n} of ${ep17Count}`, 1540, 80, { anchor: "end", cls: "scene-small" });
-  sub.style.opacity = "0.7";
+  const sub = sceneText(ctx, ctx.root, `of ${ep17Count}`, 200, 256, { anchor: "middle", cls: "scene-small" });
+  sub.style.fill = ep17Brass;
   ctx.el("line", { x1: 476, y1: 104, x2: 1534, y2: 104, style: `stroke: ${ep17Brass}; stroke-opacity: 0.35; stroke-width: 2` }, placard);
   return { placard, number, title, sub, plinth };
 }

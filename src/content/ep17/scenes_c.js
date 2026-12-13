@@ -8,7 +8,7 @@
 import { sceneText, sceneFadeIn, sceneFadeOut } from "../shared/scene_draw.js";
 import { motorNum, motorDec, motorEur, motorPct } from "../shared/motor_format.js";
 import { motorArrow } from "../shared/motor_objects.js";
-import { ep17F, ep17Exhibit, ep17Stamp, ep17Choose, ep17LineOptions, ep17Brass, ep17Count } from "./ep17_world.js";
+import { ep17F, ep17Exhibit, ep17Stamp, ep17Choose, ep17LineOptions, ep17Brass } from "./ep17_world.js";
 
 const ep17Avg = ep17F.averaging;
 const ep17Tr = ep17F.trend;
@@ -25,56 +25,54 @@ function ep17s3Setup(ctx) {
   const avg = ctx.el("g", {});
   ep17Avg.freqs.forEach((f, i) => {
     const x = 520 + i * 250;
-    ctx.el("rect", { x, y: 300 - f * 1000, width: 180, height: f * 1000, rx: 8, style: "fill: var(--tone-claims)" }, avg);
-    sceneText(ctx, avg, motorDec(f, 4), x + 90, 290 - f * 1000, { anchor: "middle", tone: "claims" });
-    sceneText(ctx, avg, ep17s3Names[i], x + 90, 330, { anchor: "middle", cls: "scene-small" });
+    ctx.el("rect", { x, y: 370 - f * 900, width: 180, height: f * 900, rx: 8, style: "fill: var(--tone-claims)" }, avg);
+    sceneText(ctx, avg, motorDec(f, 4), x + 90, 360 - f * 900, { anchor: "middle", tone: "claims" });
+    sceneText(ctx, avg, ep17s3Names[i], x + 90, 398, { anchor: "middle", cls: "scene-small" });
   });
-  sceneText(ctx, avg, `(${ep17Avg.freqs.map((f) => motorDec(f, 4)).join(" + ")}) ÷ 4 = ${motorDec(ep17Avg.simple, 4)}`, 1005, 392, { anchor: "middle", size: 32, tone: "wrong" });
+  sceneText(ctx, avg, `(${ep17Avg.freqs.map((f) => motorDec(f, 4)).join(" + ")}) ÷ 4 = ${motorDec(ep17Avg.simple, 4)}`, 1005, 446, { anchor: "middle", size: 32, tone: "wrong" });
   ep17s3State.avg = avg;
   const blocks = ctx.el("g", {});
   const total = ep17Avg.exposure;
   let x = 520;
   ep17Avg.exposures.forEach((e, i) => {
     const w = (e / total) * 960;
-    ctx.el("rect", { x, y: 430, width: w - 6, height: 56, rx: 8, style: "fill: var(--tone-exposure)" }, blocks);
-    sceneText(ctx, blocks, motorNum(e), x + (w - 6) / 2, 467, { anchor: "middle", cls: "scene-small" }).style.fill = "#14232B";
+    ctx.el("rect", { x, y: 474, width: w - 6, height: 50, rx: 8, style: "fill: var(--tone-exposure)" }, blocks);
+    sceneText(ctx, blocks, `${motorNum(e)}${i === 0 ? " car-years" : ""}`, x + (w - 6) / 2, 507, { anchor: "middle", cls: "scene-small" }).style.fill = "#14232B";
     x += w;
   });
-  sceneText(ctx, blocks, "car-years in each cell", 520, 516, { cls: "scene-small" });
   blocks.style.opacity = "0";
   ep17s3State.blocks = blocks;
-  ep17s3State.avgRight = sceneText(ctx, ctx.root, `Add tops and bottoms: ${ep17Avg.total_claims} ÷ ${motorNum(ep17Avg.exposure)} = ${motorDec(ep17Avg.right, 4)}`, 1005, 580, { anchor: "middle", size: 34, tone: "right" });
+  ep17s3State.avgRight = sceneText(ctx, ctx.root, `Add tops and bottoms: ${ep17Avg.total_claims} ÷ ${motorNum(ep17Avg.exposure)} = ${motorDec(ep17Avg.right, 4)}`, 1005, 586, { anchor: "middle", size: 34, tone: "right" });
   ep17s3State.avgRight.style.opacity = "0";
   const trend = ctx.el("g", {});
-  const years = ["2024", "2025", "2026", "2027"];
-  const yx = (t) => 560 + t * 300;
-  ctx.el("line", { x1: yx(0), y1: 250, x2: yx(3) + 120, y2: 250, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, trend);
-  years.forEach((y, i) => sceneText(ctx, trend, y, yx(i) + 150 - 150, 290, { cls: "scene-small" }));
+  const years = [0, 1, 2, 3, 4].map((k) => String(Number(ep17Tr.data) + k));
+  const yx = (t) => 520 + t * 240;
+  ctx.el("line", { x1: yx(0), y1: 250, x2: yx(4), y2: 250, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, trend);
+  years.forEach((y, i) => sceneText(ctx, trend, y, yx(i), 290, { anchor: "middle", cls: "scene-small" }));
   years.forEach((y, i) => ctx.el("line", { x1: yx(i), y1: 238, x2: yx(i), y2: 262, style: "stroke: rgba(251,241,220,0.6); stroke-width: 3" }, trend));
   ctx.el("circle", { cx: yx(0.5), cy: 250, r: 12, style: "fill: var(--tone-cost)" }, trend);
-  sceneText(ctx, trend, "claims data, mid-2024", yx(0.5), 206, { anchor: "middle", cls: "scene-small", tone: "cost" });
-  ctx.el("rect", { x: yx(2), y: 236, width: 600, height: 28, rx: 8, style: "fill: var(--tone-premium); fill-opacity: 0.5" }, trend);
-  sceneText(ctx, trend, "accidents on 2026 policies", yx(3), 206, { anchor: "middle", cls: "scene-small", tone: "premium" });
-  sceneText(ctx, trend, `Price charged: ${motorEur(ep17Tr.pure, 2)}`, 520, 380, { size: 36, tone: "wrong" });
+  sceneText(ctx, trend, `claims data, mid-${ep17Tr.data}`, yx(0.5), 206, { anchor: "middle", cls: "scene-small", tone: "cost" });
+  ctx.el("rect", { x: yx(2), y: 236, width: yx(4) - yx(2), height: 28, rx: 8, style: "fill: var(--tone-premium); fill-opacity: 0.5" }, trend);
+  sceneText(ctx, trend, `accidents on ${ep17Tr.writing} policies`, yx(3), 206, { anchor: "middle", cls: "scene-small", tone: "premium" });
+  sceneText(ctx, trend, `Price charged: ${motorEur(ep17Tr.pure, 2)}`, 520, 414, { size: 36, tone: "wrong" });
   trend.style.opacity = "0";
   ep17s3State.trend = trend;
   const fix = ctx.el("g", {});
   motorArrow(ctx, fix, yx(0.5), 320, yx(3), 320, "cost");
   sceneText(ctx, fix, `${ep17Tr.years} years at ${motorPct(ep17Tr.rate, 0)}: × ${motorDec(ep17Tr.factor, 4)}`, yx(1.75), 350, { anchor: "middle", cls: "scene-small", tone: "cost" });
-  sceneText(ctx, fix, `Cost to expect: ${motorEur(ep17Tr.pure, 2)} × ${motorDec(ep17Tr.factor, 4)} = ${motorEur(ep17Tr.needed, 2)}`, 520, 450, { size: 36, tone: "right" });
-  sceneText(ctx, fix, `Short by ${motorEur(ep17Tr.short, 2)} a car: ${motorPct(ep17Tr.short_share, 2)} of the cost`, 520, 510, { size: 30 });
+  sceneText(ctx, fix, `Cost to expect: ${motorEur(ep17Tr.pure, 2)} × ${motorDec(ep17Tr.factor, 4)} = ${motorEur(ep17Tr.needed, 2)}`, 520, 474, { size: 36, tone: "right" });
+  sceneText(ctx, fix, `Short by ${motorEur(ep17Tr.short, 2)} a car: ${motorPct(ep17Tr.short_share, 2)} of the cost`, 520, 528, { size: 30 });
   fix.style.opacity = "0";
   ep17s3State.trendFix = fix;
-  ep17s3State.stamp4 = ep17Stamp(ctx, ctx.root, 1290, 160, "CAUSE: EVERY CELL GIVEN EQUAL SAY");
+  ep17s3State.stamp4 = ep17Stamp(ctx, ctx.root, 940, 150, "CAUSE: EQUAL WEIGHTS");
   ep17s3State.stamp5 = ep17Stamp(ctx, ctx.root, 1290, 580, "CAUSE: NO TREND");
 }
 
 async function ep17s3ToTrend(ctx) {
-  for (const n of [ep17s3State.avg, ep17s3State.blocks, ep17s3State.avgRight, ep17s3State.stamp4]) n.style.opacity = "0";
+  for (const n of [ep17s3State.avg, ep17s3State.blocks, ep17s3State.avgRight, ep17s3State.stamp4]) n.setAttribute("visibility", "hidden");
   ep17s3State.ex.number.textContent = "5";
   ep17s3State.ex.plinth.plate.textContent = "No. 5";
   ep17s3State.ex.title.textContent = "The forgotten trend";
-  ep17s3State.ex.sub.textContent = `Exhibit 5 of ${ep17Count}`;
   await sceneFadeIn(ctx, ep17s3State.trend, 600);
 }
 
