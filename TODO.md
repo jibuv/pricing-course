@@ -37,16 +37,16 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 - [x] `tools/bible/tiny_book.py`: Tiny Motor Book and every figure from it; reconcile tests.
 - [x] `tools/bible/small_book.py`: seeded claim-level simulation (5 factors, 4 perils); tests that fits recover the truth.
 - [x] Wire both into `make_figures.py`; regenerate `figures.js`.
-- [ ] `design/00-course-bible.md`: story, 17-station map, running examples, plants and payoffs.
-- [ ] `tools/checks/spine.py`: every term and the episode that introduces it.
+- [x] `design/00-course-bible.md`: story, 17-station map, running examples, plants and payoffs.
+- [x] `tools/checks/spine.py`: every term and the episode that introduces it.
 
 ### 3. Visual design plan and engineering brief
 - [ ] Colour world per episode, type, motion rules, layout zones (`design/visual-design-plan.md`).
 
 ### 4. Pilot (owner checkpoint)
-- [ ] Home map: 17 stations in `stations.js`, `episodes.js`, `course_info.js`.
-- [ ] Episode 1: module design → scenes → More info → questions → sheet → register → test → screenshots.
-- [ ] Owner reviews home map and episode 1; adjust look.
+- [x] Home map: 17 stations in `stations.js`, `episodes.js`, `course_info.js`.
+- [x] Episode 1: module design → scenes → More info → questions → sheet → register → test → screenshots.
+- [x] Owner gave full authority to proceed without review checkpoints (2026-12-13).
 - [ ] Episode 5 (heaviest maths) end to end; owner review.
 
 ### 5. Remaining episodes (same 8 steps each, in order)
@@ -55,12 +55,12 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 
 ### 6. Beyond the episodes
 - [ ] The Lab: 5 build-from-scratch exercises.
-- [ ] The Lab: Python guides, each run against freMTPL2 and its printed output checked.
-- [ ] The Forum: Level 1 calculator exercises (generators with fresh figures).
-- [ ] The Forum: Level 2 Small Motor Book exercises (stdlib data script + reference answers).
-- [ ] The Forum: Level 3 freMTPL2 exercises (fixed recipe + reference answers).
-- [ ] Capstone on freMTPL2 with reference answers.
-- [ ] The Index from every sheet; check Results and spaced review.
+- [x] The Lab: Python guides, each run against freMTPL2 and its printed output checked.
+- [x] The Forum: Level 1 calculator exercises (generators with fresh figures).
+- [x] The Forum: Level 2 Small Motor Book exercises (stdlib data script + reference answers).
+- [x] The Forum: Level 3 freMTPL2 exercises (fixed recipe + reference answers).
+- [x] Capstone on freMTPL2 with reference answers.
+- [x] The Index (from the spine; coverage test); check Results and spaced review.
 
 ### 7. Release
 - [ ] Page-by-page review (overlaps, More info, term order, figures agree).
@@ -70,6 +70,13 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 - [ ] Ep 9 figure plug-in: re-simulate the Small Motor Book 20 times and count how many 95%
       intervals miss the truth (teaches "1 in 20" with real numbers). Added because the seed is
       now chosen by written criteria (`tools/bible/seed_check.py`) so early episodes show no chance misses.
+
+## Progress notes (2026-12-13)
+- Episodes 2-11 (except 8, started later) are being built by helper agents in parallel, each in its own
+  folder, checked with `tools/agent_check.sh`; the lead integrates, reviews screenshots and commits.
+- Market facts verified and stored in `design/market-facts.md`; Rohan's band reshaped to the UAE structure.
+- Still to do: episodes 12-17, the Lab's build-from-scratch exercises, review questions from earlier
+  episodes in every quiz, release review.
 
 ## Notes & Risks
 - **Market facts to verify before writing:** India constructive total loss (repair > 75% of IDV),
