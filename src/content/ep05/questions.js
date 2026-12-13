@@ -18,10 +18,10 @@ export function ep05Q01(rng) {
   const n = rng.int(40, 320);
   const answer = ep05R(n / e, 4);
   return ep05Q(1, "Maximum likelihood frequency", "numeric", {
-    prompt: `A group had ${n} claims in ${motorNum(e)} car-years. Assuming a Poisson model with one frequency λ, what is the maximum likelihood estimate λ̂? (4 decimals)`,
-    answer, tolerance: 0.00005, unit: " claims per car-year",
+    prompt: `A group had ${n} claims in ${motorNum(e)} car-years. Assuming a Poisson model with one frequency λ, what is the maximum likelihood estimate of λ? (4 decimals)`,
+    answer, tolerance: 0.00005, unit: "",
     picture: { kind: "table", title: "The group", header: ["Claims N", "Car-years E"], rows: [[String(n), motorNum(e)]] },
-    explain: `The log-likelihood is ℓ(λ) = N ln λ − λE, with slope N/λ − E. Setting the slope to zero gives λ̂ = N/E = ${n} ÷ ${motorNum(e)} = ${motorDec(answer, 4)}.`,
+    explain: `The log-likelihood is ℓ(λ) = N ln λ − λE, with slope N/λ − E. Setting the slope to zero gives the best λ = N/E = ${n} ÷ ${motorNum(e)} = ${motorDec(answer, 4)}.`,
   });
 }
 
@@ -78,12 +78,12 @@ export function ep05Q05(rng) {
     { id: "l1", text: `ℓ(λ) = ${n} ln λ − ${motorNum(e)}λ` },
     { id: "l2", text: variant === "slope" ? `Slope: ${n}λ − ${motorNum(e)}` : `Slope: ${n}/λ − ${motorNum(e)}` },
     { id: "l3", text: variant === "slope" ? `Set to zero: ${n}λ = ${motorNum(e)}` : `Set to zero: ${n}/λ = ${motorNum(e)}` },
-    { id: "l4", text: variant === "slope" ? `λ̂ = ${motorNum(e)} ÷ ${n} = ${motorDec(e / n, 2)}` : `λ̂ = ${motorNum(e)} ÷ ${n} = ${motorDec(e / n, 2)}` },
+    { id: "l4", text: variant === "slope" ? `Best λ = ${motorNum(e)} ÷ ${n} = ${motorDec(e / n, 2)}` : `Best λ = ${motorNum(e)} ÷ ${n} = ${motorDec(e / n, 2)}` },
   ];
-  return ep05Q(5, "Deriving λ̂", "spotError", {
+  return ep05Q(5, "Deriving the best λ", "spotError", {
     prompt: "An analyst derives the maximum likelihood frequency. Select the first line that goes wrong.",
     lines, answer: variant === "slope" ? "l2" : "l4",
-    explain: `${variant === "slope" ? `Line b: the slope of ${n} ln λ is ${n} × 1/λ = ${n}/λ, not ${n}λ.` : `Line d: from ${n}/λ = ${motorNum(e)}, multiply both sides by λ (${n} = ${motorNum(e)}λ), then divide by ${motorNum(e)}. The division was turned upside down.`} The right answer is λ̂ = ${n} ÷ ${motorNum(e)} = ${motorDec(n / e, 4)}, claims over exposure. A frequency above 1 claim per car-year should look suspicious.`,
+    explain: `${variant === "slope" ? `Line b: the slope of ${n} ln λ is ${n} × 1/λ = ${n}/λ, not ${n}λ.` : `Line d: from ${n}/λ = ${motorNum(e)}, multiply both sides by λ (${n} = ${motorNum(e)}λ), then divide by ${motorNum(e)}. The division was turned upside down.`} The right answer is the best λ = ${n} ÷ ${motorNum(e)} = ${motorDec(n / e, 4)}, claims over exposure. A frequency above 1 claim per car-year should look suspicious.`,
   });
 }
 

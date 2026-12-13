@@ -151,7 +151,8 @@ def credibility(borrow):
     z = _r(math.sqrt(n / full), 2)
     adj = _r(z * ae + (1 - z), 2)
     worked = {"n": n, "expected": e, "ae": ae, "z": z, "z_exact": _r(math.sqrt(n / full), 4),
-              "adjustment": adj, "inside_sqrt": _r(n / full, 4)}
+              "adjustment": adj, "inside_sqrt": _r(n / full, 4),
+              "chance_or_more": _r(1 - sum(math.exp(-e) * e ** k / math.factorial(k) for k in range(n)), 3)}
     # the Small Book's rural drivers: injury claims against those the borrowed model expects
     rows = small_book.cells(["tp_injury"])
     prow = small_book.cells(["tp_property"])

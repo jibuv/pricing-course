@@ -41,7 +41,7 @@ export function ep05Q08(rng) {
   const answer = ep05Rb(cl[2] + cl[3] - pred[2], 1);
   return ep05Qb(8, "Using the balance property", "numeric", {
     prompt: "A Poisson model with an age factor and a car factor has been fitted by maximum likelihood. One predicted value is missing. Use the balance property to find the predicted claims for young drivers in sports cars. (1 decimal)",
-    answer, tolerance: 0.15, unit: " claims",
+    answer, tolerance: 0.15, unit: "",
     picture: { kind: "table", title: "Actual and predicted claims", header: ["Cell", "Actual", "Predicted"], rows: [
       ["Older, standard", String(cl[0]), motorNum(pred[0], 1)], ["Older, sports", String(cl[1]), motorNum(pred[1], 1)],
       ["Young, standard", String(cl[2]), motorNum(pred[2], 1)], ["Young, sports", String(cl[3]), "?"],
@@ -76,7 +76,7 @@ export function ep05Q10(rng) {
   return ep05Qb(10, "The steps of maximum likelihood", "order", {
     prompt: "Put the steps of fitting by maximum likelihood in order (first at the top).",
     items: rng.shuffle(items), answer: items.map((i) => i.id),
-    explain: "Likelihood (a product) → log-likelihood (a sum) → slopes → slopes = 0 at the top → solve. For one frequency the algebra gives λ̂ = N/E; for factors, Bailey or IRLS solve the balance equations.",
+    explain: "Likelihood (a product) → log-likelihood (a sum) → slopes → slopes = 0 at the top → solve. For one frequency the algebra gives the best λ = N/E; for factors, Bailey or IRLS solve the balance equations.",
   });
 }
 
@@ -87,7 +87,7 @@ export function ep05Q11(rng) {
   const ratio = ep05Rb(e / n, 4);
   const answer = ep05Rb(lam * (2 - lam * ratio), 4);
   return ep05Qb(11, "A Newton step", "numeric", {
-    prompt: `Newton's method for λ̂ with N = ${n} claims and E = ${motorNum(e)} car-years uses λ new = λ × (2 − λ × E/N), with E/N = ${motorDec(ratio, 4)}. Starting from λ = ${motorDec(lam, 2)}, what is the next guess? (4 decimals)`,
+    prompt: `Newton's method for the best λ with N = ${n} claims and E = ${motorNum(e)} car-years uses λ new = λ × (2 − λ × E/N), with E/N = ${motorDec(ratio, 4)}. Starting from λ = ${motorDec(lam, 2)}, what is the next guess? (4 decimals)`,
     answer, tolerance: 0.00006, unit: "",
     explain: `${motorDec(lam, 2)} × ${motorDec(ratio, 4)} = ${motorDec(lam * ratio, 4)}; 2 − ${motorDec(lam * ratio, 4)} = ${motorDec(2 - lam * ratio, 4)}; × ${motorDec(lam, 2)} = ${motorDec(answer, 4)}. The target is N/E = ${motorDec(n / e, 4)}; each step moves closer.`,
   });

@@ -50,6 +50,8 @@ def combine():
     sports = next(r for r in rows if r["key"] == "body=sports")
     return {"base_frequency": base_f, "base_severity": base_s, "base_pp": base_pp,
             "ln_base_f": _r(math.log(base_f), 4), "ln_base_s": _r(math.log(base_s), 4),
+            "ln_base_sum": _r(_r(math.log(base_f), 4) + _r(math.log(base_s), 4), 4),
+            "exp_base_sum": _r(math.exp(_r(math.log(base_f), 4) + _r(math.log(base_s), 4)), 2),
             "rows": {r["key"]: r for r in rows}, "order": keys,
             "sports_pp": _r(base_pp * sports["pure_premium"], 2),
             "wrong_add": _r(sports["frequency"] + sports["severity"], 3),
@@ -227,11 +229,11 @@ def profile():
     for o in out:
         o["gap"] = _r(best["loglik"] - o["loglik"], 0)
     # the best Tweedie read as a compound Poisson-Gamma at the book's average yearly cost
-    lm = lump()
-    mu, p, phi = lm["mean_all"], best["p"], best["phi"]
+    n = sum(r["n"] for r in rows)
+    mu, p, phi = _r(sum(r["s"] for r in rows) / n, 2), best["p"], best["phi"]
     lam = _r(mu ** (2 - p) / (phi * (2 - p)), 4)
     return {"grid": out, "best": best["p"], "best_phi": best["phi"], "cap": CAP, "rows": len(rows),
-            "policies": lm["policies"], "mean": mu, "lambda": lam, "zero": _r(math.exp(-lam), 4),
+            "policies": n, "mean": mu, "lambda": lam, "zero": _r(math.exp(-lam), 4),
             "claim_mean": _r(mu / lam, 0)}
 
 

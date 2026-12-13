@@ -56,7 +56,7 @@ CUSTOMERS = [  # (label, old price, change the new tariff asks for)
     ("E", 450, 0.12), ("F", 380, 0.22), ("G", 500, 0.35), ("H", 560, 0.48),
 ]
 CAPS = [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50]
-BUDGET = 100  # the most revenue the insurer will give up across the eight customers
+BUDGET = 200  # the most revenue the insurer will give up across the eight customers
 
 
 def clamp(old, new, c):
