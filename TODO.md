@@ -35,8 +35,8 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 ### 2. Course bible
 - [x] `tools/bible/glm_fit.py`: stdlib Poisson, Gamma and logistic fits (IRLS) + Bailey; unit tests.
 - [x] `tools/bible/tiny_book.py`: Tiny Motor Book and every figure from it; reconcile tests.
-- [ ] `tools/bible/small_book.py`: seeded claim-level simulation (5 factors, 4 perils); tests that fits recover the truth.
-- [ ] Wire both into `make_figures.py`; regenerate `figures.js`.
+- [x] `tools/bible/small_book.py`: seeded claim-level simulation (5 factors, 4 perils); tests that fits recover the truth.
+- [x] Wire both into `make_figures.py`; regenerate `figures.js`.
 - [ ] `design/00-course-bible.md`: story, 17-station map, running examples, plants and payoffs.
 - [ ] `tools/checks/spine.py`: every term and the episode that introduces it.
 
@@ -65,6 +65,11 @@ Kit layout (see ENGINE.md). Additions: `tools/bible/tiny_book.py`, `small_book.p
 ### 7. Release
 - [ ] Page-by-page review (overlaps, More info, term order, figures agree).
 - [ ] Full checks; CHANGELOG.md; LEARNINGS.md entry.
+
+## Discovered Tasks
+- [ ] Ep 9 figure plug-in: re-simulate the Small Motor Book 20 times and count how many 95%
+      intervals miss the truth (teaches "1 in 20" with real numbers). Added because the seed is
+      now chosen by written criteria (`tools/bible/seed_check.py`) so early episodes show no chance misses.
 
 ## Notes & Risks
 - **Market facts to verify before writing:** India constructive total loss (repair > 75% of IDV),
